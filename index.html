@@ -134,15 +134,16 @@
   <div class="finance-banner-inner">
     <div class="finance-banner-text">
       <span class="finance-banner-label">Financing</span>
-      <p class="finance-banner-headline">Need a mortgage? MREIF offers financing at <strong>9.75% p.a. fixed</strong>, up to 20 years, from 10% equity.</p>
+      <p class="finance-banner-headline">Need a mortgage? Compare <strong>MREIF</strong> (9.75% p.a. fixed, up to 20 years) and <strong>FMBN's National Housing Fund loan</strong> (6% p.a., up to 30 years, for NHF contributors).</p>
     </div>
     <div class="finance-banner-actions">
       <button type="button" class="finance-btn finance-btn-primary" data-open-modal="modal-calculator">Calculate a mortgage</button>
       <button type="button" class="finance-btn finance-btn-ghost" data-open-modal="modal-about-mreif">About MREIF</button>
+      <button type="button" class="finance-btn finance-btn-ghost" data-open-modal="modal-about-fmbn">About FMBN</button>
       <a class="finance-btn finance-btn-ghost" href="access-bank.html">Access Bank &rarr;</a>
     </div>
   </div>
-  <p class="finance-banner-disclaimer">External federal program, not run by housedata.ng. The calculator gives an unofficial estimate only — actual eligibility and terms are determined by MREIF.</p>
+  <p class="finance-banner-disclaimer">External federal programs, not run by housedata.ng. The calculator gives an unofficial estimate only — actual eligibility and terms are determined by MREIF or FMBN.</p>
 </div>
 
 <main class="layout">
@@ -218,10 +219,17 @@
     <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
     <p class="modal-eyebrow">Mortgage calculator</p>
     <h2 class="modal-title" id="calc-title">Estimate a monthly payment</h2>
-    <p class="modal-lede">Uses MREIF's published terms as defaults. This is an unofficial estimate for orientation only — not a loan offer, and not MREIF's actual eligibility decision.</p>
+    <p class="modal-lede">Pick a program to load its published terms as defaults, then adjust to compare. This is an unofficial estimate for orientation only — not a loan offer, and not either program's actual eligibility decision.</p>
     <p class="modal-context" id="calc-context" hidden></p>
 
     <div class="calc-grid">
+      <label class="calc-field calc-field-full">
+        <span>Mortgage program</span>
+        <select id="calc-program">
+          <option value="mreif">MREIF — 9.75% p.a. fixed, up to 20 years</option>
+          <option value="fmbn">FMBN — National Housing Fund loan, 6% p.a., up to 30 years</option>
+        </select>
+      </label>
       <label class="calc-field">
         <span>Home price (₦)</span>
         <input type="number" id="calc-price" min="1000000" step="500000" value="30000000">
@@ -236,7 +244,7 @@
       </label>
       <label class="calc-field">
         <span>Loan term (years)</span>
-        <input type="number" id="calc-term" min="1" max="20" step="1" value="20">
+        <input type="number" id="calc-term" min="1" max="30" step="1" value="20">
       </label>
     </div>
 
@@ -260,8 +268,8 @@
     </div>
 
     <button type="button" class="finance-btn finance-btn-ghost" id="calc-lead-btn">Talk to a lender about this &rarr;</button>
-    <a class="modal-external-link" href="https://housing.mreif.com.ng/pre-qualifier" target="_blank" rel="noopener">Apply / check real eligibility on MREIF &rarr;</a>
-    <p class="modal-disclaimer">housedata.ng is not affiliated with MREIF. Figures are illustrative — MREIF's real rate, term, and eligibility depend on income, credit, and program rules current at time of application.</p>
+    <a class="modal-external-link" id="calc-apply-link" href="https://housing.mreif.com.ng/pre-qualifier" target="_blank" rel="noopener">Apply / check real eligibility on MREIF &rarr;</a>
+    <p class="modal-disclaimer" id="calc-program-disclaimer">housedata.ng is not affiliated with MREIF. Figures are illustrative — MREIF's real rate, term, and eligibility depend on income, credit, and program rules current at time of application.</p>
   </div>
 </div>
 
@@ -325,6 +333,31 @@
     <a class="modal-external-link" href="https://www.mreif.com.ng/" target="_blank" rel="noopener">Visit MREIF's official site &rarr;</a>
     <a class="modal-external-link" href="https://housing.mreif.com.ng/sign-up" target="_blank" rel="noopener">Start a MREIF application &rarr;</a>
     <p class="modal-disclaimer">housedata.ng is not affiliated with MREIF. This is a general summary for orientation only — always confirm current terms and eligibility directly with MREIF.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-about-fmbn" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="about-fmbn-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    <p class="modal-eyebrow">About</p>
+    <h2 class="modal-title" id="about-fmbn-title">FMBN</h2>
+    <p class="modal-lede">The Federal Mortgage Bank of Nigeria — the federal government's apex mortgage institution, set up to administer the National Housing Fund (NHF) and provide affordable long-term housing finance to Nigerians who contribute to it.</p>
+
+    <p class="modal-body-text"><strong>Flagship product — NHF Mortgage Loan:</strong> a mortgage of up to ₦50 million to build, buy, improve, or renovate a home, available to any Nigerian who has contributed to the NHF for at least 6 continuous months (2.5% of monthly income), applied for through an accredited Primary Mortgage Bank (PMB).</p>
+
+    <div class="about-terms">
+      <div class="about-term"><span class="about-term-value">6%</span><span class="about-term-label">Rate p.a.</span></div>
+      <div class="about-term"><span class="about-term-value">30 yrs</span><span class="about-term-label">Max loan term</span></div>
+      <div class="about-term"><span class="about-term-value">₦50m</span><span class="about-term-label">Max loan amount</span></div>
+    </div>
+
+    <p class="modal-body-text"><strong>Other FMBN products:</strong> Estate Development Loan (funding to developers building NHF-eligible estates), Rent-to-Own, Home Renovation Loan, Construction Loan, and the Diaspora NHF Mortgage Loan for Nigerians abroad (12 months of contributions required instead of 6).</p>
+    <p class="modal-body-text"><strong>For homebuyers:</strong> register and contribute to the NHF (2.5% of monthly income, usually deducted via employer) &rarr; contribute for 6+ months &rarr; apply for a mortgage loan through an accredited PMB or FMBN's internet banking portal.</p>
+
+    <a class="modal-external-link" href="https://fmbn.gov.ng/" target="_blank" rel="noopener">Visit FMBN's official site &rarr;</a>
+    <a class="modal-external-link" href="https://fmbn.gov.ng/products/nhf_mortgage_loan" target="_blank" rel="noopener">NHF Mortgage Loan details &rarr;</a>
+    <a class="modal-external-link" href="https://ibank.fmbn.gov.ng/" target="_blank" rel="noopener">FMBN internet banking / apply &rarr;</a>
+    <p class="modal-disclaimer">housedata.ng is not affiliated with FMBN. This is a general summary for orientation only, based on FMBN's published figures — always confirm current terms and eligibility directly with FMBN.</p>
   </div>
 </div>
 

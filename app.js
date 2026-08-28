@@ -19,6 +19,40 @@
     disclaimer: "Federal mortgage program managed by ARM for Ministry of Finance Incorporated. housedata.ng is not affiliated with MREIF and cannot confirm any specific estate is in MREIF's approved developer network — check eligibility directly."
   };
 
+  var FMBN = {
+    name: "FMBN National Housing Fund (NHF) Mortgage Loan",
+    rate: "6% p.a.",
+    term: "Up to 30 years",
+    equity: "From 10% equity",
+    signupUrl: "https://ibank.fmbn.gov.ng/",
+    prequalifyUrl: "https://fmbn.gov.ng/products/nhf_mortgage_loan",
+    infoUrl: "https://fmbn.gov.ng/",
+    disclaimer: "Federal mortgage program run by the Federal Mortgage Bank of Nigeria, funded by National Housing Fund (NHF) contributions. Requires 6+ months of continuous NHF contributions and is applied for through an accredited Primary Mortgage Bank — housedata.ng is not affiliated with FMBN and cannot confirm any specific estate is NHF-eligible."
+  };
+
+  var PROGRAMS = {
+    mreif: {
+      key: "mreif",
+      shortName: "MREIF",
+      rate: 9.75,
+      term: 20,
+      equity: 10,
+      applyUrl: MREIF.prequalifyUrl,
+      applyLabel: "Apply / check real eligibility on MREIF &rarr;",
+      disclaimer: "housedata.ng is not affiliated with MREIF. Figures are illustrative — MREIF's real rate, term, and eligibility depend on income, credit, and program rules current at time of application."
+    },
+    fmbn: {
+      key: "fmbn",
+      shortName: "FMBN",
+      rate: 6,
+      term: 30,
+      equity: 10,
+      applyUrl: FMBN.prequalifyUrl,
+      applyLabel: "Apply / check real eligibility on FMBN &rarr;",
+      disclaimer: "housedata.ng is not affiliated with FMBN. Figures are illustrative — FMBN's real rate, term, and eligibility depend on NHF contribution history and program rules current at time of application."
+    }
+  };
+
   var state = { status: "all", type: "all", stateFilter: "all", area: "all", query: "", bookmarkedOnly: false, selectedId: null };
   var markers = {};
   var ESTATES = [];
@@ -188,7 +222,7 @@
       '<div class="popup-finance">' +
       '<div class="popup-enquire-label">Financing</div>' +
       '<button type="button" class="popup-finance-btn" data-open-modal="modal-calculator" data-estate-id="' + esc(estate.id) + '" data-estate-name="' + esc(estate.name) + '" data-estate-price="' + (extractPriceEstimate(estate.priceRange) || "") + '">Estimate a mortgage for this estate &rarr;</button>' +
-      '<p class="popup-note">' + esc(MREIF.disclaimer) + "</p>" +
+      '<p class="popup-note">Compare MREIF (9.75% p.a. fixed) and FMBN\'s NHF loan (6% p.a., for NHF contributors) in the calculator. External federal programs, not run by housedata.ng and not confirmed to cover this specific estate &mdash; check eligibility directly.</p>' +
       "</div>" +
       '<button type="button" class="popup-bookmark-btn' + (isBookmarked ? " is-bookmarked" : "") + '" data-bookmark-id="' + esc(estate.id) + '" aria-label="' + (isBookmarked ? "Remove bookmark" : "Bookmark this estate") + '">' + (isBookmarked ? "★ Saved" : "☆ Save") + "</button>" +
       "</div>"
@@ -447,11 +481,26 @@
     document.getElementById("calc-total").textContent = nairaFormat.format(totalRepayment);
   }
 
+  function applyProgram(key) {
+    var program = PROGRAMS[key] || PROGRAMS.mreif;
+    document.getElementById("calc-program").value = program.key;
+    document.getElementById("calc-equity").value = program.equity;
+    document.getElementById("calc-rate").value = program.rate;
+    document.getElementById("calc-term").value = program.term;
+    document.getElementById("calc-apply-link").href = program.applyUrl;
+    document.getElementById("calc-apply-link").innerHTML = program.applyLabel;
+    document.getElementById("calc-program-disclaimer").textContent = program.disclaimer;
+    computeMortgage();
+  }
+
   function initCalculator() {
     ["calc-price", "calc-equity", "calc-rate", "calc-term"].forEach(function (id) {
       document.getElementById(id).addEventListener("input", computeMortgage);
     });
-    computeMortgage();
+    document.getElementById("calc-program").addEventListener("change", function (e) {
+      applyProgram(e.target.value);
+    });
+    applyProgram("mreif");
   }
 
   function loadFinanciersOnce() {

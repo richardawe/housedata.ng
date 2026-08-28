@@ -8,13 +8,16 @@ frontend, no build step, no bundler — Leaflet.js
 PostgreSQL backend (see **Backend / database** below) rather than bundled
 into the page.
 
-Each estate links to an in-app mortgage calculator (modal, using
-[MREIF](https://www.mreif.com.ng/)'s published 9.75%-fixed terms as
-defaults) and an "About MREIF" modal — both self-contained, no navigating
-away. The calculator is an unofficial estimate only; actually applying
-still happens on MREIF's own site (linked from both modals).
-housedata.ng doesn't collect financial documents or claim any specific
-estate is in MREIF's approved developer network.
+Each estate links to an in-app mortgage calculator (modal) that can model
+either of two federal mortgage programs — [MREIF](https://www.mreif.com.ng/)
+(9.75% p.a. fixed, up to 20 years) or [FMBN](https://fmbn.gov.ng/)'s National
+Housing Fund loan (6% p.a., up to 30 years, for NHF contributors) — via a
+program selector that loads each program's published terms as defaults,
+plus an "About MREIF" / "About FMBN" modal for each — all self-contained, no
+navigating away. The calculator is an unofficial estimate only; actually
+applying still happens on MREIF's or FMBN's own site (linked from both sets
+of modals). housedata.ng doesn't collect financial documents or claim any
+specific estate is in MREIF's approved developer network or NHF-eligible.
 
 ## Running it
 
@@ -174,10 +177,11 @@ header).
    backend roadmap (submissions table + moderation queue already exist in
    the schema, the public submission form and admin review screen don't
    yet).
-4. **The MREIF financing link is informational only.** It routes to
-   MREIF's real sign-up/pre-qualifier pages; housedata.ng doesn't verify
-   which estates (if any) are in MREIF's approved developer network, and
-   says so directly in the banner, every popup, and the footer.
+4. **The MREIF and FMBN financing links are informational only.** They route
+   to each program's real sign-up/pre-qualifier pages; housedata.ng doesn't
+   verify which estates (if any) are in MREIF's approved developer network
+   or eligible for an FMBN/NHF mortgage, and says so directly in the
+   banner, every popup, and both modals.
 
 ## Adding or editing an estate
 

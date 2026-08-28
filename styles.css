@@ -952,7 +952,8 @@ body.modal-open { overflow: hidden; }
   color: var(--ink-soft);
 }
 
-.calc-field input {
+.calc-field input,
+.calc-field select {
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--ink);
@@ -962,7 +963,10 @@ body.modal-open { overflow: hidden; }
   padding: 7px 9px;
 }
 
-.calc-field input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.calc-field input:focus,
+.calc-field select:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+
+.calc-field-full { grid-column: 1 / -1; }
 
 .calc-results {
   background: var(--paper);
