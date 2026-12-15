@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/_db.php';
 require_once __DIR__ . '/_lib.php';
+require_once __DIR__ . '/_email_check.php';
 require_once __DIR__ . '/mailer.php';
 
 function cookie_secure(): bool {
@@ -14,6 +15,12 @@ function json_body(): array {
 
 $action = $_GET['action'] ?? '';
 
+// Public Turnstile site key for the sign-in and lead forms ('' = not configured, no widget).
+if ($action === 'form-config') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET') json_response(['error' => 'method not allowed'], 405);
+    json_response(['turnstileSiteKey' => turnstile_site_key()]);
+}
+
 if ($action === 'request') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'method not allowed'], 405);
     check_csrf();
@@ -25,51 +32,62 @@ if ($action === 'request') {
     if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         json_response(['error' => 'invalid email'], 400);
     }
+    $email = trim($email);
 
-    // Always return the same generic response below regardless of what
-    // happens past this point, so this endpoint can't be used to check
-    // whether an email has an account (and rate-limited requests fail
-    // silently rather than revealing the limit was hit).
-    $ipOk = rate_limit_check('magic_link_request_ip', hash_ip(client_ip()), 20, 3600);
-    $emailOk = rate_limit_check('magic_link_request_email', $email, 5, 3600);
+    // Every outcome past this point gets the same neutral answer, so this
+    // endpoint can't be used to check whether an address has an account,
+    // was already sent a link today, or was skipped for any other reason.
+    // Nothing is stored and nothing is sent unless every check passes.
+    $neutral = ['ok' => true];
 
-    if ($ipOk && $emailOk) {
-        $pdo = db();
-        $pdo->beginTransaction();
-
-        $stmt = $pdo->prepare('SELECT id FROM users WHERE lower(email) = lower(:email)');
-        $stmt->execute([':email' => $email]);
-        $user = $stmt->fetch();
-
-        if (!$user) {
-            $insert = $pdo->prepare('INSERT INTO users (email) VALUES (:email) RETURNING id');
-            $insert->execute([':email' => $email]);
-            $user = $insert->fetch();
-        }
-
-        $rawToken = bin2hex(random_bytes(32));
-        $tokenHash = hash('sha256', $rawToken);
-
-        $pdo->prepare(
-            "INSERT INTO magic_link_tokens (user_id, token_hash, purpose, redirect_to, expires_at, requested_ip_hash)
-             VALUES (:uid, :hash, 'login', :redirect, now() + interval '15 minutes', :iph)"
-        )->execute([
-            ':uid' => $user['id'],
-            ':hash' => $tokenHash,
-            ':redirect' => $redirectTo,
-            ':iph' => hash_ip(client_ip()),
-        ]);
-        $pdo->commit();
-
-        $link = (cookie_secure() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . '/api/auth.php?action=verify&token=' . $rawToken;
-        $bodyHtml =
-            '<p>Click below to sign in to housedata.ng. This link expires in 15 minutes and works once.</p>' .
-            '<p><a href="' . htmlspecialchars($link) . '">Sign in to housedata.ng</a></p>' .
-            '<p>If you didn\'t request this, you can ignore this email.</p>';
-        send_mail($email, 'Sign in to housedata.ng', $bodyHtml);
+    if (!turnstile_verify($body['turnstileToken'] ?? null, client_ip())) {
+        json_response($neutral);
     }
 
-    json_response(['ok' => true]);
+    $ipOk = rate_limit_check('magic_link_request_ip', hash_ip(client_ip()), 20, 3600);
+    $emailOk = rate_limit_check('magic_link_request_email', $email, 5, 3600);
+    if (!$ipOk || !$emailOk) {
+        json_response($neutral);
+    }
+
+    if (email_address_check($email) !== 'ok') {
+        json_response($neutral);
+    }
+
+    $pdo = db();
+    if (email_is_suppressed($pdo, $email)) {
+        json_response($neutral);
+    }
+
+    // One sign-in email per address per 24h, and a site-wide hourly cap.
+    if (form_send_reserve($pdo, 'signin', $email, form_hourly_cap()) !== 'ok') {
+        json_response($neutral);
+    }
+
+    // No users row is created here: the token carries the address, and
+    // the account only comes into being when the link is completed (see
+    // action=complete). A bot that never clicks leaves no account behind.
+    $rawToken = bin2hex(random_bytes(32));
+    $tokenHash = hash('sha256', $rawToken);
+
+    $pdo->prepare(
+        "INSERT INTO magic_link_tokens (user_id, email, token_hash, purpose, redirect_to, expires_at, requested_ip_hash)
+         VALUES (NULL, :email, :hash, 'login', :redirect, now() + interval '15 minutes', :iph)"
+    )->execute([
+        ':email' => $email,
+        ':hash' => $tokenHash,
+        ':redirect' => $redirectTo,
+        ':iph' => hash_ip(client_ip()),
+    ]);
+
+    $link = (cookie_secure() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . '/api/auth.php?action=verify&token=' . $rawToken;
+    $bodyHtml =
+        '<p>Click below to sign in to housedata.ng. This link expires in 15 minutes and works once.</p>' .
+        '<p><a href="' . htmlspecialchars($link) . '">Sign in to housedata.ng</a></p>' .
+        '<p>If you didn\'t request this, you can ignore this email.</p>';
+    send_mail($email, 'Sign in to housedata.ng', $bodyHtml);
+
+    json_response($neutral);
 }
 
 /** Looks up a magic link token by its raw value, or null if unusable. */
@@ -175,13 +193,27 @@ if ($action === 'complete') {
     $pdo->prepare('UPDATE magic_link_tokens SET used_at = now() WHERE token_hash = :hash')
         ->execute([':hash' => $tokenHash]);
 
+    // Tokens issued since the form-abuse fix carry the address, not a
+    // user: the account is created here, on the first completed link.
+    // Older tokens still carry user_id and are used as-is.
+    $userId = $token['user_id'];
+    if (!$userId) {
+        $pdo->prepare('INSERT INTO users (email) VALUES (:email) ON CONFLICT ((lower(email))) DO NOTHING')
+            ->execute([':email' => $token['email']]);
+        $find = $pdo->prepare('SELECT id FROM users WHERE lower(email) = lower(:email)');
+        $find->execute([':email' => $token['email']]);
+        $userId = $find->fetchColumn();
+        $pdo->prepare('UPDATE magic_link_tokens SET user_id = :uid WHERE token_hash = :hash')
+            ->execute([':uid' => $userId, ':hash' => $tokenHash]);
+    }
+
     $sessionRaw = bin2hex(random_bytes(32));
     $sessionHash = hash('sha256', $sessionRaw);
     $pdo->prepare(
         "INSERT INTO sessions (session_token_hash, user_id, expires_at) VALUES (:hash, :uid, now() + interval '30 days')"
-    )->execute([':hash' => $sessionHash, ':uid' => $token['user_id']]);
+    )->execute([':hash' => $sessionHash, ':uid' => $userId]);
     $pdo->prepare('UPDATE users SET last_login_at = now() WHERE id = :id')
-        ->execute([':id' => $token['user_id']]);
+        ->execute([':id' => $userId]);
     $pdo->commit();
 
     setcookie('hd_session', $sessionRaw, [

@@ -33,3 +33,12 @@ define('RATE_LIMIT_SALT', 'change_me');
 // Set true once the site is confirmed served over HTTPS (see README's
 // SSL note) so auth/session cookies are marked Secure.
 define('SESSION_COOKIE_SECURE', true);
+
+// Cloudflare Turnstile (free) for the sign-in and "talk to a lender"
+// forms. Create the widget in the Cloudflare dashboard (Turnstile → Add
+// widget, domain housedata.ng). The site key is public (sent to the
+// page); the secret key stays here on the server only. While the secret
+// is empty the server skips the check (one warning in the PHP error log),
+// so set BOTH keys together.
+define('TURNSTILE_SITE_KEY', '');
+define('TURNSTILE_SECRET_KEY', '');

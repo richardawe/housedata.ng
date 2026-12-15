@@ -517,6 +517,70 @@
       .catch(function () {});
   }
 
+  // Cloudflare Turnstile on the sign-in and lead forms. The site key comes
+  // from the server (api/auth.php?action=form-config); when it's empty the
+  // widget isn't shown at all and forms behave exactly as before.
+  var turnstileState = { configPromise: null, scriptPromise: null, widgets: {} };
+
+  function loadTurnstileSiteKey() {
+    if (!turnstileState.configPromise) {
+      turnstileState.configPromise = fetch("api/auth.php?action=form-config")
+        .then(function (r) { return r.json(); })
+        .then(function (data) { return (data && data.turnstileSiteKey) || ""; })
+        .catch(function () { return ""; });
+    }
+    return turnstileState.configPromise;
+  }
+
+  function loadTurnstileScript() {
+    if (!turnstileState.scriptPromise) {
+      turnstileState.scriptPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.onload = function () { resolve(window.turnstile); };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return turnstileState.scriptPromise;
+  }
+
+  function ensureTurnstile(slotId) {
+    if (slotId in turnstileState.widgets) return;
+    turnstileState.widgets[slotId] = null;
+    loadTurnstileSiteKey()
+      .then(function (siteKey) {
+        if (!siteKey) return;
+        return loadTurnstileScript().then(function (ts) {
+          var slot = document.getElementById(slotId);
+          slot.hidden = false;
+          turnstileState.widgets[slotId] = ts.render(slot, { sitekey: siteKey });
+        });
+      })
+      .catch(function () {});
+  }
+
+  function turnstileWidget(slotId) {
+    var id = turnstileState.widgets[slotId];
+    return (id === null || id === undefined || !window.turnstile) ? null : id;
+  }
+
+  function turnstileToken(slotId) {
+    var id = turnstileWidget(slotId);
+    return id === null ? "" : (window.turnstile.getResponse(id) || "");
+  }
+
+  // True when the widget is showing but the visitor hasn't passed it yet.
+  function turnstilePending(slotId) {
+    return turnstileWidget(slotId) !== null && !turnstileToken(slotId);
+  }
+
+  function resetTurnstile(slotId) {
+    var id = turnstileWidget(slotId);
+    if (id !== null) window.turnstile.reset(id);
+  }
+
   function initLeadForm() {
     loadFinanciersOnce();
 
@@ -538,6 +602,11 @@
       var errorEl = document.getElementById("lead-error");
       var submitBtn = document.getElementById("lead-submit");
       errorEl.hidden = true;
+      if (turnstilePending("lead-turnstile")) {
+        errorEl.textContent = "Please complete the check above.";
+        errorEl.hidden = false;
+        return;
+      }
       submitBtn.disabled = true;
 
       var loanContext = {
@@ -556,7 +625,8 @@
         applicantEmail: document.getElementById("lead-email").value.trim(),
         applicantPhone: document.getElementById("lead-phone").value.trim(),
         loanContext: loanContext,
-        company: document.getElementById("lead-company").value
+        company: document.getElementById("lead-company").value,
+        turnstileToken: turnstileToken("lead-turnstile")
       };
 
       fetch("api/leads.php", {
@@ -566,6 +636,7 @@
       })
         .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
         .then(function (result) {
+          resetTurnstile("lead-turnstile");
           if (!result.ok) {
             errorEl.textContent = result.data.error || "Something went wrong — try again.";
             errorEl.hidden = false;
@@ -576,6 +647,7 @@
           document.getElementById("lead-success").hidden = false;
         })
         .catch(function () {
+          resetTurnstile("lead-turnstile");
           errorEl.textContent = "Something went wrong — try again.";
           errorEl.hidden = false;
           submitBtn.disabled = false;
@@ -588,6 +660,9 @@
     if (!overlay) return;
     overlay.hidden = false;
     document.body.classList.add("modal-open");
+
+    if (id === "modal-login") ensureTurnstile("login-turnstile");
+    if (id === "modal-lead") ensureTurnstile("lead-turnstile");
 
     if (id === "modal-calculator") {
       var context = document.getElementById("calc-context");
@@ -815,21 +890,32 @@
       var status = document.getElementById("login-status");
       var submitBtn = document.getElementById("login-submit");
 
+      if (turnstilePending("login-turnstile")) {
+        status.hidden = false;
+        status.textContent = "Please complete the check above.";
+        return;
+      }
+
       submitBtn.disabled = true;
       fetch("api/auth.php?action=request", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-CSRF-Token": getCsrfCookie() },
-        body: JSON.stringify({ email: email, redirectTo: window.location.pathname })
+        body: JSON.stringify({
+          email: email,
+          redirectTo: window.location.pathname,
+          turnstileToken: turnstileToken("login-turnstile")
+        })
       })
         .then(function () {
           status.hidden = false;
-          status.textContent = "Check " + email + " for a sign-in link. It expires in 15 minutes.";
+          status.textContent = "If " + email + " can receive email, a sign-in link is on its way. It expires in 15 minutes. We send at most one link per address each day.";
         })
         .catch(function () {
           status.hidden = false;
           status.textContent = "Something went wrong — try again.";
         })
         .then(function () {
+          resetTurnstile("login-turnstile");
           submitBtn.disabled = false;
         });
     });

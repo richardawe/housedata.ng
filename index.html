@@ -207,6 +207,7 @@
         <span>Email</span>
         <input type="email" id="login-email" required placeholder="you@example.com">
       </label>
+      <div class="turnstile-slot" id="login-turnstile" hidden></div>
       <button type="submit" class="finance-btn finance-btn-primary login-submit-btn" id="login-submit">Send sign-in link</button>
     </form>
     <p class="modal-context" id="login-status" hidden></p>
@@ -300,6 +301,7 @@
       </label>
       <input type="text" id="lead-company" name="company" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
 
+      <div class="turnstile-slot" id="lead-turnstile" hidden></div>
       <p class="modal-disclaimer" id="lead-error" hidden></p>
       <button type="submit" class="finance-btn finance-btn-primary login-submit-btn" id="lead-submit">Send my details</button>
     </form>
@@ -363,7 +365,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="infrastructure.js?v=20260716"></script>
-<script src="app.js?v=20260717"></script>
+<script src="app.js?v=20261215"></script>
 <script src="analytics.js?v=20260716"></script>
 </body>
 </html>
