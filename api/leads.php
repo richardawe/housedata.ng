@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/_db.php';
 require_once __DIR__ . '/_lib.php';
+require_once __DIR__ . '/_email_check.php';
 require_once __DIR__ . '/mailer.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -29,8 +30,22 @@ if (!$financierId || !$applicantName || !$applicantEmail || !filter_var($applica
     json_response(['error' => 'name, a valid email, phone, and a lender are required'], 400);
 }
 
+$applicantEmail = trim($applicantEmail);
+
+// From here on, a submission we decide not to pass on gets the same
+// neutral answer as a real one: nothing stored, nothing sent.
+$neutral = ['ok' => true];
+
+if (!turnstile_verify($body['turnstileToken'] ?? null, client_ip())) {
+    json_response($neutral);
+}
+
 if (!rate_limit_check('lead_submit_ip', hash_ip(client_ip()), 10, 3600)) {
     json_response(['error' => 'too many submissions — try again later'], 429);
+}
+
+if (email_address_check($applicantEmail) !== 'ok') {
+    json_response($neutral);
 }
 
 $pdo = db();
@@ -39,6 +54,18 @@ $stmt = $pdo->prepare('SELECT id, name, contact_email FROM financiers WHERE id =
 $stmt->execute([':id' => $financierId]);
 $financier = $stmt->fetch();
 if (!$financier) json_response(['error' => 'invalid lender selected'], 400);
+
+// Never email a suppressed lender address, and never pass on an applicant
+// address that has unsubscribed, bounced or is marked do-not-contact.
+if (email_is_suppressed($pdo, $financier['contact_email']) || email_is_suppressed($pdo, $applicantEmail)) {
+    json_response($neutral);
+}
+
+// One lead email per applicant address per 24h, and a site-wide hourly
+// cap on lender emails (stops a rotating-IP bot network).
+if (form_send_reserve($pdo, 'lead', $applicantEmail, form_hourly_cap()) !== 'ok') {
+    json_response($neutral);
+}
 
 // If an estateId was passed, trust the DB's own name over whatever the
 // client sent — avoids a mismatched/spoofed estateName being stored

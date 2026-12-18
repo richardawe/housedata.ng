@@ -1,0 +1,2 @@
+# Tests are for the command line only; never serve them over the web.
+Require all denied
