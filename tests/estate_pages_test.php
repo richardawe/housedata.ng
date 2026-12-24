@@ -342,7 +342,7 @@ $site = "$tmp/site";
 mkdir("$site/api", 0777, true);
 mkdir("$site/scripts", 0777, true);
 foreach (glob("$repo/api/*.php") as $file) copy($file, "$site/api/" . basename($file));
-foreach (['estate.php', 'sitemap.php', 'index.html', '404.html', 'sitemap.xml', 'app.js', 'styles.css'] as $file) copy("$repo/$file", "$site/$file");
+foreach (['estate.php', 'sitemap.php', 'index.html', 'index.php', 'estates.html', '404.html', 'sitemap.xml', 'app.js', 'styles.css'] as $file) copy("$repo/$file", "$site/$file");
 copy("$repo/scripts/dev-router.php", "$site/scripts/dev-router.php");
 file_put_contents("$site/api/config.php", '<?php
 define("DB_HOST", ' . var_export($pgSock, true) . ');
@@ -430,13 +430,63 @@ test('redirect: unknown or inactive id still opens the homepage as today', funct
     }
 });
 
-test('homepage and estates API still work', function () {
-    $r = get('/');
+test('estate map at /estates and estates API still work (R2 moved the map from /)', function () {
+    $r = get('/estates');
     assert_same(200, $r['status']);
-    assert_contains('app.js?v=', $r['body']);
+    assert_contains('id="map"', $r['body']);
+    assert_contains('<script src="/app.js?v=', $r['body']);
+    assert_contains('<link rel="canonical" href="https://housedata.ng/estates">', $r['body']);
     $api = get('/api/estates.php');
     assert_same(200, $api['status']);
     assert_same(3, count(json_decode($api['body'], true)), 'active estates from the API');
+});
+
+test('R2 routes: /estates/ 301s to /estates, /index.html 301s to /, /?signin=1 302s to /estates?signin=1', function () {
+    $r = get('/estates/');
+    assert_same(301, $r['status']);
+    assert_same('/estates', $r['headers']['location'] ?? null);
+    $r = get('/estates/?q=Lugbe');
+    assert_same('/estates?q=Lugbe', $r['headers']['location'] ?? null);
+    $r = get('/index.html');
+    assert_same(301, $r['status']);
+    assert_same('/', $r['headers']['location'] ?? null);
+    $r = get('/?signin=1');
+    assert_same(302, $r['status']);
+    assert_same('/estates?signin=1', $r['headers']['location'] ?? null);
+    $r = get('/estates?signin=1');
+    assert_same(200, $r['status']);
+    assert_contains('id="modal-login"', $r['body']);
+});
+
+test('R2 homepage at /: the new design with real estate counts, not the map', function () {
+    $r = get('/');
+    assert_same(200, $r['status']);
+    $b = $r['body'];
+    assert_not_contains('id="map"', $b);
+    assert_contains('<h1>Homes, land and auctions across Nigeria</h1>', $b);
+    assert_contains('<form class="hd-home-search" action="/estates" method="get" role="search">', $b);
+    // fixtures: 3 active estates (1 government, 2 private) in Lagos, FCT and Oyo; the inactive one is not counted
+    assert_contains('<h2>3 housing estates, across 3 states</h2>', $b);
+    assert_contains('1 government estate and 2 private ones, with status, location and the public source for each.', $b);
+    preg_match_all('#<span class="hd-home-bar-name">([^<]+)</span>.*?<b class="hd-home-bar-n">(\d+)<#', $b, $m);
+    assert_same(['FCT', 'Lagos', 'Oyo'], $m[1]);
+    assert_same(['1', '1', '1'], $m[2]);
+    assert_contains('<a class="hd-home-btn-outline" href="/estates">Explore estates by state</a>', $b);
+    assert_contains('No upcoming auction lots right now. <a href="/auctions?tab=past">See past auctions</a>.', $b);
+});
+
+test('R2 homepage still renders, without numbers, when the database is unreachable', function () use ($site) {
+    $config = file_get_contents("$site/api/config.php");
+    file_put_contents("$site/api/config.php", str_replace('define("DB_NAME", "hd");', 'define("DB_NAME", "no_such_database");', $config));
+    try {
+        $r = get('/');
+        assert_same(200, $r['status']);
+        assert_contains('Estate counts could not be loaded just now.', $r['body']);
+        assert_contains('Auction lots could not be loaded just now.', $r['body']);
+        assert_true(preg_match('#\d+ housing estates#', $r['body']) !== 1, 'no made-up count');
+    } finally {
+        file_put_contents("$site/api/config.php", $config);
+    }
 });
 
 test('sitemap: lists every active estate and the three existing URLs', function () use ($pdo, $activeIds) {

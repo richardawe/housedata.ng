@@ -24,6 +24,36 @@ if (($path === '/' || $path === '/index.html') && array_key_exists('estate', $qu
     return true;
 }
 
+// .htaccess: RewriteRule ^index\.html$ / [R=301,L]
+if ($path === '/index.html') {
+    $qs = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+    http_response_code(301);
+    header('Location: /' . ($qs !== null && $qs !== '' ? '?' . $qs : ''));
+    return true;
+}
+
+// .htaccess: RewriteRule ^estates/$ /estates [R=301,L]
+if ($path === '/estates/') {
+    $qs = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+    http_response_code(301);
+    header('Location: /estates' . ($qs !== null && $qs !== '' ? '?' . $qs : ''));
+    return true;
+}
+
+// .htaccess: RewriteRule ^estates$ estates.html (the estate map, formerly the homepage)
+if ($path === '/estates') {
+    header('Content-Type: text/html; charset=UTF-8');
+    readfile($root . '/estates.html');
+    return true;
+}
+
+// .htaccess: DirectoryIndex index.php index.html (the homepage, redesign R2)
+if ($path === '/') {
+    $_GET = $query;
+    require $root . '/index.php';
+    return true;
+}
+
 // .htaccess: RewriteRule ^estate/([A-Za-z0-9_-]{1,80})/?$ estate.php?id=$1
 if (preg_match('#^/estate/([A-Za-z0-9_-]{1,80})/?$#', $path, $m)) {
     $_GET = ['id' => $m[1]];

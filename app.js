@@ -419,6 +419,13 @@
   function initSearchInput() {
     var input = document.getElementById("search-input");
     var timer = null;
+    // "/estates?q=<words>" comes from the homepage search box: start with
+    // those words in the search (render() runs after the init functions).
+    var initialQuery = new URLSearchParams(window.location.search).get("q");
+    if (initialQuery) {
+      input.value = initialQuery.slice(0, 200);
+      state.query = input.value;
+    }
     input.addEventListener("input", function () {
       clearTimeout(timer);
       timer = setTimeout(function () {
@@ -983,7 +990,7 @@
     initLeadForm();
     render();
 
-    // "/#estate=<id>" comes from the estate page's "See this estate on the
+    // "/estates#estate=<id>" comes from the estate page's "See this estate on the
     // map" link (old "/?estate=<id>" links now 301 to /estate/<id> on the
     // server, but are still honoured here if they ever reach the page).
     var hashMatch = window.location.hash.match(/^#estate=([^&]+)/);

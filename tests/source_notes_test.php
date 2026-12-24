@@ -342,7 +342,7 @@ $site = "$tmp/site";
 mkdir("$site/api", 0777, true);
 mkdir("$site/scripts", 0777, true);
 foreach (glob("$repo/api/*.php") as $file) copy($file, "$site/api/" . basename($file));
-foreach (['estate.php', 'sitemap.php', 'index.html', '404.html', 'sitemap.xml', 'app.js', 'styles.css'] as $file) copy("$repo/$file", "$site/$file");
+foreach (['estate.php', 'sitemap.php', 'index.html', 'index.php', 'estates.html', '404.html', 'sitemap.xml', 'app.js', 'styles.css'] as $file) copy("$repo/$file", "$site/$file");
 copy("$repo/scripts/dev-router.php", "$site/scripts/dev-router.php");
 file_put_contents("$site/api/config.php", '<?php
 define("DB_HOST", ' . var_export($pgSock, true) . ');

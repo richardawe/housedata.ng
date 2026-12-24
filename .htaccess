@@ -29,11 +29,24 @@ Options -Indexes
 #   /auctions       server-rendered auction list (Phase 2); ?tab=past for
 #                   the past tab.
 #   /auction/<slug> server-rendered auction lot page (404 if unknown).
+#   /               the homepage, index.php (redesign R2), via DirectoryIndex.
+#                   /?signin=1 is redirected by index.php to /estates?signin=1.
+#   /estates        the estate map (estates.html), which used to be the
+#                   homepage. /estates/ 301s to /estates so the page's
+#                   relative api/ calls keep working.
+#   /index.html     old homepage address: 301 to / (with ?estate= it still
+#                   goes to estate.php as above).
+# The live Mac router.php copies these rules and needs the /estates and
+# /index.html rules added at deploy.
+DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
   RewriteCond %{QUERY_STRING} (^|&)estate=([^&]*)
   RewriteRule ^(index\.html)?$ estate.php?legacy=1&id=%2 [L]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^estates/$ /estates [R=301,L]
+  RewriteRule ^estates$ estates.html [L]
   RewriteRule ^estate/([A-Za-z0-9_-]{1,80})/?$ estate.php?id=$1 [L]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^auctions/?$ auctions.php [L,QSA]

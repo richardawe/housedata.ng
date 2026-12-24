@@ -53,7 +53,9 @@
       renderTiles(document.getElementById("dash-tiles"), [
         { value: s.totalPageviews, label: "Total pageviews" },
         { value: s.uniqueSessions, label: "Unique sessions" },
-        { value: (s.pageviewsByPage && s.pageviewsByPage["index.html"]) || 0, label: "Map page views" },
+        // Redesign R2 moved the map from / ("index.html") to /estates ("estates").
+        { value: (s.pageviewsByPage && s.pageviewsByPage["estates"]) || 0, label: "Map page views (/estates)" },
+        { value: (s.pageviewsByPage && s.pageviewsByPage["index.html"]) || 0, label: "Homepage views (the map before R2)" },
         { value: (s.pageviewsByPage && s.pageviewsByPage["access-bank.html"]) || 0, label: "Access Bank page views" }
       ]);
 

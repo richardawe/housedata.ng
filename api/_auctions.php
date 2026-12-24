@@ -637,7 +637,7 @@ function auctions_list_html(array $lots, string $tab, DateTimeInterface $now): s
   <nav class="auction-tabs" aria-label="Auction lists">' . $tabLink('upcoming', 'Upcoming', count($tabs['upcoming'])) . $tabLink('past', 'Past', count($tabs['past'])) . '</nav>
   <ul class="auction-list">' . $items . '</ul>
   ' . auction_site_note() . '
-  <p class="ab-back"><a href="/">&larr; Housedata.ng map</a></p>
+  <p class="ab-back"><a href="/estates">&larr; Housedata.ng map</a></p>
 </main>
 
 ' . site_footer_html() . '

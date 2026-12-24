@@ -231,7 +231,7 @@ function estate_page_html(array $row): string {
     }
 
     $sourceHtml = '<div class="popup-row estate-page-row"><span class="k">Source</span><span>' . value_or_not_stated(source_row_text($row['source_note'] ?? null)) . '</span></div>';
-    $mapLink = '/#estate=' . rawurlencode($id);
+    $mapLink = '/estates#estate=' . rawurlencode($id);
 
     $ld = [
         '@context' => 'https://schema.org',
