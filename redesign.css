@@ -1,11 +1,13 @@
 /*
- * Housedata.ng redesign, jobs R1 and R2: design tokens plus the shared top
+ * Housedata.ng redesign, jobs R1 to R3: design tokens plus the shared top
  * navigation bar (.hd-header) and footer (.hd-footer), taken from the
- * SiteHeader / SiteFooter / Main mockups.
+ * SiteHeader / SiteFooter / Main mockups, and (R3) the auction list and
+ * lot pages from the Auctions / Lot / PhoneLot mockups.
  *
  * Loaded after styles.css. Everything here is scoped to .hd-header,
- * .hd-footer, .hd-screen and .hd-home (the new homepage, which loads no
- * styles.css) so nothing inside the existing pages changes;
+ * .hd-footer, .hd-screen, .hd-home (the new homepage, which loads no
+ * styles.css) and .hd-auc (the auction pages) so nothing inside the
+ * other pages changes;
  * later jobs (R2 to R5) restyle the pages themselves using the tokens.
  * Self-contained on purpose: 404.html loads this file without styles.css.
  */
@@ -436,4 +438,260 @@
   .hd-home-auctions h2,
   .hd-home-estates h2,
   .hd-home-sell h2 { font-size: 32px; }
+}
+
+/* ---------------------------- auctions list and lot pages (R3, Auctions / Lot / PhoneLot mockups) ---------------------------- */
+
+/* Scoped to body.hd-auc (/auctions and /auction/<slug>). styles.css still
+   loads first on these pages, so the base is reset here. */
+.hd-auc {
+  font-family: var(--hd-font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--hd-ink);
+  background: var(--hd-white);
+}
+
+.hd-auc *, .hd-auc *::before, .hd-auc *::after { box-sizing: border-box; }
+.hd-auc main a { color: #8f2a0e; }
+.hd-auc main a:hover { color: #6b1d08; }
+.hd-auc :focus-visible { outline: 3px solid var(--hd-yellow); outline-offset: 2px; }
+.hd-auc h1, .hd-auc h2 { font-family: var(--hd-font); margin: 0; }
+
+/* "Not stated", in the mockup's muted olive. */
+.hd-auc .popup-no-contact { color: #6b5a1e; font-size: inherit; font-weight: 400; font-style: normal; }
+
+/* The record label on every lot. */
+.hd-auc .record-label {
+  display: inline-block;
+  margin: 0 8px 4px 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fbe6de;
+  color: #8f2a0e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.hd-auc-status { display: inline-block; font-size: 13px; font-weight: 700; color: #53615a; }
+
+.hd-auc .auction-note { font-size: 14px; color: #53615a; }
+.hd-auc main > .auction-note { margin: 36px 0 0; max-width: 760px; }
+
+.hd-auc .auction-flag {
+  font-size: 15px;
+  background: #fbf3e2;
+  border: 1px solid #ecd9ad;
+  border-radius: var(--hd-radius-sm);
+  padding: 10px 12px;
+}
+
+/* Drawings and photos fill their box. */
+.hd-auc .hd-house { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Rust band under the header. */
+.hd-auc-band { background: var(--hd-rust); color: var(--hd-white); }
+
+.hd-auc-band-inner {
+  max-width: var(--hd-width);
+  margin: 0 auto;
+  padding: 44px 20px 36px;
+}
+
+.hd-auc-band h1 {
+  margin: 0 0 12px;
+  max-width: 720px;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.hd-auc-band p { margin: 0; max-width: 560px; font-size: 18px; }
+
+.hd-auc-main {
+  display: block;
+  max-width: var(--hd-width);
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* Tabs (joined two-button group) and the state filter. */
+.hd-auc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.hd-auc-tabs { display: flex; border: 1px solid #b9c5bd; border-radius: var(--hd-radius-sm); overflow: hidden; }
+
+.hd-auc main .hd-auc-tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hd-auc main .hd-auc-tabs a + a { border-left: 1px solid #b9c5bd; }
+.hd-auc main .hd-auc-tabs a:hover { background: #f1f5f2; }
+.hd-auc main .hd-auc-tabs a[aria-current="page"] { background: var(--hd-ink); color: var(--hd-white); }
+
+.hd-auc-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+
+.hd-auc-filter select,
+.hd-auc-filter button {
+  min-height: 46px;
+  border: 1px solid #b9c5bd;
+  border-radius: var(--hd-radius-sm);
+  padding: 0 10px;
+  font: inherit;
+  background: var(--hd-white);
+  color: var(--hd-ink);
+}
+
+.hd-auc-filter button { padding: 0 16px; font-weight: 600; cursor: pointer; }
+.hd-auc-filter button:hover { background: #f1f5f2; }
+
+/* Upcoming rows. */
+.hd-auc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px solid var(--hd-line);
+}
+
+.hd-auc-date { flex: 0 0 104px; line-height: 1; }
+.hd-auc-date b { display: block; font-size: 60px; font-weight: 800; letter-spacing: -0.05em; color: var(--hd-rust); }
+.hd-auc-date span { font-size: 15px; font-weight: 600; }
+.hd-auc-nodate { font-size: 15px; font-weight: 600; line-height: 1.3; color: #53615a; }
+
+.hd-auc-thumb { flex: 0 1 190px; height: 124px; border-radius: 10px; overflow: hidden; }
+
+.hd-auc-text { flex: 1 1 280px; min-width: 0; }
+.hd-auc-text h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+.hd-auc main .hd-auc-text h2 a { color: var(--hd-ink); }
+.hd-auc-meta { margin: 0; color: #53615a; }
+.hd-auc-how { margin: 8px 0 0; font-size: 15px; }
+
+.hd-auc-src { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.hd-auc-pub { color: #53615a; }
+
+.hd-auc-guide { flex: 0 1 170px; }
+.hd-auc-guide-k { display: block; font-size: 14px; color: #53615a; }
+.hd-auc-guide b { font-size: 18px; }
+.hd-auc-left { display: block; margin-top: 4px; font-size: 15px; }
+
+.hd-auc-empty { margin: 8px 0 0; padding: 28px; background: #e6f0e9; border-radius: var(--hd-radius-md); font-size: 17px; }
+
+/* Past sales: pale rust summary box per sale, then one row per lot. */
+.hd-auc-sale + .hd-auc-sale { margin-top: 28px; }
+
+.hd-auc-sale-box { background: #fbe6de; border-radius: var(--hd-radius-md); padding: 18px 20px; margin: 8px 0 14px; }
+.hd-auc-sale-box h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.01em; line-height: 1.3; }
+.hd-auc-sale-box p { margin: 0; overflow-wrap: anywhere; }
+
+.hd-auc-past-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-top: 1px solid var(--hd-line);
+}
+
+.hd-auc-lotno { flex: 0 0 56px; font-weight: 700; color: var(--hd-rust); }
+.hd-auc-past-text { flex: 3 1 300px; min-width: 0; }
+.hd-auc main a.hd-auc-past-title { display: block; color: var(--hd-ink); font-weight: 600; }
+.hd-auc-past-place { display: block; font-size: 15px; color: #53615a; }
+.hd-auc-past-text .hd-auc-src { margin-top: 2px; }
+.hd-auc-result { flex: 0 1 200px; font-size: 15px; }
+
+/* Lot page top band: drawing left, rust panel right (stacked on a phone). */
+.hd-lot-top { display: flex; flex-wrap: wrap; background: var(--hd-rust); color: var(--hd-white); }
+
+.hd-lot-art { flex: 1 1 480px; min-height: 300px; min-width: 0; position: relative; overflow: hidden; }
+.hd-lot-art .hd-house { position: absolute; inset: 0; }
+
+.hd-lot-panel {
+  flex: 1 1 400px;
+  min-width: 0;
+  padding: 32px clamp(20px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hd-auc .hd-lot-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--hd-white);
+  font-weight: 600;
+}
+
+.hd-auc .hd-lot-back:hover { color: #fbe6de; }
+
+.hd-lot-labels { margin: 4px 0 6px; }
+.hd-auc .hd-lot-top .record-label { background: var(--hd-white); color: #8f2a0e; }
+.hd-lot-status { display: inline-block; font-size: 14px; font-weight: 700; }
+
+.hd-lot-panel h1 { margin: 0 0 6px; font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; overflow-wrap: anywhere; }
+.hd-lot-line { margin: 0 0 22px; }
+.hd-lot-when-k { margin: 0; font-size: 15px; }
+.hd-lot-when { margin: 0 0 20px; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+
+.hd-lot-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hd-auc .hd-lot-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 2px solid var(--hd-white);
+  border-radius: var(--hd-radius-sm);
+  color: var(--hd-white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hd-auc .hd-lot-btn-outline:hover { background: var(--hd-white); color: #8f2a0e; }
+
+/* "What the notice says": label and value list. */
+.hd-lot-main { padding-top: 36px; }
+.hd-lot-main h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; }
+.hd-lot-facts { margin: 0; max-width: 860px; }
+
+.hd-lot-fact { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 12px 0; border-top: 1px solid var(--hd-line); }
+.hd-lot-fact dt { flex: 0 0 150px; color: #53615a; }
+.hd-lot-fact dd { margin: 0; flex: 1 1 240px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.hd-lot-fact dd.hd-lot-long { font-weight: 400; }
+.hd-lot-fact .auction-note,
+.hd-lot-fact .hd-auc-pub { font-weight: 400; }
+.hd-lot-src { overflow-wrap: anywhere; word-break: break-word; }
+
+.hd-lot-others { margin-top: 40px; max-width: 860px; }
+.hd-lot-others ul { list-style: none; margin: 0; padding: 0; }
+.hd-lot-others li { display: flex; gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--hd-line); }
+.hd-lot-others li a { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+
+@media (max-width: 639px) {
+  .hd-auc-row { gap: 14px 18px; }
+  .hd-auc-date { flex-basis: 88px; }
+  .hd-auc-date b { font-size: 48px; }
+  .hd-auc-thumb { flex: 1 1 160px; }
+  .hd-lot-art { flex-basis: 100%; }
+  .hd-lot-fact dt { flex-basis: 100%; }
 }

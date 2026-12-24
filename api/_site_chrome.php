@@ -20,7 +20,7 @@
  */
 
 /** Cache-busting version for redesign.css and site-header.js. Keep in step with the static pages. */
-const REDESIGN_CSS_VERSION = '20261224r2';
+const REDESIGN_CSS_VERSION = '20261224r3';
 
 /** The <head> lines that load Onest and redesign.css. Goes after styles.css. */
 function site_chrome_head_html(): string {

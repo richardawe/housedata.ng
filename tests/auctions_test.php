@@ -166,7 +166,8 @@ test('lot page: own title, description, canonical, "Auction lot" label', functio
     assert_same('https://housedata.ng/auction/amcon-auction-2026-03-11-lot-3-okota-lagos', $m['canonical']);
     assert_contains('Auction lot 3 offered by Asset Management Corporation of Nigeria (AMCON)', $m['description']);
     assert_contains('Bids closed 11 Mar 2026. Guide price: Not stated. Result: Result not published.', $m['description']);
-    assert_contains('Housedata.ng &middot; Auction lot', $html);
+    assert_contains('<h1>Lot 3: Detached house in Okota, Lagos</h1>', $html);
+    assert_not_contains('<header class="site-header">', $html, 'no old green title banner');
     assert_contains('<span class="record-label">Auction lot</span>', $html);
 });
 
@@ -174,7 +175,7 @@ test('lot page: seller, deadline, deposit, how to bid, source link, result', fun
     $html = auction_lot_html(auction_public_row($baseLot), [], utc('2026-12-24 12:00'));
     $text = page_meta($html)['text'];
     assert_contains('Asset Management Corporation of Nigeria (AMCON)', $text);
-    assert_contains('4:00 pm, Wednesday 11 March 2026 (Lagos time) — closed', $text);
+    assert_contains('4:00 pm, Wednesday 11 March 2026, Lagos time (closed)', $text);
     assert_contains('10% of the bid amount', $text);
     assert_contains('Sealed paper bids', $text);
     assert_contains('Bid box at 67 Marina.', $text);
@@ -214,7 +215,7 @@ test('/auctions render: upcoming soonest first, past most recent first, counts o
     preg_match_all('#href="/auction/(lot-[a-z])"#', $up, $m);
     assert_same(['lot-b', 'lot-a', 'lot-c'], $m[1]);
     assert_contains('Upcoming (3)', $up);
-    assert_contains('Past (2)', $up);
+    assert_contains('Past sales (2)', $up);
     assert_same('https://housedata.ng/auctions', page_meta($up)['canonical']);
     $past = auctions_list_html($lots, 'past', $now);
     preg_match_all('#href="/auction/(lot-[a-z])"#', $past, $m);
@@ -222,6 +223,201 @@ test('/auctions render: upcoming soonest first, past most recent first, counts o
     assert_same(2, substr_count($past, 'Result not published'));
     assert_same('https://housedata.ng/auctions?tab=past', page_meta($past)['canonical']);
     assert_true(page_meta($past)['title'] !== page_meta($up)['title'], 'each tab has its own title');
+});
+
+// --- R3: Auctions, Lot and PhoneLot mockups --------------------------
+
+/** Lots for the R3 list tests: two past (Lagos, Enugu) and two upcoming (Lagos, Kaduna). */
+function r3_lots(array $base): array {
+    $mk = fn (int $id, string $slug, string $n, ?string $d, array $x = []) => auction_public_row(array_merge($base,
+        ['id' => $id, 'slug' => $slug, 'lot_number' => $n, 'bid_deadline' => $d, 'source_name' => 'Naija Business (tenders and notices)'], $x));
+    return [
+        $mk(1, 'past-lagos', '1', '2026-03-11 15:00:00+00'),
+        $mk(2, 'past-enugu', '2', '2026-03-11 15:00:00+00', ['state' => 'Enugu', 'area' => 'GRA', 'property_type' => 'semi_detached_house']),
+        $mk(3, 'up-lagos', '1', '2027-01-14 15:00:00+00', ['event_id' => 2, 'property_type' => 'land', 'guide_price_kobo' => 18000000000]),
+        $mk(4, 'up-kaduna', '2', '2027-01-21 15:00:00+00', ['event_id' => 2, 'state' => 'Kaduna', 'area' => 'Kaduna South', 'property_type' => 'flat', 'deposit_percent' => null, 'bid_method' => null]),
+    ];
+}
+
+test('R3 /auctions: rust band, no green banner, joined tabs with counts and aria-current', function () use ($baseLot) {
+    $now = utc('2026-12-24 12:00');
+    foreach (['upcoming', 'past'] as $tab) {
+        $html = auctions_list_html(r3_lots($baseLot), $tab, $now);
+        assert_contains('<section class="hd-auc-band">', $html, $tab);
+        assert_contains('<h1>Property auctions, by closing date</h1>', $html, $tab);
+        assert_contains('<p>Public notices split into single properties, each linked to its source. Free to read.</p>', $html, $tab);
+        assert_not_contains('<header class="site-header">', $html, "$tab: no old green title banner");
+        assert_contains('<body class="ab-body hd-auc">', $html, $tab);
+        assert_true(strpos($html, '<header class="hd-header">') < strpos($html, 'hd-auc-band'), "$tab: band under the shared header");
+        $cur = $tab === 'past' ? '<a href="/auctions">Upcoming (2)</a><a href="/auctions?tab=past" aria-current="page">Past sales (2)</a>'
+                               : '<a href="/auctions" aria-current="page">Upcoming (2)</a><a href="/auctions?tab=past">Past sales (2)</a>';
+        assert_contains('<nav class="hd-auc-tabs" aria-label="Auction lists">' . $cur . '</nav>', $html, $tab);
+        assert_contains(auction_site_note(), $html, $tab);
+    }
+});
+
+test('R3 /auctions: state filter is a plain GET form listing only the states in the tab; unknown state shows all', function () use ($baseLot) {
+    $now = utc('2026-12-24 12:00');
+    $up = auctions_list_html(r3_lots($baseLot), 'upcoming', $now);
+    assert_contains('<form class="hd-auc-filter" action="/auctions" method="get"><label for="auc-state">State</label><select id="auc-state" name="state"><option value="">All states</option><option value="Kaduna">Kaduna</option><option value="Lagos">Lagos</option></select><button type="submit">Show</button></form>', $up);
+    $past = auctions_list_html(r3_lots($baseLot), 'past', $now, 'Enugu');
+    assert_contains('<input type="hidden" name="tab" value="past">', $past, 'keeps tab=past');
+    assert_contains('<option value="Enugu" selected>Enugu</option><option value="Lagos">Lagos</option>', $past);
+    assert_not_contains('Kaduna', $past, 'only states with lots in this tab');
+    assert_contains('href="/auction/past-enugu"', $past);
+    assert_not_contains('href="/auction/past-lagos"', $past);
+    assert_contains('2 lots (1 shown for this state)', $past);
+    assert_contains('Past sales (2)', $past, 'tab counts are not filtered');
+    foreach (['Atlantis', '<script>', 'kaduna'] as $bad) {
+        $all = auctions_list_html(r3_lots($baseLot), 'past', $now, $bad);
+        assert_contains('href="/auction/past-lagos"', $all, $bad);
+        assert_contains('href="/auction/past-enugu"', $all, $bad);
+        assert_contains('<option value="">All states</option><option value="Enugu">', $all, $bad);
+        assert_not_contains(' selected', $all, $bad);
+        assert_not_contains('<script>', $all, $bad);
+    }
+});
+
+test('R3 /auctions upcoming rows: date, drawing, label, heading link, seller · state, bid method and deposit, guide price, days left, source', function () use ($baseLot) {
+    $html = auctions_list_html(r3_lots($baseLot), 'upcoming', utc('2026-12-24 12:00'));
+    assert_same(2, substr_count($html, '<article class="hd-auc-row">'));
+    assert_same(2, substr_count($html, '<span class="record-label">Auction lot</span>'));
+    assert_contains('<div class="hd-auc-date"><b>14</b><span>January 2027</span></div>', $html);
+    assert_contains('<h2><a href="/auction/up-lagos">Lot 1: Land in Okota, Lagos</a></h2><p class="hd-auc-meta">AMCON · Lagos</p><p class="hd-auc-how">Sealed paper bids · 10% deposit</p>', $html);
+    assert_contains('<p class="hd-auc-how">Not stated · deposit not stated</p>', $html);
+    assert_same(2, substr_count($html, '<span class="record-label">Auction lot</span><span class="hd-auc-status">Open for bids</span>'));
+    assert_contains('<span class="hd-auc-guide-k">Guide price</span><b>₦180,000,000</b><span class="hd-auc-left">Closes in 22 days</span>', $html);
+    assert_contains('<span class="hd-auc-guide-k">Guide price</span><b><span class="popup-no-contact">Not stated</span></b><span class="hd-auc-left">Closes in 29 days</span>', $html);
+    assert_same(2, substr_count($html, '<p class="hd-auc-src"><a href="https://notices.example/amcon-11-lots/" target="_blank" rel="noopener">Source notice</a> <span class="hd-auc-pub">published by Naija Business (tenders and notices)</span></p>'));
+    // within a day, and no deadline
+    $soon = auction_public_row(array_merge($baseLot, ['bid_deadline' => '2026-12-24 20:00:00+00']));
+    assert_contains('Closes within a day', auctions_list_html([$soon], 'upcoming', utc('2026-12-24 12:00')));
+    $none = auctions_list_html([auction_public_row(array_merge($baseLot, ['bid_deadline' => null]))], 'upcoming', utc('2026-12-24 12:00'));
+    assert_contains('<div class="hd-auc-date hd-auc-nodate">Date not stated</div>', $none);
+    assert_not_contains('Closes in', $none);
+});
+
+test('R3 /auctions: honest empty state; past rows say "Result not published"', function () use ($baseLot) {
+    $now = utc('2026-12-24 12:00');
+    $past = [auction_public_row($baseLot)];
+    $up = auctions_list_html($past, 'upcoming', $now);
+    assert_contains('<p class="hd-auc-empty">No upcoming auction lots right now. <a href="/auctions?tab=past">See past auctions</a>.</p>', $up);
+    assert_not_contains('Set an alert', $up);
+    assert_not_contains('No result found yet', $up);
+    $html = auctions_list_html($past, 'past', $now);
+    assert_contains('<span class="hd-auc-lotno">Lot 3</span>', $html);
+    assert_contains('<span class="hd-auc-result">Result not published</span>', $html);
+    assert_not_contains('No result found yet', $html);
+    // a sale where one lot has a guide price does not say "no guide prices stated"
+    $two = r3_lots($baseLot);
+    $two[1]['guide_price_kobo'] = 100000;
+    assert_not_contains('no guide prices stated', auctions_list_html($two, 'past', $now));
+    assert_contains('no guide prices stated', auctions_list_html(r3_lots($baseLot), 'past', $now));
+});
+
+test('R3 source and publisher: sources.name when stored, otherwise the source link host', function () use ($baseLot) {
+    $named = auction_public_row(array_merge($baseLot, ['source_name' => 'Naija Business (tenders and notices)']));
+    assert_same('Naija Business (tenders and notices)', auction_publisher($named));
+    $host = auction_public_row(array_merge($baseLot, ['source_name' => null, 'source_url' => 'https://www.naijabusiness.com.ng/2026/02/x/']));
+    assert_same('naijabusiness.com.ng', auction_publisher($host));
+    $html = auction_lot_html($host, [], utc('2026-12-24 12:00'));
+    assert_contains('<span class="hd-auc-pub">Published by naijabusiness.com.ng</span>', $html);
+    assert_contains('<a class="hd-lot-btn-outline" href="https://www.naijabusiness.com.ng/2026/02/x/" target="_blank" rel="noopener">See source notice</a>', $html);
+    assert_contains('>Source notice</a> <span class="hd-auc-pub">published by naijabusiness.com.ng</span>', auctions_list_html([$host], 'past', utc('2026-12-24 12:00')));
+});
+
+test('R3 house drawings: chosen from the property type, decorative, tone by lot number; a public photo wins', function () use ($baseLot) {
+    $kinds = ['land' => 'land', 'terraced_house' => 'terrace', 'bungalow' => 'bungalow', 'flat' => 'block', 'duplex' => 'duplex',
+              'detached_house' => 'villa', 'semi_detached_house' => 'villa', 'commercial' => 'duplex', 'mixed_use' => 'duplex', 'other' => 'duplex', null => 'duplex'];
+    foreach ($kinds as $type => $kind) {
+        $lot = auction_public_row(array_merge($baseLot, ['property_type' => $type === '' ? null : $type]));
+        $svg = auction_lot_picture($lot);
+        assert_contains('<svg class="hd-house hd-house-' . $kind . '" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"', $svg, (string) $type);
+        assert_not_contains('role="img"', $svg);
+        assert_not_contains('<img', $svg);
+    }
+    assert_same(['day', 'dusk', 'clear'], [auction_drawing_tone(['lot_number' => '3']), auction_drawing_tone(['lot_number' => '1']), auction_drawing_tone(['lot_number' => '2'])]);
+    $html = auction_lot_html(auction_public_row($baseLot), [], utc('2026-12-24 12:00'));
+    assert_contains('<div class="hd-lot-art"><svg class="hd-house hd-house-villa"', $html);
+    $photo = auction_public_row(array_merge($baseLot, ['photo_path' => '/uploads/auctions/lot-3.jpg']));
+    assert_contains('<div class="hd-lot-art"><img class="hd-house" src="/uploads/auctions/lot-3.jpg" alt="Photo of auction lot 3" loading="lazy"></div>', auction_lot_html($photo, [], utc('2026-12-24 12:00')));
+    $offsite = auction_public_row(array_merge($baseLot, ['photo_path' => 'https://elsewhere.example/x.jpg']));
+    assert_not_contains('elsewhere.example', auction_lot_html($offsite, [], utc('2026-12-24 12:00')));
+});
+
+test('R3 lot page: top band with All auctions, h1, state · Lot N of M · seller, status label, deadline and source button', function () use ($baseLot) {
+    $now = utc('2026-12-24 12:00');
+    $lot = auction_public_row(array_merge($baseLot, ['source_name' => 'Naija Business (tenders and notices)']));
+    $sib = [auction_public_row(array_merge($baseLot, ['slug' => 'other-lot', 'lot_number' => '1'])),
+            auction_public_row(array_merge($baseLot, ['slug' => 'second-lot', 'lot_number' => '2'])), $lot];
+    $html = auction_lot_html($lot, $sib, $now);
+    $order = ['<header class="hd-header">', '<div class="hd-lot-top">', '<div class="hd-lot-art">', '<div class="hd-lot-panel">',
+              '<a class="hd-lot-back" href="/auctions?tab=past">All auctions</a>',
+              '<p class="hd-lot-labels"><span class="record-label">Auction lot</span><span class="hd-lot-status">Closed</span></p>',
+              '<h1>Lot 3: Detached house in Okota, Lagos</h1>', '<p class="hd-lot-line">Lagos. Lot 3 of 3, AMCON.</p>',
+              '<p class="hd-lot-when-k">Bids closed</p>', '<p class="hd-lot-when">4:00 pm, Wednesday 11 March 2026, Lagos time</p>',
+              'See source notice</a>', '<h2>What the notice says</h2>', '<dl class="hd-lot-facts">',
+              '<section class="hd-lot-others"><h2>Other lots in this sale</h2>', auction_site_note(), '<footer class="hd-footer">'];
+    $last = -1;
+    foreach ($order as $s) {
+        $p = strpos($html, $s);
+        assert_true($p !== false && $p > $last, "in order: $s");
+        $last = $p;
+    }
+    assert_contains('<li><span class="hd-auc-lotno">Lot 1</span><a href="/auction/other-lot">Lot 1: Detached house in Okota, Lagos</a></li>', $html);
+    // every fact the page showed before, in the label-and-value list
+    preg_match_all('#<dt>([^<]+)</dt>#', $html, $m);
+    assert_same(['Result', 'Record', 'Seller', 'Auctioneer', 'Sale', 'Lot number', 'Property type', 'Address', 'Area', 'LGA', 'State',
+                 'Description', 'Title documents', 'Guide price', 'Bid deadline', 'Deposit', 'Bid method', 'How to bid', 'Contacts', 'Source notice'], $m[1]);
+    assert_contains('<dt>Auctioneer</dt><dd><span class="popup-no-contact">Not stated</span></dd>', $html);
+    assert_contains("Sealed bids.<br>\nBid box at 67 Marina.", $html, 'full how-to-bid text kept');
+    assert_contains('Published by Naija Business (tenders and notices)', $html);
+    // an open lot counts down and links back to the upcoming tab
+    $open = auction_public_row(array_merge($baseLot, ['bid_deadline' => '2027-01-14 15:00:00+00']));
+    $o = auction_lot_html($open, [], $now);
+    assert_contains('<a class="hd-lot-back" href="/auctions">All auctions</a>', $o);
+    assert_contains('<span class="hd-lot-status">Open for bids</span>', $o);
+    assert_contains('<p class="hd-lot-when-k">Bids close in 22 days</p><p class="hd-lot-when">4:00 pm, Thursday 14 January 2027, Lagos time</p>', str_replace("\n    ", '', $o));
+    assert_contains('<p class="hd-lot-line">Lagos. Lot 3, AMCON.</p>', $o, 'no "of M" without the sale list');
+    $nd = auction_lot_html(auction_public_row(array_merge($baseLot, ['bid_deadline' => null])), [], $now);
+    assert_contains('<p class="hd-lot-when">Not stated</p>', $nd);
+    foreach (['sold' => 'Sold', 'unsold' => 'Unsold', 'withdrawn' => 'Withdrawn'] as $st => $label) {
+        $x = auction_public_row(array_merge($baseLot, ['status' => $st, 'result_source_url' => 'https://bank.example/r.pdf']));
+        assert_contains('<span class="hd-lot-status">' . $label . '</span>', auction_lot_html($x, [], $now));
+    }
+});
+
+test('R3: a sold price shows only when the result is recorded with where it was published', function () use ($baseLot) {
+    $now = utc('2026-12-24 12:00');
+    $with = auction_public_row(array_merge($baseLot, ['status' => 'sold', 'sold_price_kobo' => 3000000000, 'result_source_url' => 'https://bank.example/results.pdf']));
+    foreach ([auction_lot_html($with, [], $now), auctions_list_html([$with], 'past', $now)] as $html) {
+        assert_contains('Sold for ₦30,000,000 (<a href="https://bank.example/results.pdf" target="_blank" rel="noopener">where it was published</a>)', $html);
+    }
+    $without = auction_public_row(array_merge($baseLot, ['status' => 'sold', 'sold_price_kobo' => 3000000000, 'result_source_url' => null]));
+    foreach ([auction_lot_html($without, [], $now), auctions_list_html([$without], 'past', $now)] as $html) {
+        assert_not_contains('₦30,000,000', $html);
+        assert_contains('Sold (price not published)', $html);
+    }
+});
+
+test('R3: omitted mockup features, no sample content, no contacts, no links to pages that do not exist', function () use ($baseLot) {
+    $now = utc('2026-12-24 12:00');
+    $lots = r3_lots($baseLot);
+    $pages = [
+        'upcoming' => auctions_list_html($lots, 'upcoming', $now), 'past' => auctions_list_html($lots, 'past', $now),
+        'empty' => auctions_list_html([], 'upcoming', $now), 'lot' => auction_lot_html($lots[0], $lots, $now), 'open lot' => auction_lot_html($lots[2], $lots, $now),
+    ];
+    $banned = ['Get new lots by email', 'Alert me', 'type="email"', 'you@example.com', 'Watch this lot', 'Watching this lot', 'Before you bid',
+               'Plan your bid', 'Your bid in naira', 'For sale nearby', 'Sample', 'sample', 'Verified', 'Title document seen', 'Seller identity checked',
+               'Copy saved', 'saved copy', 'No result found yet', 'Set an alert', '6-bed detached house, Isolo', 'Bank recovery sale', '.dc.html', 'tel:', 'mailto:'];
+    foreach ($pages as $name => $html) {
+        foreach ($banned as $s) assert_not_contains($s, $html, $name);
+        preg_match_all('#href="([^"]*)"#', $html, $m);
+        foreach ($m[1] as $href) {
+            assert_true(preg_match('#^(https?://[^/]+)?/?(for-sale|sell|account)(/|\?|$|\.|\#)#', $href) !== 1, "$name links to $href");
+        }
+        assert_not_contains('<header class="site-header">', $html, $name);
+    }
 });
 
 test('sitemap: /auctions and one entry per lot after the estates; unchanged with no lots', function () {
@@ -598,7 +794,7 @@ test('/auctions: upcoming tab lists open lots, closing date first; AMCON lots ar
     assert_same('https://housedata.ng/auctions', $m['canonical']);
     assert_same('Property auctions in Nigeria — upcoming lots — Housedata.ng', $m['title']);
     assert_contains('Upcoming (3)', $r['body']);
-    assert_contains('Past (11)', $r['body']);
+    assert_contains('Past sales (11)', $r['body']);
     assert_not_contains('/auction/amcon-', $r['body']);
     assert_contains('Open for bids', $r['body']);
     assert_contains('Auction lot', $r['body']);
@@ -613,10 +809,30 @@ test('/auctions?tab=past: the 11 AMCON lots, closed, each "Result not published"
     assert_same('https://housedata.ng/auctions?tab=past', $m['canonical']);
     assert_same(11, preg_match_all('#href="/auction/amcon-auction-2026-03-11-lot-#', $r['body']));
     assert_same(11, substr_count($r['body'], 'Result not published'));
-    assert_same(11, substr_count($r['body'], '4:00 pm, Wednesday 11 March 2026 (Lagos time)'));
-    assert_same(11, substr_count($r['body'], 'Guide price</span><span><span class="popup-no-contact">Not stated'));
+    // One sale box for the notice: closing date, summary from stored fields, source with publisher.
+    assert_same(1, substr_count($r['body'], '<div class="hd-auc-sale-box">'));
+    assert_contains('<h2>AMCON auction sales of properties (11 lots), bids closed 11 March 2026</h2>', $r['body']);
+    assert_contains('11 lots, sealed paper bids, 10% deposit, no guide prices stated.', $r['body']);
+    assert_contains('>Read the published notice</a> <span class="hd-auc-pub">(published by Naija Business (tenders and notices))</span>', $r['body']);
+    // Each lot row keeps its label, its source link and the publisher.
+    assert_same(11, substr_count($r['body'], '<div class="hd-auc-past-row">'));
+    assert_same(11, substr_count($r['body'], '<span class="record-label">Auction lot</span>'));
+    assert_same(11, substr_count($r['body'], '>Source notice</a> <span class="hd-auc-pub">published by Naija Business (tenders and notices)</span>'));
+    assert_not_contains('₦', $r['body'], 'no price invented');
     assert_contains('href="/auction/' . $amconSlug . '"', $r['body']);
     assert_same(200, http('GET', '/auctions/')['status']);
+});
+
+test('R3 /auctions?state=Enugu&tab=past: only the six Enugu lots; the filter lists the five states; unknown state shows all 11', function () {
+    $r = http('GET', '/auctions?state=Enugu&tab=past');
+    assert_same(200, $r['status']);
+    assert_same(6, preg_match_all('#<a class="hd-auc-past-title" href="/auction/amcon-auction-2026-03-11-lot-#', $r['body']));
+    assert_contains('11 lots (6 shown for this state), sealed paper bids, 10% deposit, no guide prices stated.', $r['body']);
+    assert_contains('<option value="">All states</option><option value="Enugu" selected>Enugu</option><option value="Kaduna">Kaduna</option><option value="Kogi">Kogi</option><option value="Lagos">Lagos</option><option value="Ogun">Ogun</option></select>', $r['body']);
+    assert_same('https://housedata.ng/auctions?tab=past', page_meta($r['body'])['canonical']);
+    $all = http('GET', '/auctions?state=Nowhere&tab=past');
+    assert_same(11, preg_match_all('#<a class="hd-auc-past-title" href="/auction/amcon-auction-2026-03-11-lot-#', $all['body']));
+    assert_same(11, preg_match_all('#<a class="hd-auc-past-title" href=#', http('GET', '/auctions?tab=past&state[]=x')['body']), 'array input ignored');
 });
 
 test('/auction/{slug}: an AMCON lot page with seller, deadline, deposit, how to bid, source and result', function () use ($amconSlug) {
@@ -626,7 +842,7 @@ test('/auction/{slug}: an AMCON lot page with seller, deadline, deposit, how to 
     assert_same('https://housedata.ng/auction/' . $amconSlug, $m['canonical']);
     assert_same('Lot 7: Detached house in GRA, Enugu — AMCON auction — Housedata.ng', $m['title']);
     assert_contains('Guide price: Not stated. Result: Result not published.', $m['description']);
-    foreach (['Asset Management Corporation of Nigeria (AMCON)', '4:00 pm, Wednesday 11 March 2026 (Lagos time) — closed', '10% of the bid amount',
+    foreach (['Asset Management Corporation of Nigeria (AMCON)', '4:00 pm, Wednesday 11 March 2026, Lagos time (closed)', '10% of the bid amount',
               'Sealed paper bids', 'Plot 417 Tigris Crescent', 'Result not published', 'Original not found', 'Plot No. 3A Mount Street on Park Avenue',
               'phone numbers in this notice differ', 'Other lots in this sale'] as $s) {
         assert_contains($s, $m['text']);
@@ -636,6 +852,19 @@ test('/auction/{slug}: an AMCON lot page with seller, deadline, deposit, how to 
         assert_not_contains($s, $r['body'], 'no contact is published');
     }
     assert_not_contains('₦', $r['body'], 'no price invented');
+    // R3: top band, "Lot 7 of 11", publisher, house drawing (no photos are stored), no green banner
+    assert_contains('<p class="hd-lot-line">Enugu. Lot 7 of 11, AMCON.</p>', $r['body']);
+    assert_contains('<p class="hd-lot-when-k">Bids closed</p>', $r['body']);
+    assert_contains('Published by Naija Business (tenders and notices)', $r['body']);
+    assert_contains('<div class="hd-lot-art"><svg class="hd-house hd-house-villa"', $r['body']);
+    assert_contains('<a class="hd-lot-back" href="/auctions?tab=past">All auctions</a>', $r['body']);
+    assert_not_contains('<header class="site-header">', $r['body']);
+    assert_same(0, count_rows('SELECT count(*) FROM media'));
+});
+
+test('/auction/{slug}: POST is refused with 405', function () use ($amconSlug) {
+    assert_same(405, http('POST', '/auction/' . $amconSlug)['status']);
+    assert_same(405, http('POST', '/auctions')['status']);
 });
 
 test('/auction/{slug}: unknown, malformed or upper-case slugs return 404', function () {
@@ -656,7 +885,7 @@ test('a published result shows on the lot page and moves the lot to Past', funct
     $page = http('GET', '/auction/' . $lot['slug']);
     assert_contains('Sold for ₦30,000,000', $page['body']);
     assert_contains('href="https://bank.example/results.pdf"', $page['body']);
-    assert_contains('Past (12)', http('GET', '/auctions')['body']);
+    assert_contains('Past sales (12)', http('GET', '/auctions')['body']);
     assert_same(1, count_rows("SELECT count(*) FROM price_history WHERE kind = 'sold' AND amount_kobo = 3000000000"));
 });
 

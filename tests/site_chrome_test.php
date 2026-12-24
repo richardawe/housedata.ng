@@ -231,13 +231,14 @@ test('every page loads Onest and redesign.css (versioned); pages with styles.css
         assert_contains('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap', $html, $name);
         assert_contains('href="/redesign.css?v=' . REDESIGN_CSS_VERSION . '"', $html, $name);
         assert_not_contains('redesign.css?v=20261224r1', $html, $name);
+        assert_not_contains('redesign.css?v=20261224r2', $html, $name);
         $styles = strpos($html, 'styles.css?v=20260716');
         if ($name !== '404.html' && $name !== '/ (homepage)') { // 404.html has its own inline styles; the homepage needs only redesign.css
             assert_true($styles !== false, "$name: styles.css?v=20260716 still loaded");
             assert_true($styles < strpos($html, '/redesign.css?v='), "$name: redesign.css loads after styles.css");
         }
     }
-    assert_same('20261224r2', REDESIGN_CSS_VERSION);
+    assert_same('20261224r3', REDESIGN_CSS_VERSION);
 });
 
 test('/estates (estates.html): the whole map page moved unchanged, header inside .hd-screen, scripts versioned', function () use ($repo) {
@@ -366,12 +367,36 @@ test('redesign.css: design colours, Onest, 1240px width, 3px yellow focus, phone
     $css = file_get_contents("$repo/redesign.css");
     foreach (['#0b5d3b', '#12201a', '#a9d3e6', '#b93a16', '#ffc83d', '#dfe5e0', '1240px', '"Onest"',
               'outline: 3px solid var(--hd-yellow)', '@media (max-width: 639px)', '.hd-list-btn', '.hd-nav .hd-soon', '.hd-sr',
-              '.hd-home-hero', '.hd-home-auctions', '.hd-home-sell'] as $s) {
+              '.hd-home-hero', '.hd-home-auctions', '.hd-home-sell',
+              '.hd-auc-band', '.hd-auc-tabs', '.hd-auc-row', '.hd-auc-sale-box', '.hd-lot-top', '.hd-lot-panel', '.hd-lot-facts', '#fbe6de'] as $s) {
         assert_contains($s, $css);
     }
     assert_not_contains('.hd-signin', $css);
     // scoped: no bare element or body rules that would restyle existing pages
     assert_true(preg_match('#^\s*(body|html|a|p|h[1-6]|main|header|footer|nav)\s*[{,]#m', $css) !== 1, 'no unscoped element rules');
+});
+
+test('auction list and lot pages (R3): no green title banner, the rust band or top band, and the source link wraps on a phone', function () use ($pages, $repo) {
+    foreach (['/auctions', '/auctions?tab=past', '/auction/{slug}'] as $name) {
+        $html = $pages[$name][0];
+        assert_not_contains('<header class="site-header">', $html, $name);
+        assert_not_contains('class="eyebrow"', $html, $name);
+        assert_contains('<body class="ab-body hd-auc">', $html, $name);
+        assert_true(strpos($html, '</header>') < strpos($html, $name === '/auction/{slug}' ? '<div class="hd-lot-top">' : '<section class="hd-auc-band">'), "$name: band under the shared header");
+    }
+    $css = file_get_contents("$repo/redesign.css");
+    assert_true(preg_match('#\.hd-lot-src \{[^}]*overflow-wrap: anywhere#', $css) === 1, 'source link text wraps');
+    // R3 styles are scoped too: every new rule starts with .hd-auc or .hd-lot
+    $r3 = substr($css, strpos($css, '*/', strpos($css, 'auctions list and lot pages (R3')) + 2);
+    $r3 = preg_replace('#/\*.*?\*/#s', '', $r3);
+    preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r3, $m);
+    $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
+    assert_true(count($selectors) > 50, 'found the R3 rules');
+    foreach ($selectors as $sel) {
+        foreach (explode(',', $sel) as $one) {
+            assert_true(preg_match('#^\s*\.hd-(auc|lot|house)#', $one) === 1, 'unscoped R3 rule: ' . trim($one));
+        }
+    }
 });
 
 test('routes: /estates in .htaccess and the dev router; the map links point at /estates', function () use ($repo) {

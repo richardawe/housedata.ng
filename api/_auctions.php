@@ -91,10 +91,6 @@ const AUCTION_STATUS_LABEL = [
     'upcoming' => 'Open for bids', 'closed' => 'Closed', 'sold' => 'Sold', 'unsold' => 'Unsold',
     'withdrawn' => 'Withdrawn', 'result_not_published' => 'Closed',
 ];
-const AUCTION_STATUS_CLASS = [
-    'upcoming' => 'progress', 'closed' => 'completed', 'sold' => 'completed', 'unsold' => 'completed',
-    'withdrawn' => 'announced', 'result_not_published' => 'completed',
-];
 
 /** The "Result" line. Only a recorded result is ever shown; nothing is estimated. */
 function auction_lot_result_text(string $effective, $soldPriceKobo, string $currency = 'NGN'): string {
@@ -405,11 +401,16 @@ const AUCTION_PUBLIC_SELECT = "
            e.auctioneer, e.bid_deadline, e.deposit_percent, e.deposit_amount_kobo, e.currency AS event_currency,
            e.bid_method, e.how_to_bid, e.source_url, e.original_status, e.private_terms,
            (e.review_flags @> '[{\"code\": \"contact_conflict\"}]'::jsonb) AS has_contact_conflict,
-           sd.address AS source_document_address
+           sd.address AS source_document_address,
+           src.name AS source_name,
+           (SELECT m.path FROM media m
+             WHERE m.auction_lot_id = l.id AND m.kind = 'photo' AND m.visibility = 'public'
+             ORDER BY m.sort_order, m.id LIMIT 1) AS photo_path
     FROM auction_lots l
     JOIN auction_events e ON e.id = l.event_id
     LEFT JOIN properties p ON p.id = l.property_id
     LEFT JOIN source_documents sd ON sd.id = e.source_document_id
+    LEFT JOIN sources src ON src.id = e.source_id
     WHERE l.slug IS NOT NULL";
 
 /** Every public lot (past lots included, permanently), private names removed. */
@@ -514,13 +515,9 @@ function auction_lot_meta_description(array $lot, DateTimeInterface $now): strin
         . (PROPERTY_TYPE_LABEL[$lot['property_type'] ?? ''] ?? 'property') . ' in ' . implode(', ', place_parts($lot, ['area', 'lga', 'state'])) . ', Nigeria. '
         . ($eff === 'upcoming' ? 'Bids close ' : 'Bids closed ') . ($date ?? NOT_STATED) . '. '
         . 'Guide price: ' . $guide . '. '
-        . ($eff === 'upcoming' ? '' : 'Result: ' . auction_lot_result_text($eff, $lot['sold_price_kobo'] ?? null, $lot['currency'] ?? 'NGN') . '.');
+        . ($eff === 'upcoming' ? '' : 'Result: ' . auction_lot_result_text($eff, auction_public_sold_price($lot, $eff), $lot['currency'] ?? 'NGN') . '.');
     $text = trim(preg_replace('/\s+/u', ' ', $text));
     return mb_strlen($text) > 300 ? rtrim(mb_substr($text, 0, 297)) . '…' : $text;
-}
-
-function page_row(string $label, string $valueHtml): string {
-    return '<div class="popup-row estate-page-row"><span class="k">' . h($label) . '</span><span>' . $valueHtml . '</span></div>';
 }
 
 function multiline_or_not_stated($value): string {
@@ -528,7 +525,126 @@ function multiline_or_not_stated($value): string {
     return $v === null ? value_or_not_stated(null) : nl2br(h($v), false);
 }
 
-/** Shared <head> for the auction pages: same fonts, icons and stylesheet as the estate page. */
+/** "4:00 pm, Wednesday 11 March 2026, Lagos time" (the R3 lot page and list wording), or null. */
+function format_deadline_lagos_long(?string $ts): ?string {
+    $d = parse_timestamp($ts);
+    return $d ? $d->setTimezone(lagos_tz())->format('g:i a, l j F Y') . ', Lagos time' : null;
+}
+
+/** Whole days until the deadline, rounded up (1 = within a day), or null with no deadline. */
+function auction_days_left(?string $deadline, DateTimeInterface $now): ?int {
+    $d = parse_timestamp($deadline);
+    if ($d === null) return null;
+    return max(1, (int) ceil(($d->getTimestamp() - $now->getTimestamp()) / 86400));
+}
+
+/** "10% deposit", "₦5,000,000 deposit" or "deposit not stated". */
+function auction_deposit_short(array $lot): string {
+    if (stated($lot['deposit_percent'] ?? null) !== null) {
+        return rtrim(rtrim((string) $lot['deposit_percent'], '0'), '.') . '% deposit';
+    }
+    if (stated($lot['deposit_amount_kobo'] ?? null) !== null) {
+        return format_kobo((int) $lot['deposit_amount_kobo'], $lot['event_currency'] ?? 'NGN') . ' deposit';
+    }
+    return 'deposit not stated';
+}
+
+/** "Sealed paper bids · 10% deposit", from the stored fields only. */
+function auction_how_line(array $lot): string {
+    return (AUCTION_BID_METHOD_LABEL[$lot['bid_method'] ?? ''] ?? NOT_STATED) . ' · ' . auction_deposit_short($lot);
+}
+
+/** Who published the source notice: sources.name, or else the source link's host. */
+function auction_publisher(array $lot): ?string {
+    $name = stated($lot['source_name'] ?? null);
+    if ($name !== null) return $name;
+    $u = auction_source_link($lot);
+    $host = $u !== null ? parse_url($u, PHP_URL_HOST) : null;
+    return is_string($host) && $host !== '' ? preg_replace('/^www\./i', '', strtolower($host)) : null;
+}
+
+/** The source link with its publisher, for list rows. Every lot keeps this. */
+function auction_source_line(array $lot): string {
+    $u = auction_source_link($lot);
+    if ($u === null) return '<p class="hd-auc-src">Source notice: ' . value_or_not_stated(null) . '</p>';
+    $pub = auction_publisher($lot);
+    return '<p class="hd-auc-src"><a href="' . h($u) . '" target="_blank" rel="noopener">Source notice</a>'
+        . ($pub !== null ? ' <span class="hd-auc-pub">published by ' . h($pub) . '</span>' : '') . '</p>';
+}
+
+/** The link where a lot's result was published, or null. */
+function auction_result_source(array $lot): ?string {
+    $u = stated($lot['result_source_url'] ?? null);
+    return ($u !== null && preg_match('#^https?://#i', $u)) ? $u : null;
+}
+
+/** The sold price a public page may show: only when the result is recorded with where it was published. */
+function auction_public_sold_price(array $lot, string $eff) {
+    return ($eff === 'sold' && auction_result_source($lot) !== null) ? ($lot['sold_price_kobo'] ?? null) : null;
+}
+
+/** The result line, with "where it was published" when recorded. */
+function auction_result_html(array $lot, string $eff): string {
+    $u = auction_result_source($lot);
+    $html = h(auction_lot_result_text($eff, auction_public_sold_price($lot, $eff), $lot['currency'] ?? 'NGN'));
+    if (in_array($eff, ['sold', 'unsold'], true) && $u !== null) {
+        $html .= ' (<a href="' . h($u) . '" target="_blank" rel="noopener">where it was published</a>)';
+    }
+    return $html;
+}
+
+// ---------------------------------------------------------------------
+// House drawings (from the House mockup), shown when a lot has no photo
+// ---------------------------------------------------------------------
+
+const AUCTION_DRAWING_FOR_TYPE = [
+    'land' => 'land', 'terraced_house' => 'terrace', 'bungalow' => 'bungalow', 'flat' => 'block',
+    'duplex' => 'duplex', 'detached_house' => 'villa', 'semi_detached_house' => 'villa',
+];
+const AUCTION_DRAWING_TONES = [
+    'day' => ['sky' => '#cfe6ec', 'sun' => '#fff3c4', 'far' => '#a9cbb4', 'wall' => '#fbf6ea', 'shade' => '#e6dbc4'],
+    'dusk' => ['sky' => '#ffd9a8', 'sun' => '#ff9b54', 'far' => '#d9a77c', 'wall' => '#fff4e2', 'shade' => '#ecc9a0'],
+    'clear' => ['sky' => '#a9d3e6', 'sun' => '#ffe08a', 'far' => '#7fb39a', 'wall' => '#ffffff', 'shade' => '#dbe4e4'],
+];
+
+/** Drawing kind from the stored property type; anything else (commercial, mixed use, other, not stated) gets the duplex. */
+function auction_drawing_kind(array $lot): string {
+    return AUCTION_DRAWING_FOR_TYPE[$lot['property_type'] ?? ''] ?? 'duplex';
+}
+
+/** Tone (day, dusk, clear) from the lot number, for variety only. */
+function auction_drawing_tone(array $lot): string {
+    $n = (string) ($lot['lot_number'] ?? '');
+    $i = ctype_digit($n) ? (int) $n : crc32($n);
+    return array_keys(AUCTION_DRAWING_TONES)[abs($i) % 3];
+}
+
+/** The inline SVG drawing. Decorative: hidden from screen readers, so nobody takes it for a photo. */
+function auction_house_svg(string $kind, string $tone): string {
+    $shapes = [
+        'duplex' => '<circle cx="330" cy="58" r="24" fill="{sun}"/><path d="M0 176c50-30 96-22 140-8s90-26 150-14 80 6 110 0v106H0z" fill="{far}"/><rect y="212" width="400" height="48" fill="#c98a5e"/><path d="M0 232h400v28H0z" fill="#b4734a"/><path d="M66 214c-2-40 0-74 6-104l6 1c-4 32-5 66-3 103z" fill="#7a5a3c"/><path d="M74 110c-22-14-40-8-50 10 18-8 34-8 50-6-14 6-24 18-24 34 8-16 16-24 27-30 4 14 14 24 30 28-8-12-14-20-22-32 14-2 26 4 36 16-4-22-22-34-44-24 4-10 12-16 24-18-14-6-26 2-27 22z" fill="#1f6b45"/><rect x="118" y="92" width="196" height="122" fill="{wall}"/><path d="M250 92h64v122h-64z" fill="{shade}"/><path d="M104 82h224v13H104z" fill="#26332d"/><path d="M118 95h196v7H118z" fill="#00000022"/><rect x="132" y="108" width="62" height="38" fill="#26414a"/><path d="M132 108h62l-40 38h-22z" fill="#47707c"/><rect x="264" y="110" width="34" height="34" fill="#26414a"/><path d="M264 110h34l-24 34h-10z" fill="#3d626d"/><path d="M112 150h144v9H112z" fill="#26332d"/><path d="M124 136h78v14h-78z" fill="#ffffff66"/><path d="M124 135h78v2h-78z" fill="#26332d"/><rect x="132" y="168" width="44" height="46" fill="#26414a"/><path d="M132 168h44l-30 46h-14z" fill="#47707c"/><rect x="196" y="166" width="30" height="48" fill="#8a4b26"/><circle cx="220" cy="191" r="2" fill="#ffc83d"/><rect x="258" y="170" width="50" height="44" fill="#26332d"/><path d="M258 178h50M258 187h50M258 196h50M258 205h50" stroke="#46564e" stroke-width="1.5"/><path d="M318 214c-4-16 6-28 18-26 6-12 26-10 28 4 14 0 18 14 12 22z" fill="#1f6b45"/><path d="M340 214c0-10 8-18 18-16 12-2 20 8 18 16z" fill="#175438"/><path d="M0 214h400v4H0z" fill="#00000018"/>',
+        'terrace' => '<circle cx="62" cy="60" r="22" fill="{sun}"/><path d="M0 170c70-24 130-10 200-14s140-16 200 0v104H0z" fill="{far}"/><rect y="212" width="400" height="48" fill="#a9b0a9"/><path d="M0 232h400v28H0z" fill="#8f9891"/><path d="M20 246h50M110 246h50M200 246h50M290 246h50" stroke="#ffffff" stroke-width="3"/><rect x="34" y="96" width="110" height="118" fill="{wall}"/><rect x="144" y="84" width="110" height="130" fill="{shade}"/><rect x="254" y="96" width="112" height="118" fill="{wall}"/><path d="M28 86h118v12H28zM140 74h118v12H140zM252 86h120v12H252z" fill="#6e2a16"/><path d="M50 112h34v32H50zM98 112h30v32H98zM160 102h34v36h-34zM208 102h30v36h-30zM270 112h34v32h-34zM318 112h32v32h-32z" fill="#26414a"/><path d="M50 112h34l-22 32H50zM160 102h34l-24 36h-10zM270 112h34l-22 32h-12z" fill="#47707c"/><path d="M34 154h110v6H34zM144 148h110v6H144zM254 154h112v6H254z" fill="#00000026"/><path d="M54 168h26v46H54zM164 164h26v50h-26zM274 168h26v46h-26z" fill="#8a4b26"/><path d="M94 172h40v42H94zM204 168h40v46h-40zM314 172h40v42h-40z" fill="#26332d"/><path d="M0 214c6-20 28-20 32 0zM368 214c4-18 28-18 32 0z" fill="#1f6b45"/>',
+        'bungalow' => '<circle cx="318" cy="66" r="26" fill="{sun}"/><path d="M0 168c60-34 110-24 170-10s150-34 230-6v108H0z" fill="{far}"/><rect y="210" width="400" height="50" fill="#8fae6a"/><path d="M0 232h400v28H0z" fill="#779a55"/><path d="M176 212h44l34 48h-106z" fill="#e0c49c"/><rect x="74" y="142" width="250" height="70" fill="{wall}"/><path d="M230 142h94v70h-94z" fill="{shade}"/><path d="M56 146 112 90h176l56 56z" fill="#a33d1c"/><path d="M230 90h58l56 56H230z" fill="#842f14"/><path d="M74 146h250v7H74z" fill="#00000022"/><rect x="96" y="164" width="48" height="30" fill="#26414a"/><path d="M96 164h48l-28 30H96z" fill="#47707c"/><rect x="184" y="160" width="28" height="52" fill="#6b3a1e"/><rect x="250" y="164" width="50" height="30" fill="#26414a"/><path d="M275 164v30M120 164v30" stroke="#ffffff" stroke-width="2"/><path d="M340 212c-8-34 8-62 24-62s30 28 20 62z" fill="#1f6b45"/><path d="M364 150c16 0 30 28 20 62h-18z" fill="#175438"/><path d="M20 212c-4-18 8-30 20-26 12-4 24 10 18 26z" fill="#1f6b45"/>',
+        'block' => '<circle cx="70" cy="70" r="24" fill="{sun}"/><path d="M20 120h50v100H20zM340 96h44v124h-44zM300 134h30v86h-30z" fill="{far}"/><rect y="214" width="400" height="46" fill="#a9b0a9"/><path d="M0 234h400v26H0z" fill="#8f9891"/><rect x="112" y="40" width="130" height="176" fill="{wall}"/><rect x="242" y="40" width="52" height="176" fill="{shade}"/><path d="M104 32h198v11H104z" fill="#26332d"/><path d="M126 58h40v22h-40zM184 58h40v22h-40zM126 98h40v22h-40zM184 98h40v22h-40zM126 138h40v22h-40zM184 138h40v22h-40zM256 58h24v22h-24zM256 98h24v22h-24zM256 138h24v22h-24z" fill="#26414a"/><path d="M126 58h40l-24 22h-16zM184 98h40l-24 22h-16zM126 138h40l-24 22h-16z" fill="#47707c"/><path d="M120 82h110v7H120zM120 122h110v7H120zM120 162h110v7H120z" fill="#0b5d3b"/><rect x="158" y="180" width="38" height="36" fill="#26414a"/><path d="M150 174h54v7h-54z" fill="#26332d"/><path d="M58 216c-6-26 6-44 20-44s28 18 20 44zM308 216c-4-20 6-32 18-32s22 12 18 32z" fill="#1f6b45"/>',
+        'land' => '<circle cx="300" cy="62" r="26" fill="{sun}"/><path d="M0 150c60-30 120-26 190-10s140-24 210-4v124H0z" fill="{far}"/><path d="M0 158c100-12 260-10 400 0v102H0z" fill="#8fae6a"/><path d="M0 214c120-14 280-10 400 4v42H0z" fill="#779a55"/><path d="M112 168h176l60 68H52z" fill="#c98a5e"/><path d="M112 168h176l60 68H52z" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="9 7"/><path d="M108 146h8v26h-8zM284 146h8v26h-8zM46 208h10v32H46zM344 208h10v32h-10z" fill="#ffffff"/><path d="M108 146h8v8h-8zM284 146h8v8h-8zM46 208h10v9H46zM344 208h10v9h-10z" fill="#b93a16"/><path d="M12 168c-4-30 8-50 20-50s28 20 20 50zM352 160c-4-26 8-44 20-44s26 18 20 44z" fill="#1f6b45"/>',
+        'villa' => '<circle cx="336" cy="58" r="22" fill="{sun}"/><path d="M0 160c70-40 130-26 190-12s140-30 210-4v116H0z" fill="{far}"/><rect x="88" y="98" width="224" height="114" fill="{wall}"/><path d="M236 98h76v114h-76z" fill="{shade}"/><path d="M72 102 122 54h156l50 48z" fill="#7b3420"/><path d="M236 54h42l50 48h-92z" fill="#622614"/><path d="M158 102l42-32 42 32z" fill="#f6efe2"/><path d="M164 102h10v90h-10zM226 102h10v90h-10z" fill="#ffffff"/><path d="M104 116h40v28h-40zM184 116h32v28h-32zM256 116h38v28h-38z" fill="#26414a"/><path d="M104 116h40l-24 28h-16zM184 116h32l-20 28h-12z" fill="#47707c"/><path d="M0 184h150v32H0zM252 184h148v32H252z" fill="#e6dcc8"/><path d="M0 180h150v6H0zM252 180h148v6H252z" fill="#bfae8f"/><path d="M150 176h8v40h-8zM244 176h8v40h-8z" fill="#8d7c5f"/><path d="M160 184v32M170 184v32M180 184v32M190 184v32M201 184v32M212 184v32M222 184v32M233 184v32M158 190h86" stroke="#26332d" stroke-width="3"/><rect y="214" width="400" height="46" fill="#c98a5e"/><path d="M0 234h400v26H0z" fill="#b4734a"/><path d="M22 182c-6-28 6-46 20-46s28 18 20 46zM350 182c-6-28 4-42 18-42s26 14 20 42z" fill="#1f6b45"/>',
+    ];
+    $kind = isset($shapes[$kind]) ? $kind : 'duplex';
+    $t = AUCTION_DRAWING_TONES[$tone] ?? AUCTION_DRAWING_TONES['day'];
+    $body = strtr($shapes[$kind], ['{sun}' => $t['sun'], '{far}' => $t['far'], '{wall}' => $t['wall'], '{shade}' => $t['shade']]);
+    return '<svg class="hd-house hd-house-' . $kind . '" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" style="background:' . $t['sky'] . '">' . $body . '</svg>';
+}
+
+/** The lot's public photo if one exists (it wins), otherwise its house drawing. */
+function auction_lot_picture(array $lot): string {
+    $p = stated($lot['photo_path'] ?? null);
+    if ($p !== null && str_starts_with($p, '/uploads/')) {
+        return '<img class="hd-house" src="' . h($p) . '" alt="Photo of auction lot ' . h($lot['lot_number']) . '" loading="lazy">';
+    }
+    return auction_house_svg(auction_drawing_kind($lot), auction_drawing_tone($lot));
+}
+
+/** Shared <head> for the auction pages (fonts, icons, styles.css then redesign.css). */
 function public_page_head(string $title, string $description, string $canonical, string $ldJson = ''): string {
     return '<!doctype html>
 <html lang="en">
@@ -557,24 +673,8 @@ function public_page_head(string $title, string $description, string $canonical,
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/styles.css?v=20260716">
-' . site_chrome_head_html() . '<style>
-  /* Auction pages only: the estate page card, plus tabs and a lot list. */
-  .estate-page-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 20px; }
-  .estate-page-card .popup-name { font-size: 22px; }
-  .estate-page-row { font-size: 14px; }
-  .estate-page-row .k { width: 120px; flex-shrink: 0; }
-  .record-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green-deep); background: var(--green-tint); border-radius: 999px; padding: 3px 10px; margin-right: 6px; }
-  .auction-tabs { display: flex; gap: 8px; margin: 0 0 18px; }
-  .auction-tab { font-weight: 600; font-size: 14px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--green-deep); text-decoration: none; background: var(--surface); }
-  .auction-tab[aria-current="page"] { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
-  .auction-list { list-style: none; margin: 0; padding: 0; }
-  .auction-item { margin-bottom: 14px; }
-  .auction-item .popup-name a { color: inherit; }
-  .auction-note { font-size: 12.5px; color: var(--ink-soft); }
-  .auction-flag { font-size: 13px; background: #fbf3e2; border: 1px solid #ecd9ad; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
-</style>
-' . ($ldJson !== '' ? '<script type="application/ld+json">' . $ldJson . '</script>' . "\n" : '') . '</head>
-<body class="ab-body">
+' . site_chrome_head_html() . ($ldJson !== '' ? '<script type="application/ld+json">' . $ldJson . '</script>' . "\n" : '') . '</head>
+<body class="ab-body hd-auc">
 ';
 }
 
@@ -583,11 +683,81 @@ function auction_site_note(): string {
         . 'We do not take bids, deposits or payments for auction lots: follow the instructions in the source notice.</p>';
 }
 
-/** /auctions — $tab is 'upcoming' or 'past'. */
-function auctions_list_html(array $lots, string $tab, DateTimeInterface $now): string {
+/** One upcoming lot, in the Auctions mockup's row layout. */
+function auction_upcoming_row_html(array $lot, DateTimeInterface $now): string {
+    $d = parse_timestamp($lot['bid_deadline'] ?? null);
+    $date = $d === null
+        ? '<div class="hd-auc-date hd-auc-nodate">Date not stated</div>'
+        : '<div class="hd-auc-date"><b>' . h($d->setTimezone(lagos_tz())->format('j')) . '</b><span>' . h($d->setTimezone(lagos_tz())->format('F Y')) . '</span></div>';
+    $guide = ($lot['guide_price_kobo'] ?? null) !== null
+        ? h(format_kobo((int) $lot['guide_price_kobo'], $lot['currency'] ?? 'NGN')) : value_or_not_stated(null);
+    $days = auction_days_left($lot['bid_deadline'] ?? null, $now);
+    $left = $days === null ? '' : '<span class="hd-auc-left">' . ($days > 1 ? 'Closes in ' . $days . ' days' : 'Closes within a day') . '</span>';
+    $where = implode(' · ', array_filter([trim(auction_seller_short($lot)), stated($lot['state'] ?? null)], fn ($v) => $v !== null && $v !== ''));
+    return '<article class="hd-auc-row">' . $date
+        . '<div class="hd-auc-thumb">' . auction_lot_picture($lot) . '</div>'
+        . '<div class="hd-auc-text"><span class="record-label">Auction lot</span><span class="hd-auc-status">' . h(AUCTION_STATUS_LABEL[$lot['effective_status'] ?? 'upcoming']) . '</span>'
+        . '<h2><a href="' . h(auction_lot_path($lot['slug'])) . '">' . h(auction_lot_heading($lot)) . '</a></h2>'
+        . '<p class="hd-auc-meta">' . h($where) . '</p>'
+        . '<p class="hd-auc-how">' . h(auction_how_line($lot)) . '</p>'
+        . auction_source_line($lot) . '</div>'
+        . '<div class="hd-auc-guide"><span class="hd-auc-guide-k">Guide price</span><b>' . $guide . '</b>' . $left . '</div>'
+        . '</article>';
+}
+
+/** Past lots grouped by sale, in the Auctions mockup's past layout. $allPast is every past lot (for the per-sale summary). */
+function auction_past_sales_html(array $shown, array $allPast): string {
+    $sales = [];
+    foreach ($shown as $lot) $sales[(int) $lot['event_id']][] = $lot;
+    $html = '';
+    foreach ($sales as $eventId => $lots) {
+        $first = $lots[0];
+        $inSale = array_values(array_filter($allPast, fn ($l) => (int) $l['event_id'] === $eventId));
+        $n = count($inSale);
+        $date = format_date_lagos_long($first['bid_deadline'] ?? null);
+        $title = (stated($first['event_title'] ?? null) ?? auction_seller_short($first) . ' sale')
+            . ', ' . ($date !== null ? 'bids closed ' . $date : 'closing date not stated');
+        $method = AUCTION_BID_METHOD_LABEL[$first['bid_method'] ?? ''] ?? null;
+        $parts = [$n . ($n === 1 ? ' lot' : ' lots') . (count($lots) < $n ? ' (' . count($lots) . ' shown for this state)' : ''),
+                  $method !== null ? lcfirst($method) : 'bid method not stated'];
+        $parts[] = auction_deposit_short($first);
+        $anyGuide = false;
+        foreach ($inSale as $l) if (($l['guide_price_kobo'] ?? null) !== null) $anyGuide = true;
+        if (!$anyGuide) $parts[] = 'no guide prices stated';
+        $src = auction_source_link($first);
+        $pub = auction_publisher($first);
+        $notice = $src === null ? ' Source notice: ' . value_or_not_stated(null) . '.'
+            : ' <a href="' . h($src) . '" target="_blank" rel="noopener">Read the published notice</a>' . ($pub !== null ? ' <span class="hd-auc-pub">(published by ' . h($pub) . ')</span>' : '');
+        $html .= '<section class="hd-auc-sale"><div class="hd-auc-sale-box"><h2>' . h($title) . '</h2>'
+            . '<p>' . h(ucfirst(implode(', ', $parts))) . '.' . $notice . '</p></div>';
+        foreach ($lots as $lot) {
+            $html .= '<div class="hd-auc-past-row"><span class="hd-auc-lotno">Lot ' . h($lot['lot_number']) . '</span>'
+                . '<div class="hd-auc-past-text"><span class="record-label">Auction lot</span>'
+                . '<a class="hd-auc-past-title" href="' . h(auction_lot_path($lot['slug'])) . '">' . h(auction_lot_heading($lot)) . '</a>'
+                . '<span class="hd-auc-past-place">' . h(auction_lot_place($lot)) . '</span>'
+                . auction_source_line($lot) . '</div>'
+                . '<span class="hd-auc-result">' . auction_result_html($lot, $lot['effective_status']) . '</span></div>';
+        }
+        $html .= '</section>';
+    }
+    return $html;
+}
+
+function format_date_lagos_long(?string $ts): ?string {
+    $d = parse_timestamp($ts);
+    return $d ? $d->setTimezone(lagos_tz())->format('j F Y') : null;
+}
+
+/** /auctions — $tab is 'upcoming' or 'past'; $state filters to one state (unknown or empty = all). */
+function auctions_list_html(array $lots, string $tab, DateTimeInterface $now, string $state = ''): string {
     $tab = $tab === 'past' ? 'past' : 'upcoming';
     $tabs = auction_tabs($lots, $now);
-    $shown = $tabs[$tab];
+    $inTab = $tabs[$tab];
+    $states = array_values(array_unique(array_filter(array_map(fn ($l) => stated($l['state'] ?? null), $inTab))));
+    sort($states, SORT_STRING);
+    if (!in_array($state, $states, true)) $state = '';
+    $shown = $state === '' ? $inTab : array_values(array_filter($inTab, fn ($l) => ($l['state'] ?? null) === $state));
+
     $canonical = SITE_ORIGIN . '/auctions' . ($tab === 'past' ? '?tab=past' : '');
     $title = $tab === 'past'
         ? 'Past property auctions in Nigeria — results — Housedata.ng'
@@ -596,54 +766,49 @@ function auctions_list_html(array $lots, string $tab, DateTimeInterface $now): s
         ? 'Past auction lots from public notices by AMCON, NDIC, banks, courts and auctioneers in Nigeria, kept online with their results where published.'
         : 'Upcoming property auction lots in Nigeria from public notices by AMCON, NDIC, banks, courts and auctioneers, closing date first.';
 
-    $items = '';
-    foreach ($shown as $lot) {
-        $eff = $lot['effective_status'];
-        $deadline = format_deadline_lagos($lot['bid_deadline'] ?? null);
-        $guide = ($lot['guide_price_kobo'] ?? null) !== null
-            ? h(format_kobo((int) $lot['guide_price_kobo'], $lot['currency'] ?? 'NGN')) : value_or_not_stated(null);
-        $items .= '<li class="auction-item"><article class="estate-page-card">'
-            . '<span class="record-label">Auction lot</span>'
-            . '<span class="popup-status status-' . h(AUCTION_STATUS_CLASS[$eff]) . '">' . h(AUCTION_STATUS_LABEL[$eff]) . '</span>'
-            . '<p class="popup-name"><a href="' . h(auction_lot_path($lot['slug'])) . '">' . h(auction_lot_heading($lot)) . '</a></p>'
-            . '<p class="popup-area">' . h($lot['seller_body']) . '</p>'
-            . page_row($eff === 'upcoming' ? 'Bids close' : 'Bids closed', value_or_not_stated($deadline))
-            . page_row('Guide price', $guide)
-            . ($eff === 'upcoming' ? '' : page_row('Result', h(auction_lot_result_text($eff, $lot['sold_price_kobo'] ?? null, $lot['currency'] ?? 'NGN'))))
-            . '</article></li>';
-    }
-    if ($items === '') {
-        $items = '<li class="auction-item"><p class="auction-note">'
-            . ($tab === 'past' ? 'No past auction lots yet.' : 'No upcoming auction lots right now. <a href="/auctions?tab=past">See past auctions</a>.')
-            . '</p></li>';
+    if ($tab === 'upcoming') {
+        $items = '';
+        foreach ($shown as $lot) $items .= auction_upcoming_row_html($lot, $now);
+        if ($items === '') {
+            $items = '<p class="hd-auc-empty">No upcoming auction lots right now. <a href="/auctions?tab=past">See past auctions</a>.</p>';
+        }
+    } else {
+        $items = auction_past_sales_html($shown, $inTab);
+        if ($items === '') $items = '<p class="hd-auc-empty">No past auction lots yet.</p>';
     }
 
-    $tabLink = fn (string $t, string $label, int $n) => '<a class="auction-tab" href="' . ($t === 'past' ? '/auctions?tab=past' : '/auctions') . '"'
+    $tabLink = fn (string $t, string $label, int $n) => '<a href="' . ($t === 'past' ? '/auctions?tab=past' : '/auctions') . '"'
         . ($t === $tab ? ' aria-current="page"' : '') . '>' . h($label) . ' (' . $n . ')</a>';
+    $options = '<option value="">All states</option>';
+    foreach ($states as $s) $options .= '<option value="' . h($s) . '"' . ($s === $state ? ' selected' : '') . '>' . h($s) . '</option>';
 
     return public_page_head($title, $description, $canonical) . '
 ' . site_header_html('auctions', $tab === 'upcoming') . '
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-text">
-      <p class="eyebrow">Housedata.ng &middot; Auctions</p>
-      <h1>' . ($tab === 'past' ? 'Past auctions' : 'Upcoming auctions') . '</h1>
-      <p class="strap">Auction lots from public notices, closing date first. Past lots stay online.</p>
-    </div>
+<section class="hd-auc-band">
+  <div class="hd-auc-band-inner">
+    <h1>Property auctions, by closing date</h1>
+    <p>Public notices split into single properties, each linked to its source. Free to read.</p>
   </div>
-</header>
+</section>
 
-<main class="ab-main">
-  <nav class="auction-tabs" aria-label="Auction lists">' . $tabLink('upcoming', 'Upcoming', count($tabs['upcoming'])) . $tabLink('past', 'Past', count($tabs['past'])) . '</nav>
-  <ul class="auction-list">' . $items . '</ul>
+<main class="hd-auc-main">
+  <div class="hd-auc-bar">
+    <nav class="hd-auc-tabs" aria-label="Auction lists">' . $tabLink('upcoming', 'Upcoming', count($tabs['upcoming'])) . $tabLink('past', 'Past sales', count($tabs['past'])) . '</nav>
+    <form class="hd-auc-filter" action="/auctions" method="get">' . ($tab === 'past' ? '<input type="hidden" name="tab" value="past">' : '') . '<label for="auc-state">State</label><select id="auc-state" name="state">' . $options . '</select><button type="submit">Show</button></form>
+  </div>
+  <div class="hd-auc-list hd-auc-list-' . $tab . '">' . $items . '</div>
   ' . auction_site_note() . '
-  <p class="ab-back"><a href="/estates">&larr; Housedata.ng map</a></p>
 </main>
 
 ' . site_footer_html() . '
 </body>
 </html>
 ';
+}
+
+/** One label-and-value row of "What the notice says". $valueHtml is already escaped. */
+function auction_fact(string $label, string $valueHtml, bool $long = false): string {
+    return '<div class="hd-lot-fact"><dt>' . h($label) . '</dt><dd' . ($long ? ' class="hd-lot-long"' : '') . '>' . $valueHtml . '</dd></div>';
 }
 
 /** /auction/{slug} — one lot, with the other lots in the same sale. */
@@ -654,15 +819,24 @@ function auction_lot_html(array $lot, array $siblings, DateTimeInterface $now): 
     $description = auction_lot_meta_description($lot, $now);
     $canonical = auction_lot_url($lot['slug']);
     $heading = auction_lot_heading($lot);
-    $place = implode(' &middot; ', array_map('h', place_parts($lot, ['area', 'lga', 'state'])));
+    $open = $eff === 'upcoming';
 
-    $deadline = format_deadline_lagos($lot['bid_deadline'] ?? null);
-    $deadlineHtml = $deadline === null ? value_or_not_stated(null)
-        : h($deadline) . ($eff === 'upcoming' ? '' : ' &mdash; closed');
+    $deadline = format_deadline_lagos_long($lot['bid_deadline'] ?? null);
+    $days = auction_days_left($lot['bid_deadline'] ?? null, $now);
+    $whenLabel = !$open ? 'Bids closed' : ($days === null ? 'Bids close' : ($days > 1 ? 'Bids close in ' . $days . ' days' : 'Bids close within a day'));
+    $deadlineHtml = $deadline === null ? value_or_not_stated(null) : h($deadline) . ($open ? '' : ' (closed)');
+
+    // "Lagos. Lot 2 of 11, AMCON."
+    $inSale = false;
+    foreach ($siblings as $s) if ($s['slug'] === $lot['slug']) $inSale = true;
+    $lotOf = 'Lot ' . $lot['lot_number'] . ($inSale ? ' of ' . count($siblings) : '');
+    $line = implode('. ', array_filter([stated($lot['state'] ?? null), $lotOf . ', ' . auction_seller_short($lot)])) . '.';
 
     $source = auction_source_link($lot);
+    $publisher = auction_publisher($lot);
     $sourceHtml = $source === null ? value_or_not_stated(null)
-        : '<a href="' . h($source) . '" target="_blank" rel="noopener">' . h(preg_replace('#^https?://(www\.)?#i', '', strlen($source) > 70 ? substr($source, 0, 67) . '…' : $source)) . '</a>';
+        : '<a class="hd-lot-src" href="' . h($source) . '" target="_blank" rel="noopener">' . h(preg_replace('#^https?://(www\.)?#i', '', strlen($source) > 70 ? substr($source, 0, 67) . '…' : $source)) . '</a>'
+          . ($publisher !== null ? '<br><span class="hd-auc-pub">Published by ' . h($publisher) . '</span>' : '');
     if (($lot['original_status'] ?? '') === 'original_not_found') {
         $sourceHtml .= '<br><span class="auction-note">Original not found: this is a copy of the notice published by a notice site. We could not find '
             . h(auction_seller_short($lot)) . '&rsquo;s own copy.</span>';
@@ -672,38 +846,33 @@ function auction_lot_html(array $lot, array $siblings, DateTimeInterface $now): 
         ? '<div class="auction-flag">Not shown. The phone numbers in this notice differ between its sections, so we do not publish any of them as correct. Check the source notice and confirm with the seller before you rely on a number.</div>'
         : 'See the source notice.';
 
-    $resultHtml = h(auction_lot_result_text($eff, $lot['sold_price_kobo'] ?? null, $currency));
-    if (in_array($eff, ['sold', 'unsold'], true) && ($u = stated($lot['result_source_url'] ?? null)) && preg_match('#^https?://#i', $u)) {
-        $resultHtml .= ' (<a href="' . h($u) . '" target="_blank" rel="noopener">where it was published</a>)';
-    }
-
-    $rows = page_row('Record', 'Auction lot from a public notice')
-        . page_row('Seller', value_or_not_stated($lot['seller_body']))
-        . page_row('Auctioneer', value_or_not_stated($lot['auctioneer'] ?? null))
-        . page_row('Sale', value_or_not_stated($lot['event_title'] ?? null))
-        . page_row('Lot number', h($lot['lot_number']))
-        . page_row('Property type', value_or_not_stated(PROPERTY_TYPE_LABEL[$lot['property_type'] ?? ''] ?? null))
-        . page_row('Address', value_or_not_stated($lot['address_text'] ?? null))
-        . page_row('Area', value_or_not_stated($lot['area'] ?? null))
-        . page_row('LGA', value_or_not_stated($lot['lga'] ?? null))
-        . page_row('State', value_or_not_stated($lot['state'] ?? null))
-        . page_row('Description', multiline_or_not_stated($lot['description'] ?? null))
-        . page_row('Title documents', value_or_not_stated(null))
-        . page_row('Guide price', ($lot['guide_price_kobo'] ?? null) !== null ? h(format_kobo((int) $lot['guide_price_kobo'], $currency)) : value_or_not_stated(null));
-
-    $bidRows = page_row('Bid deadline', $deadlineHtml)
-        . page_row('Deposit', value_or_not_stated(auction_deposit_text($lot)))
-        . page_row('Bid method', value_or_not_stated(AUCTION_BID_METHOD_LABEL[$lot['bid_method'] ?? ''] ?? null))
-        . page_row('How to bid', multiline_or_not_stated($lot['how_to_bid'] ?? null))
-        . page_row('Contacts', $contactHtml)
-        . page_row('Source notice', $sourceHtml);
+    $facts = auction_fact('Result', auction_result_html($lot, $eff))
+        . auction_fact('Record', 'Auction lot from a public notice')
+        . auction_fact('Seller', value_or_not_stated($lot['seller_body']))
+        . auction_fact('Auctioneer', value_or_not_stated($lot['auctioneer'] ?? null))
+        . auction_fact('Sale', value_or_not_stated($lot['event_title'] ?? null))
+        . auction_fact('Lot number', h($lot['lot_number']))
+        . auction_fact('Property type', value_or_not_stated(PROPERTY_TYPE_LABEL[$lot['property_type'] ?? ''] ?? null))
+        . auction_fact('Address', value_or_not_stated($lot['address_text'] ?? null))
+        . auction_fact('Area', value_or_not_stated($lot['area'] ?? null))
+        . auction_fact('LGA', value_or_not_stated($lot['lga'] ?? null))
+        . auction_fact('State', value_or_not_stated($lot['state'] ?? null))
+        . auction_fact('Description', multiline_or_not_stated($lot['description'] ?? null), true)
+        . auction_fact('Title documents', value_or_not_stated(null))
+        . auction_fact('Guide price', ($lot['guide_price_kobo'] ?? null) !== null ? h(format_kobo((int) $lot['guide_price_kobo'], $currency)) : value_or_not_stated(null))
+        . auction_fact('Bid deadline', $deadlineHtml)
+        . auction_fact('Deposit', value_or_not_stated(auction_deposit_text($lot)))
+        . auction_fact('Bid method', value_or_not_stated(AUCTION_BID_METHOD_LABEL[$lot['bid_method'] ?? ''] ?? null))
+        . auction_fact('How to bid', multiline_or_not_stated($lot['how_to_bid'] ?? null), true)
+        . auction_fact('Contacts', $contactHtml, true)
+        . auction_fact('Source notice', $sourceHtml, true);
 
     $others = '';
     foreach ($siblings as $s) {
         if ($s['slug'] === $lot['slug']) continue;
-        $others .= '<li><a href="' . h(auction_lot_path($s['slug'])) . '">' . h(auction_lot_heading($s)) . '</a></li>';
+        $others .= '<li><span class="hd-auc-lotno">Lot ' . h($s['lot_number']) . '</span><a href="' . h(auction_lot_path($s['slug'])) . '">' . h(auction_lot_heading($s)) . '</a></li>';
     }
-    $othersHtml = $others === '' ? '' : '<section class="ab-section estate-page-card"><div class="popup-enquire-label">Other lots in this sale</div><ul>' . $others . '</ul></section>';
+    $othersHtml = $others === '' ? '' : '<section class="hd-lot-others"><h2>Other lots in this sale</h2><ul>' . $others . '</ul></section>';
 
     $ld = json_encode([
         '@context' => 'https://schema.org',
@@ -718,34 +887,29 @@ function auction_lot_html(array $lot, array $siblings, DateTimeInterface $now): 
         ]),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 
+    $button = $source === null ? ''
+        : '<div class="hd-lot-btns"><a class="hd-lot-btn-outline" href="' . h($source) . '" target="_blank" rel="noopener">See source notice</a></div>';
+
     return public_page_head($title, $description, $canonical, $ld) . '
 ' . site_header_html('auctions') . '
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-text">
-      <p class="eyebrow">Housedata.ng &middot; Auction lot</p>
-      <h1>' . h($heading) . '</h1>
-      <p class="strap">' . $place . '</p>
-    </div>
+<div class="hd-lot-top">
+  <div class="hd-lot-art">' . auction_lot_picture($lot) . '</div>
+  <div class="hd-lot-panel">
+    <a class="hd-lot-back" href="/auctions' . ($open ? '' : '?tab=past') . '">All auctions</a>
+    <p class="hd-lot-labels"><span class="record-label">Auction lot</span><span class="hd-lot-status">' . h(AUCTION_STATUS_LABEL[$eff]) . '</span></p>
+    <h1>' . h($heading) . '</h1>
+    <p class="hd-lot-line">' . h($line) . '</p>
+    <p class="hd-lot-when-k">' . h($whenLabel) . '</p>
+    <p class="hd-lot-when">' . ($deadline === null ? NOT_STATED : h($deadline)) . '</p>
+    ' . $button . '
   </div>
-</header>
+</div>
 
-<main class="ab-main">
-  <section class="ab-section estate-page-card">
-    <span class="record-label">Auction lot</span>
-    <span class="popup-status status-' . h(AUCTION_STATUS_CLASS[$eff]) . '">' . h(AUCTION_STATUS_LABEL[$eff]) . '</span>
-    <p class="popup-name">' . h($heading) . '</p>
-    <p class="popup-area">' . $place . '</p>
-    ' . page_row('Result', $resultHtml) . '
-    ' . $rows . '
-    <div class="popup-enquire">
-      <div class="popup-enquire-label">Bidding</div>
-      ' . $bidRows . '
-    </div>
-  </section>
+<main class="hd-auc-main hd-lot-main">
+  <h2>What the notice says</h2>
+  <dl class="hd-lot-facts">' . $facts . '</dl>
   ' . $othersHtml . '
   ' . auction_site_note() . '
-  <p class="ab-back"><a href="/auctions' . ($eff === 'upcoming' ? '' : '?tab=past') . '">&larr; All ' . ($eff === 'upcoming' ? 'upcoming' : 'past') . ' auctions</a></p>
 </main>
 
 ' . site_footer_html() . '
