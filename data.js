@@ -304,7 +304,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.HOMS.name,
     enquiryContact: AGENCIES.HOMS,
-    sourceNote: "Completed, rent-to-own available. Source: NPC, EleniyanCares — publicly reported, verify before publishing."
+    sourceNote: "Completed, rent-to-own available. Source: EleniyanCares."
   },
   {
     id: "lagos-millennium-i",
@@ -319,7 +319,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Source: NPC — publicly reported, verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "lagos-millennium-ii",
@@ -334,7 +334,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Source: NPC — publicly reported, verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "lagos-jubilee",
@@ -349,7 +349,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Source: NPC — publicly reported, verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "lagos-jakande-garden",
@@ -364,7 +364,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LSDPC.name,
     enquiryContact: AGENCIES.LSDPC,
-    sourceNote: "Source: Ballers.ng — publicly reported, verify before publishing."
+    sourceNote: "Source: Ballers.ng."
   },
   {
     id: "lagos-iponri",
@@ -379,7 +379,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LSDPC.name,
     enquiryContact: AGENCIES.LSDPC,
-    sourceNote: "Surulere / Lagos Island axis. Source: Ballers.ng — publicly reported, verify before publishing."
+    sourceNote: "Surulere / Lagos Island axis. Source: Ballers.ng."
   },
   {
     id: "lagos-homs-ibeshe",
@@ -394,7 +394,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.HOMS.name,
     enquiryContact: AGENCIES.HOMS,
-    sourceNote: "Source: Estate Intel — publicly reported, verify before publishing."
+    sourceNote: "Source: Estate Intel."
   },
   {
     id: "lagos-homs-ajah",
@@ -409,7 +409,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.HOMS.name,
     enquiryContact: AGENCIES.HOMS,
-    sourceNote: "Completed July 2020. Source: Estate Intel — publicly reported, verify before publishing."
+    sourceNote: "Completed July 2020. Source: Estate Intel."
   },
   {
     id: "lagos-igbogbo-iib",
@@ -424,7 +424,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.HOMS.name,
     enquiryContact: AGENCIES.HOMS,
-    sourceNote: "Source: EleniyanCares — publicly reported, verify before publishing."
+    sourceNote: "Source: EleniyanCares."
   },
   {
     id: "lagos-sangotedo",
@@ -439,7 +439,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.HOMS.name,
     enquiryContact: AGENCIES.HOMS,
-    sourceNote: "Eti-Osa / Ajah axis. Source: EleniyanCares — publicly reported, verify before publishing."
+    sourceNote: "Eti-Osa / Ajah axis. Source: EleniyanCares."
   },
   {
     id: "lagos-ajara",
@@ -454,7 +454,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Source: EleniyanCares — publicly reported, verify before publishing."
+    sourceNote: "Source: EleniyanCares."
   },
   {
     id: "lagos-bayview",
@@ -469,7 +469,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Opened by Gov. Sanwo-Olu. Source: Wikipedia — publicly reported, verify before publishing."
+    sourceNote: "Opened by Gov. Sanwo-Olu. Source: Wikipedia."
   },
   {
     id: "lagos-gbagada",
@@ -484,7 +484,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LSDPC.name,
     enquiryContact: AGENCIES.LSDPC,
-    sourceNote: "Existing/established. Source: Propsult — publicly reported, verify before publishing."
+    sourceNote: "Existing/established. Source: public property listings."
   },
   {
     id: "lagos-ikorodu-scheme",
@@ -499,7 +499,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Existing/established. Source: Propsult — publicly reported, verify before publishing."
+    sourceNote: "Existing/established. Source: public property listings."
   },
   {
     id: "lagos-alausa",
@@ -514,7 +514,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LSDPC.name,
     enquiryContact: AGENCIES.LSDPC,
-    sourceNote: "Existing/established. Source: Propsult — publicly reported, verify before publishing."
+    sourceNote: "Existing/established. Source: public property listings."
   },
   {
     id: "lagos-lekki-agbowa",
@@ -529,7 +529,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LSDPC.name,
     enquiryContact: AGENCIES.LSDPC,
-    sourceNote: "Source: Propsult — publicly reported, verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "lagos-satellite-town",
@@ -544,7 +544,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LSDPC.name,
     enquiryContact: AGENCIES.LSDPC,
-    sourceNote: "Long-established, older government estate. Source: NigerianQueries — publicly reported, verify before publishing."
+    sourceNote: "Long-established, older government estate. Source: NigerianQueries."
   },
   {
     id: "lagos-new-homes-1250",
@@ -559,7 +559,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Announced May 2024, 6-month target. Pin marks approximate centre of a multi-site project — not a single address. Source: Ballers.ng — verify before publishing."
+    sourceNote: "Announced May 2024, 6-month target. Pin marks approximate centre of a multi-site project — not a single address. Source: Ballers.ng."
   },
   {
     id: "lagos-affordable-50bn",
@@ -574,7 +574,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.LAGOS_MINISTRY.name,
     enquiryContact: AGENCIES.LAGOS_MINISTRY,
-    sourceNote: "Announced May 2025. Pin marks the Ministry of Housing HQ at Alausa as a symbolic location, not a project site. Source: Ballers.ng — verify before publishing."
+    sourceNote: "Announced May 2025. Pin marks the Ministry of Housing HQ at Alausa as a symbolic location, not a project site. Source: Ballers.ng."
   },
   {
     id: "lagos-renewed-hope-housing",
@@ -589,7 +589,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Federal-state collaboration; additional estates planned in Badagry and Epe. Pin marks the Ipaja site. Source: Ballers.ng — verify before publishing."
+    sourceNote: "Federal-state collaboration; additional estates planned in Badagry and Epe. Pin marks the Ipaja site. Source: Ballers.ng."
   },
   {
     id: "lagos-renewed-hope-city",
@@ -604,7 +604,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Construction ongoing; land provided by Lagos State. Source: FMHUD — verify before publishing."
+    sourceNote: "Construction ongoing; land provided by Lagos State. Source: FMHUD."
   },
 
   // ---------------------------------------------------------------
@@ -623,7 +623,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "One of Africa's largest housing estates by plot count; developed from the 1990s in phases. Unit total unconfirmed. Source: SabiAbuja — verify before publishing."
+    sourceNote: "One of Africa's largest housing estates by plot count; developed from the 1990s in phases. Unit total unconfirmed. Source: SabiAbuja."
   },
   {
     id: "fct-lugbe",
@@ -638,7 +638,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Source: FHA Information Memorandum, Nigeria Property Centre — verify before publishing."
+    sourceNote: "Source: FHA Information Memorandum."
   },
   {
     id: "fct-zuba",
@@ -653,7 +653,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Units reported sold out. FHA's site separately lists a \"Zuba Mass Housing Project\" as ongoing — unclear if same or a follow-on phase. Source: FHA — verify before publishing."
+    sourceNote: "Units reported sold out. FHA's site separately lists a \"Zuba Mass Housing Project\" as ongoing; not stated whether it is the same project or a later phase. Source: FHA."
   },
   {
     id: "fct-kwali",
@@ -668,7 +668,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Listed as ongoing on FHA's own projects page; no unit count or completion date published. Source: fha.gov.ng — verify before publishing."
+    sourceNote: "Listed as ongoing on FHA's own projects page; no unit count or completion date published. Source: fha.gov.ng."
   },
   {
     id: "fct-apo-hill",
@@ -683,7 +683,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "PPP project; groundbreaking Dec 2009, still listed as ongoing. Source: fha.gov.ng — verify before publishing."
+    sourceNote: "PPP project; groundbreaking Dec 2009, still listed as ongoing. Source: fha.gov.ng."
   },
   {
     id: "fct-paradise-hills",
@@ -698,7 +698,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "FHA/ENL Consortium PPP. FHA's own site cites a conflicting 932-unit figure elsewhere for \"Apo Estate\" — treat unit counts as approximate. Source: paradisehillsestate.com, fha.gov.ng — verify before publishing."
+    sourceNote: "FHA/ENL Consortium PPP. FHA's own site cites a conflicting 932-unit figure elsewhere for \"Apo Estate\", so unit counts are approximate. Source: paradisehillsestate.com, fha.gov.ng."
   },
   {
     id: "fct-green-city",
@@ -713,7 +713,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "PPP with Greenpasture Dynamic Land & Homes; land allocated by FCDA. Groundbreaking 24–25 Jun 2026 — construction just started. Source: Blueprint, Pointblank News — verify before publishing."
+    sourceNote: "PPP with Greenpasture Dynamic Land & Homes; land allocated by FCDA. Groundbreaking 24–25 Jun 2026 — construction just started. Source: Blueprint, Pointblank News."
   },
   {
     id: "fct-renewed-hope-karsana",
@@ -728,7 +728,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Part of the 100,000-unit national Renewed Hope Cities and Estates programme; FCT target is 20,000 units. Source: Housing TV Africa, renewedhopehomes.fmhud.gov.ng — verify before publishing."
+    sourceNote: "Part of the 100,000-unit national Renewed Hope Cities and Estates programme; FCT target is 20,000 units. Source: Housing TV Africa, renewedhopehomes.fmhud.gov.ng."
   },
   {
     id: "fct-nhp-dukpai",
@@ -743,7 +743,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Buhari-era National Housing Programme site; one 2020 report notes a work suspension order was issued, unclear if since resolved. Source: BusinessToday NG, Pulse Nigeria — verify before publishing."
+    sourceNote: "Buhari-era National Housing Programme site; one 2020 report notes a work suspension order was issued. Current status unconfirmed. Source: BusinessToday NG, Pulse Nigeria."
   },
   {
     id: "fct-ahooas-idu",
@@ -758,7 +758,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Built for injured soldiers and personnel; commissioned 18 Dec 2024. Federal (Nigerian Army), not FHA/FCDA. Source: Leadership NG — verify before publishing."
+    sourceNote: "Built for injured soldiers and personnel; commissioned 18 Dec 2024. Federal (Nigerian Army), not FHA/FCDA. Source: Leadership NG."
   },
   {
     id: "fct-bungalow-city",
@@ -773,7 +773,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMBN.name,
     enquiryContact: AGENCIES.FMBN,
-    sourceNote: "NHF Rent-to-Own scheme; FMBN financed, built by Brains and Hammers. Handed over 23–24 Jun 2026. Source: News Chronicle, Housing TV Africa — verify before publishing."
+    sourceNote: "NHF Rent-to-Own scheme; FMBN financed, built by Brains and Hammers. Handed over 23–24 Jun 2026. Source: News Chronicle, Housing TV Africa."
   },
   {
     id: "fct-prince-princess",
@@ -788,7 +788,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FCDA.name,
     enquiryContact: AGENCIES.FCDA,
-    sourceNote: "Delivered under FCDA's Mass Housing PPP framework; FCDA notes it needs infrastructure upgrades. Source: fcda.gov.ng — verify before publishing."
+    sourceNote: "Delivered under FCDA's Mass Housing PPP framework; FCDA notes it needs infrastructure upgrades. Source: fcda.gov.ng."
   },
   {
     id: "fct-jubilation-court",
@@ -803,7 +803,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FCDA.name,
     enquiryContact: AGENCIES.FCDA,
-    sourceNote: "FCDA Mass Housing PPP, developer Crystal-Link Aluminum Products Ltd. Source: fcda.gov.ng — verify before publishing."
+    sourceNote: "FCDA Mass Housing PPP, developer Crystal-Link Aluminum Products Ltd. Source: fcda.gov.ng."
   },
   {
     id: "fct-jubilation-bethel",
@@ -818,7 +818,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FCDA.name,
     enquiryContact: AGENCIES.FCDA,
-    sourceNote: "FCDA Mass Housing PPP, developer Nemmacol Nigeria Ltd. Source: fcda.gov.ng — verify before publishing."
+    sourceNote: "FCDA Mass Housing PPP, developer Nemmacol Nigeria Ltd. Source: fcda.gov.ng."
   },
   {
     id: "fct-frsc-lokogoma",
@@ -833,7 +833,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FCDA.name,
     enquiryContact: AGENCIES.FCDA,
-    sourceNote: "FCDA Mass Housing PPP, FRSC Staff Housing Co-operative Society. Source: fcda.gov.ng — verify before publishing."
+    sourceNote: "FCDA Mass Housing PPP, FRSC Staff Housing Co-operative Society. Source: fcda.gov.ng."
   },
   {
     id: "fct-katampe-ppp",
@@ -848,7 +848,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FCDA.name,
     enquiryContact: AGENCIES.FCDA,
-    sourceNote: "Reported ~23.5% complete, work suspended; developer Deanshanger Projects Ltd, ₦61.19bn project cost. Source: fcda.gov.ng — verify before publishing."
+    sourceNote: "Reported ~23.5% complete, work suspended; developer Deanshanger Projects Ltd, ₦61.19bn project cost. Source: fcda.gov.ng."
   },
   {
     id: "fct-mabushi-ppp",
@@ -863,7 +863,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FCDA.name,
     enquiryContact: AGENCIES.FCDA,
-    sourceNote: "Preferred bidder selected; build-out progress unconfirmed. Source: fcda.gov.ng — verify before publishing."
+    sourceNote: "Preferred bidder selected; build-out progress unconfirmed. Source: fcda.gov.ng."
   },
   {
     id: "fct-kado",
@@ -878,7 +878,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Source: SabiAbuja — verify before publishing."
+    sourceNote: "Source: SabiAbuja."
   },
   {
     id: "fct-kubwa",
@@ -893,7 +893,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Source: SabiAbuja — verify before publishing."
+    sourceNote: "Source: SabiAbuja."
   },
 
   // ---------------------------------------------------------------
@@ -912,7 +912,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Rivers State Government + TAF Africa Global (Greater PH City Development Authority + Pricewise Homes)",
     enquiryContact: AGENCIES.RIVERS_GOVT,
-    sourceNote: "Rivers State-led PPP, rhetorically tied to but distinct from FHA's federal Renewed Hope programme. Source: The Nation, Hallmark News — verify before publishing."
+    sourceNote: "Rivers State-led PPP, rhetorically tied to but distinct from FHA's federal Renewed Hope programme. Source: The Nation, Hallmark News."
   },
   {
     id: "rv-ph-airportcity",
@@ -927,7 +927,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Rivers State Government (via GPCDA, 30%) + Masta Services Ltd (70%)",
     enquiryContact: AGENCIES.RIVERS_GOVT,
-    sourceNote: "Partnership signed 2025; 80-hectare site. Source: Guardian Nigeria, PropertyAccess.ng — verify before publishing."
+    sourceNote: "Partnership signed 2025; 80-hectare site. Source: Guardian Nigeria."
   },
   {
     id: "rv-iriebe",
@@ -942,7 +942,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Financed with FMBN/NHF support; most recent public occupancy figure found dates to 2014. Source: The Tide — verify before publishing, occupancy likely higher now."
+    sourceNote: "Financed with FMBN/NHF support; most recent public occupancy figure found dates to 2014. Source: The Tide."
   },
   {
     id: "rv-fha-trans-amadi",
@@ -957,7 +957,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Allocated on mortgage terms 1987/1990. Source: fha.gov.ng/past-projects — verify before publishing."
+    sourceNote: "Allocated on mortgage terms 1987/1990. Source: fha.gov.ng/past-projects."
   },
   {
     id: "rv-elekahia",
@@ -972,7 +972,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng."
   },
   {
     id: "rv-rumuibekwe",
@@ -987,7 +987,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng."
   },
   {
     id: "rv-rumuobiakani",
@@ -1002,7 +1002,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng."
   },
   {
     id: "rv-abuloma",
@@ -1017,7 +1017,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng."
   },
   {
     id: "rv-presidential",
@@ -1032,7 +1032,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published, location approximate. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published, location approximate. Source: rshpda.gov.ng."
   },
   {
     id: "rv-ndoki",
@@ -1047,7 +1047,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published, location approximate. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published, location approximate. Source: rshpda.gov.ng."
   },
   {
     id: "rv-aggrey",
@@ -1062,7 +1062,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng."
   },
   {
     id: "rv-marine-base",
@@ -1077,7 +1077,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng — verify before publishing."
+    sourceNote: "Existing/legacy estate; RSHPDA lists it by name only, no unit count published. Source: rshpda.gov.ng."
   },
   {
     id: "rv-diobu",
@@ -1092,7 +1092,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate. Source: National Network — verify before publishing."
+    sourceNote: "Existing/legacy estate. Source: National Network."
   },
   {
     id: "rv-ph-township",
@@ -1107,7 +1107,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate. Source: National Network — verify before publishing."
+    sourceNote: "Existing/legacy estate. Source: National Network."
   },
   {
     id: "rv-rumuomasi",
@@ -1122,7 +1122,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.RSHPDA.name,
     enquiryContact: AGENCIES.RSHPDA,
-    sourceNote: "Existing/legacy estate. Source: National Network — verify before publishing."
+    sourceNote: "Existing/legacy estate. Source: National Network."
   },
   {
     id: "rv-rainbow-town",
@@ -1137,7 +1137,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Rivers State Government + First Bank Nigeria (JV: CityScape International Development Plc)",
     enquiryContact: AGENCIES.RIVERS_GOVT,
-    sourceNote: "Public-private JV, not a purely private development. Detached houses/terraces completed 2015; tower phases reportedly stalled since. Source: Estate Intel, BusinessDay archive — verify before publishing."
+    sourceNote: "Public-private JV, not a purely private development. Detached houses/terraces completed 2015; tower phases reportedly stalled since. Source: Estate Intel, BusinessDay archive."
   },
 
   // ---------------------------------------------------------------
@@ -1157,7 +1157,7 @@ const ESTATES = [
     priceRange: "₦27M – ₦650M (avg ~₦120M)",
     agency: "Lekki Gardens Homes & Properties Ltd (private developer)",
     enquiryContact: { name: "Lekki Gardens Homes & Properties Ltd", phone: null, email: null, website: "https://lekkigardens.com/" },
-    sourceNote: "Phased development, some phases complete, others still selling. Source: PropertyPro.ng, lekkigardens.com — verify before publishing."
+    sourceNote: "Phased development, some phases complete, others still selling. Source: lekkigardens.com."
   },
   {
     id: "pv-pinnock-beach",
@@ -1172,7 +1172,7 @@ const ESTATES = [
     priceRange: "₦125M – ₦4B (avg ~₦1.5B)",
     agency: "UPDC (UAC of Nigeria Plc subsidiary)",
     enquiryContact: { name: "UPDC Plc", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/houses/lagos/lekki/osapa/showtype?n=pinnock+beach+estate" },
-    sourceNote: "Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-megamound",
@@ -1187,7 +1187,7 @@ const ESTATES = [
     priceRange: "₦50M – ₦1.5B (avg ~₦420M)",
     agency: "Megamound Real Estate & Construction Group",
     enquiryContact: { name: "Megamound Real Estate & Construction Group", phone: null, email: null, website: "https://megamound.com/" },
-    sourceNote: "Source: megamound.com, NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: megamound.com."
   },
   {
     id: "pv-northern-foreshore",
@@ -1202,7 +1202,7 @@ const ESTATES = [
     priceRange: "Price on request",
     agency: "Aircom Nigeria",
     enquiryContact: { name: "Aircom Nigeria", phone: null, email: null, website: "http://www.aircomng.com/northern-foreshore/" },
-    sourceNote: "Source: aircomng.com, Estate Intel — verify before publishing."
+    sourceNote: "Source: aircomng.com, Estate Intel."
   },
   {
     id: "pv-alaro-city",
@@ -1217,7 +1217,7 @@ const ESTATES = [
     priceRange: "From $79,950",
     agency: "Rendeavour / Universal Homes",
     enquiryContact: { name: "Alaro City / Rendeavour", phone: null, email: null, website: "https://www.alarocity.com/now-selling/homes/" },
-    sourceNote: "Source: alarocity.com, BusinessDay — verify before publishing."
+    sourceNote: "Source: alarocity.com, BusinessDay."
   },
   {
     id: "pv-brains-hammers",
@@ -1232,7 +1232,7 @@ const ESTATES = [
     priceRange: "₦60M – ₦380M (avg ~₦80M)",
     agency: "Brains and Hammers Ltd",
     enquiryContact: { name: "Brains and Hammers Ltd", phone: null, email: null, website: "https://brainsandhammers.com/" },
-    sourceNote: "Source: brainsandhammers.com, NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: brainsandhammers.com."
   },
   {
     id: "pv-trademore",
@@ -1247,7 +1247,7 @@ const ESTATES = [
     priceRange: "₦6M – ₦16M+ (listing appears dated)",
     agency: "Trademore International Holdings Ltd",
     enquiryContact: { name: "Trademore International Holdings Ltd", phone: null, email: null, website: "https://trademoreestates.com/" },
-    sourceNote: "Estate was affected by a notable flood event in 2022. Price figures read as several years old — treat as indicative only. Source: trademoreestates.com, NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Estate was affected by a notable flood event in 2022. Price figures may be several years old and are indicative only. Source: trademoreestates.com."
   },
   {
     id: "pv-efab-city",
@@ -1262,7 +1262,7 @@ const ESTATES = [
     priceRange: "₦75M – ₦130M+",
     agency: "Efab Properties",
     enquiryContact: { name: "Efab Properties", phone: null, email: null, website: "https://efabproperties.com/efabproperties/estates/efab-city-estate-mbora-district/index.html" },
-    sourceNote: "Source: efabproperties.com — verify before publishing."
+    sourceNote: "Source: efabproperties.com."
   },
   {
     id: "pv-cosgrove-guzape",
@@ -1277,7 +1277,7 @@ const ESTATES = [
     priceRange: "Price on request",
     agency: "Cosgrove Investment Ltd (Cosgrove Africa)",
     enquiryContact: { name: "Cosgrove Africa", phone: null, email: null, website: "https://cosgroveafrica.com/projects/cosgrove_smart_estate_guzape" },
-    sourceNote: "Boutique/luxury scale — 5 units, smaller than a typical estate. Source: cosgroveafrica.com — verify before publishing."
+    sourceNote: "Boutique/luxury scale — 5 units, smaller than a typical estate. Source: cosgroveafrica.com."
   },
   {
     id: "pv-garden-heights",
@@ -1292,7 +1292,7 @@ const ESTATES = [
     priceRange: "Price on request",
     agency: "Port Harcourt Gardens Limited (PGL)",
     enquiryContact: { name: "Port Harcourt Gardens Limited", phone: null, email: null, website: "https://guardian.ng/property/developer-unveils-port-harcourts-garden-heights-estate/" },
-    sourceNote: "Source: The Guardian Nigeria — verify before publishing."
+    sourceNote: "Source: The Guardian Nigeria."
   },
   {
     id: "pv-suncity-gardens",
@@ -1307,7 +1307,7 @@ const ESTATES = [
     priceRange: "From ₦7M (listing appears dated, ~2021)",
     agency: "Suncity Gardens Estate Ltd",
     enquiryContact: { name: "Suncity Gardens Estate Ltd", phone: null, email: null, website: "https://suncitygarden.org/" },
-    sourceNote: "Pricing likely stale. Source: suncitygarden.org — verify before publishing."
+    sourceNote: "Pricing may be out of date. Source: suncitygarden.org."
   },
 
   // ---------------------------------------------------------------
@@ -1326,7 +1326,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Source: ogshc.og.gov.ng."
   },
   {
     id: "og-prince-court-ph3",
@@ -1341,7 +1341,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Under construction, now selling. Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Under construction, now selling. Source: ogshc.og.gov.ng."
   },
   {
     id: "og-prince-court-kobape",
@@ -1356,7 +1356,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name + " / " + AGENCIES.OPIC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Unit figure from a single source (People's Voice, Jan 2026), could not be cross-verified — treat as low confidence."
+    sourceNote: "Unit figure from a single report. Source: People's Voice, Jan 2026."
   },
   {
     id: "og-prince-court-sagamu",
@@ -1371,7 +1371,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ogun State Government",
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Announced/inaugurated 2024 alongside Ilaro and Ijebu-Ode sites. Source: The Sun — verify before publishing."
+    sourceNote: "Announced/inaugurated 2024 alongside Ilaro and Ijebu-Ode sites. Source: The Sun."
   },
   {
     id: "og-prince-court-itanrin",
@@ -1386,7 +1386,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ogun State Government",
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Announced/inaugurated 2024. Source: The Sun — verify before publishing."
+    sourceNote: "Announced/inaugurated 2024. Source: The Sun."
   },
   {
     id: "og-prince-court-ilaro",
@@ -1401,7 +1401,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ogun State Government",
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Announced/inaugurated 2024. Source: The Sun — verify before publishing."
+    sourceNote: "Announced/inaugurated 2024. Source: The Sun."
   },
   {
     id: "og-pmb-estate",
@@ -1416,7 +1416,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OPIC.name,
     enquiryContact: AGENCIES.OPIC,
-    sourceNote: "Targeted for completion end-2023, still selling as of Aug 2024. Source: Daily Post, pmbestate.com.ng — verify before publishing."
+    sourceNote: "Targeted for completion end-2023, still selling as of Aug 2024. Source: Daily Post, pmbestate.com.ng."
   },
   {
     id: "og-kobape-phase-iii",
@@ -1431,7 +1431,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ogun State Ministry of Housing",
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Source: BusinessDay, The Sun — verify before publishing."
+    sourceNote: "Source: BusinessDay, The Sun."
   },
   {
     id: "og-kings-court",
@@ -1446,7 +1446,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name + " / " + AGENCIES.OPIC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Source: THISDAY/Punch, Oct 2025 — verify before publishing."
+    sourceNote: "Source: THISDAY/Punch, Oct 2025."
   },
   {
     id: "og-gateway-aviation-village",
@@ -1461,7 +1461,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ogun State Government",
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Construction began Sept 2023. Source: Daily Post — verify before publishing."
+    sourceNote: "Construction began Sept 2023. Source: Daily Post."
   },
   {
     id: "og-hid-awolowo",
@@ -1476,7 +1476,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Commissioned 2015. Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Commissioned 2015. Source: ogshc.og.gov.ng."
   },
   {
     id: "og-aak-degun-mitros",
@@ -1491,7 +1491,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Completed 2015. Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Completed 2015. Source: ogshc.og.gov.ng."
   },
   {
     id: "og-presidential-mandate",
@@ -1506,7 +1506,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Source: ogshc.og.gov.ng."
   },
   {
     id: "og-ibara-estate",
@@ -1521,7 +1521,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Legacy estate built 1976–78; now under a state urban-renewal/regeneration scheme. Source: locatelord.com, OGSHC — verify before publishing."
+    sourceNote: "Legacy estate built 1976–78; now under a state urban-renewal/regeneration scheme. Source: OGSHC."
   },
   {
     id: "og-the-havens",
@@ -1536,7 +1536,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Under construction, now selling. Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Under construction, now selling. Source: ogshc.og.gov.ng."
   },
   {
     id: "og-ota-estate",
@@ -1551,7 +1551,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OGSHC.name,
     enquiryContact: AGENCIES.OGSHC,
-    sourceNote: "Land sales ongoing. Source: ogshc.og.gov.ng — verify before publishing."
+    sourceNote: "Land sales ongoing. Source: ogshc.og.gov.ng."
   },
   {
     id: "og-fha-gateway",
@@ -1566,7 +1566,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "PPP with Greenpasture Homes & Akkenog International; groundbreaking May 2026. Source: Tribune, Vanguard, Leadership — verify before publishing."
+    sourceNote: "PPP with Greenpasture Homes & Akkenog International; groundbreaking May 2026. Source: Tribune, Vanguard, Leadership."
   },
   {
     id: "og-renewed-hope-abeokuta",
@@ -1581,7 +1581,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Part of a nationwide 30-state, 1-estate Renewed Hope programme. Source: ThisDay, renewedhopehomes.fmhud.gov.ng — verify before publishing."
+    sourceNote: "Part of a nationwide 30-state, 1-estate Renewed Hope programme. Source: ThisDay, renewedhopehomes.fmhud.gov.ng."
   },
 
   // ---------------------------------------------------------------
@@ -1600,7 +1600,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHFL.name,
     enquiryContact: AGENCIES.FHFL,
-    sourceNote: "Commissioned by Pres. Buhari, 30 Jan 2023. Source: Vanguard, Guardian, fhfl.com.ng — verify before publishing."
+    sourceNote: "Commissioned by Pres. Buhari, 30 Jan 2023. Source: Vanguard, Guardian, fhfl.com.ng."
   },
   {
     id: "kn-renewed-hope-janguza",
@@ -1615,7 +1615,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Groundbreaking 23 Mar 2024; financed by FHFL, built by CCGCC. Source: Nairametrics, fmhud.gov.ng — verify before publishing."
+    sourceNote: "Groundbreaking 23 Mar 2024; financed by FHFL, built by CCGCC. Source: Nairametrics, fmhud.gov.ng."
   },
   {
     id: "kn-gida-gida",
@@ -1630,7 +1630,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Approved by executive council 12 Mar 2026. Source: New Telegraph, Daily Trust — verify before publishing."
+    sourceNote: "Approved by executive council 12 Mar 2026. Source: New Telegraph, Daily Trust."
   },
   {
     id: "kn-kwankwasiyya-city",
@@ -1645,7 +1645,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Ongoing since 2012; one of 3 linked satellite-city projects (with Amana and Bandirawo). Source: TheCable, kanostate.gov.ng — verify before publishing."
+    sourceNote: "Ongoing since 2012; one of 3 linked satellite-city projects (with Amana and Bandirawo). Source: TheCable, kanostate.gov.ng."
   },
   {
     id: "kn-amana-city",
@@ -1660,7 +1660,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Ongoing since 2012, part of the same 3-city programme. Source: kanostate.gov.ng — verify before publishing."
+    sourceNote: "Ongoing since 2012, part of the same 3-city programme. Source: kanostate.gov.ng."
   },
   {
     id: "kn-bandirawo-city",
@@ -1675,7 +1675,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Ongoing since 2012, part of the same 3-city programme. Source: kanostate.gov.ng — verify before publishing."
+    sourceNote: "Ongoing since 2012, part of the same 3-city programme. Source: kanostate.gov.ng."
   },
   {
     id: "kn-sharada",
@@ -1690,7 +1690,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned 1998, mortgage allocation. Source: fha.gov.ng/past-projects — verify before publishing."
+    sourceNote: "Commissioned 1998, mortgage allocation. Source: fha.gov.ng/past-projects."
   },
   {
     id: "kn-mariri",
@@ -1705,7 +1705,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name + " (transferred to Kano State Govt)",
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Sold to Kano State Govt 1993, remained uncompleted. Source: fha.gov.ng/past-projects — verify before publishing."
+    sourceNote: "Sold to Kano State Govt 1993, remained uncompleted. Source: fha.gov.ng/past-projects."
   },
   {
     id: "kn-danladi-nasidi",
@@ -1720,7 +1720,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Fully occupied. Source: Daily Trust — verify before publishing."
+    sourceNote: "Fully occupied. Source: Daily Trust."
   },
   {
     id: "kn-jaoji",
@@ -1735,7 +1735,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Historic estate, built 1964–67, handed to Kano State 1967 by the Greater Kano Planning Authority. Source: academic journal (OmniScience) — verify before publishing."
+    sourceNote: "Historic estate, built 1964–67, handed to Kano State 1967 by the Greater Kano Planning Authority. Source: academic journal (OmniScience)."
   },
   {
     id: "kn-kundila",
@@ -1750,7 +1750,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KANO_GOVT.name,
     enquiryContact: AGENCIES.KANO_GOVT,
-    sourceNote: "Historic estate, built from 1971 by joint federal & state governments. Source: academic journal (OmniScience) — verify before publishing."
+    sourceNote: "Historic estate, built from 1971 by joint federal & state governments. Source: academic journal (OmniScience)."
   },
 
   // ---------------------------------------------------------------
@@ -1769,7 +1769,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Built for civil servants with Alpha Mead Development Co., Mahfas Group, AG Mortgage Bank. Source: The Sun, Guardian — verify before publishing."
+    sourceNote: "Built for civil servants with Alpha Mead Development Co., Mahfas Group, AG Mortgage Bank. Source: The Sun, Guardian."
   },
   {
     id: "en-elim-estate",
@@ -1784,7 +1784,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMBN.name,
     enquiryContact: AGENCIES.FMBN,
-    sourceNote: "Commissioned July 2014 by Pres. Jonathan; built by COPEN Group. ESHDC separately ran a 100-unit civil-servant lottery here in 2016. Source: Daily Post — verify before publishing."
+    sourceNote: "Commissioned July 2014 by Pres. Jonathan; built by COPEN Group. ESHDC separately ran a 100-unit civil-servant lottery here in 2016. Source: Daily Post."
   },
   {
     id: "en-winners-estate",
@@ -1799,7 +1799,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMBN.name,
     enquiryContact: AGENCIES.FMBN,
-    sourceNote: "Handed over May 2023; Cooperative Housing Development Loan with I-Connect Investment Ltd. Source: Ikenga Online — verify before publishing."
+    sourceNote: "Handed over May 2023; Cooperative Housing Development Loan with I-Connect Investment Ltd. Source: Ikenga Online."
   },
   {
     id: "en-graceland",
@@ -1814,7 +1814,7 @@ const ESTATES = [
     priceRange: null,
     agency: "COPEN Group, under the Renewed Hope Housing Programme, with ESHDC",
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Groundbreaking Oct 9, 2024. Source: ThisDay, thewhistler.ng — verify before publishing."
+    sourceNote: "Groundbreaking Oct 9, 2024. Source: ThisDay, thewhistler.ng."
   },
   {
     id: "en-rehoboth",
@@ -1829,7 +1829,7 @@ const ESTATES = [
     priceRange: null,
     agency: "COPEN Group, under the Renewed Hope Housing Programme, with ESHDC",
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Groundbreaking Oct 2024. Source: Africa Housing News — verify before publishing."
+    sourceNote: "Groundbreaking Oct 2024. Source: Africa Housing News."
   },
   {
     id: "en-mercyville",
@@ -1844,7 +1844,7 @@ const ESTATES = [
     priceRange: null,
     agency: "COPEN Group, under the Renewed Hope Housing Programme, with ESHDC",
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Groundbreaking Oct 2024. Source: Africa Housing News — verify before publishing."
+    sourceNote: "Groundbreaking Oct 2024. Source: Africa Housing News."
   },
   {
     id: "en-unity-estate",
@@ -1859,7 +1859,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Announced June 2025. Source: enugustate.gov.ng — verify before publishing."
+    sourceNote: "Announced June 2025. Source: enugustate.gov.ng."
   },
   {
     id: "en-dolphin-estate",
@@ -1874,7 +1874,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Announced June 2025. Source: enugustate.gov.ng — verify before publishing."
+    sourceNote: "Announced June 2025. Source: enugustate.gov.ng."
   },
   {
     id: "en-university-estate",
@@ -1889,7 +1889,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Announced June 2025. Source: enugustate.gov.ng — verify before publishing."
+    sourceNote: "Announced June 2025. Source: enugustate.gov.ng."
   },
   {
     id: "en-river-view",
@@ -1904,7 +1904,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Phases 1 & 2 reported inaugurated Sept 2024; Phase 2 Extension 3 announced June 2025. Source: enugustate.gov.ng, The Sun — verify before publishing."
+    sourceNote: "Phases 1 & 2 reported inaugurated Sept 2024; Phase 2 Extension 3 announced June 2025. Source: enugustate.gov.ng, The Sun."
   },
   {
     id: "en-blossom-garden",
@@ -1919,7 +1919,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Inaugurated Sept 2024. Source: The Sun — verify before publishing."
+    sourceNote: "Inaugurated Sept 2024. Source: The Sun."
   },
   {
     id: "en-coal-city-alliance",
@@ -1934,7 +1934,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Announced June 2025. Source: enugustate.gov.ng — verify before publishing."
+    sourceNote: "Announced June 2025. Source: enugustate.gov.ng."
   },
   {
     id: "en-gateway-owo",
@@ -1949,7 +1949,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Inaugurated Sept 2024. Source: The Sun — verify before publishing."
+    sourceNote: "Inaugurated Sept 2024. Source: The Sun."
   },
   {
     id: "en-smart-city-nsukka",
@@ -1964,7 +1964,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name + " (with My Eya Homes)",
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Plot-allocation scheme, not built units. Launched, reported March 2026. Source: Housing TV Africa — verify before publishing."
+    sourceNote: "Plot-allocation scheme, not built units. Launched, reported March 2026. Source: Housing TV Africa."
   },
   {
     id: "en-himalayas",
@@ -1979,7 +1979,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Under litigation/community land dispute since 2020–2021. Source: Vanguard — verify before publishing."
+    sourceNote: "Under litigation/community land dispute since 2020–2021. Source: Vanguard."
   },
   {
     id: "en-family-homes-nsukka",
@@ -1994,7 +1994,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHFL.name,
     enquiryContact: AGENCIES.FHFL,
-    sourceNote: "Lower-confidence, single-source (2021 roundup of state initiatives). Source: legit.ng — verify before publishing."
+    sourceNote: "Reported in a 2021 roundup of state initiatives. Source: legit.ng."
   },
   {
     id: "en-family-homes-esut",
@@ -2009,7 +2009,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHFL.name,
     enquiryContact: AGENCIES.FHFL,
-    sourceNote: "Lower-confidence, single-source (2021 roundup of state initiatives). Source: legit.ng — verify before publishing."
+    sourceNote: "Reported in a 2021 roundup of state initiatives. Source: legit.ng."
   },
   {
     id: "en-transparency-estate",
@@ -2024,7 +2024,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Developed under the Ugwuanyi administration, reported 2017. Source: The Nation, Nigeria Property Centre — verify before publishing."
+    sourceNote: "Developed under the Ugwuanyi administration, reported 2017. Source: The Nation."
   },
   {
     id: "en-heritage-estate",
@@ -2039,7 +2039,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Developed under the Ugwuanyi administration, reported 2017. Source: The Nation — verify before publishing."
+    sourceNote: "Developed under the Ugwuanyi administration, reported 2017. Source: The Nation."
   },
   {
     id: "en-citadel-estate",
@@ -2054,7 +2054,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "High-income phase 1 & 2, developed under the Ugwuanyi administration, reported 2017. Source: The Nation, Vanguard — verify before publishing."
+    sourceNote: "High-income phase 1 & 2, developed under the Ugwuanyi administration, reported 2017. Source: The Nation, Vanguard."
   },
   {
     id: "en-fha-trans-ekulu",
@@ -2069,7 +2069,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Legacy scheme, undated origin. Source: Nigeria Property Centre (secondary-market listing) — verify before publishing."
+    sourceNote: "Legacy scheme, undated origin. Source: public property listings."
   },
   {
     id: "en-renewed-hope-city",
@@ -2084,7 +2084,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name + " / " + AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Pin marks Enugu city centre as a symbolic location — exact site not yet public. Source: The Cable, Housing TV Africa — verify before publishing."
+    sourceNote: "Pin marks Enugu city centre as a symbolic location — exact site not yet public. Source: The Cable, Housing TV Africa."
   },
   {
     id: "en-kateland",
@@ -2099,7 +2099,7 @@ const ESTATES = [
     priceRange: "₦18,000,000/plot",
     agency: "Hymac Real Ltd, in partnership with " + AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Private developer (Hymac/Hyfield) building on ESHDC-partnered land — a public-private scheme, not purely private. Source: eshdc.en.gov.ng, Nigeria Property Centre — verify before publishing."
+    sourceNote: "Private developer (Hymac/Hyfield) building on ESHDC-partnered land — a public-private scheme, not purely private. Source: eshdc.en.gov.ng."
   },
   {
     id: "en-conquest-estate",
@@ -2114,7 +2114,7 @@ const ESTATES = [
     priceRange: "₦10,000,000/plot",
     agency: "Toshel Nigeria Ltd, in partnership with " + AGENCIES.ESHDC.name,
     enquiryContact: AGENCIES.ESHDC,
-    sourceNote: "Private developer building on ESHDC-partnered/allocated land. Source: naijalandlord.com — verify before publishing."
+    sourceNote: "Private developer building on ESHDC-partnered/allocated land. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -2133,7 +2133,7 @@ const ESTATES = [
     priceRange: "₦6,000,000/plot",
     agency: "LCR Limited (Landmark Corporate Realty)",
     enquiryContact: { name: "LCR Limited", phone: null, email: null, website: "https://qpemowe.lcrng.com/" },
-    sourceNote: "Land-plot estate (buy-land-then-build). Source: LCR/Landmark, Nigeria Property Centre — verify before publishing."
+    sourceNote: "Land-plot estate (buy-land-then-build). Source: LCR/Landmark."
   },
   {
     id: "pv-oak-ville-green",
@@ -2148,7 +2148,7 @@ const ESTATES = [
     priceRange: "₦4.5M – ₦42M (per reseller listing, may not reflect current pricing)",
     agency: "Developer linked to Queens Park Estate (LCR)",
     enquiryContact: { name: "TPI Homes (reseller)", phone: null, email: null, website: "https://www.tpihomes.com.ng/property/introducing-oak-ville-green-estate-mowe-ofada/" },
-    sourceNote: "One reseller listing marks it sold out — other agents may still have inventory. Source: TPI Homes, Sureland — verify before publishing."
+    sourceNote: "One reseller listing marks it sold out — other agents may still have inventory. Source: TPI Homes, Sureland."
   },
   {
     id: "pv-emerald-garden-city",
@@ -2163,7 +2163,7 @@ const ESTATES = [
     priceRange: "₦2.0M – ₦5.7M",
     agency: "Merit Abode Nigeria Limited",
     enquiryContact: { name: "Merit Abode Nigeria Limited", phone: null, email: null, website: "https://meritabode.com/emerald-garden-city-mowe-ofada/" },
-    sourceNote: "Land-plot estate, active development. Source: meritabode.com — verify before publishing."
+    sourceNote: "Land-plot estate, active development. Source: meritabode.com."
   },
   {
     id: "pv-imperial-park",
@@ -2178,7 +2178,7 @@ const ESTATES = [
     priceRange: "From ₦6,000,000 (600sqm plot)",
     agency: "Adron Homes and Properties",
     enquiryContact: { name: "Adron Homes and Properties", phone: null, email: null, website: "https://adronhomesproperties.com/property/imperial-park-and-gardens-exclusive-adron-homes/" },
-    sourceNote: "Source: Adron Homes, Nigeria Property Centre — verify before publishing."
+    sourceNote: "Source: Adron Homes."
   },
   {
     id: "pv-southgate-park",
@@ -2193,7 +2193,7 @@ const ESTATES = [
     priceRange: "₦3M – ₦5M",
     agency: "Adron Homes and Properties",
     enquiryContact: { name: "Adron Homes and Properties", phone: null, email: null, website: "https://adronhomesproperties.com/property/sunrise-park-gardens/" },
-    sourceNote: "Also marketed as \"Sunrise Park & Gardens\". Source: Adron Homes, PrivateProperty — verify before publishing."
+    sourceNote: "Also marketed as \"Sunrise Park & Gardens\". Source: Adron Homes."
   },
   {
     id: "pv-wealth-city-redeem",
@@ -2208,7 +2208,7 @@ const ESTATES = [
     priceRange: "Price on request",
     agency: "Arash Homes International",
     enquiryContact: { name: "Arash Homes International", phone: null, email: null, website: "https://arashhomesinternational.com/property/wealth-city-redeem-ogun-state/" },
-    sourceNote: "Source: Arash Homes International — verify before publishing."
+    sourceNote: "Source: Arash Homes International."
   },
   {
     id: "pv-flourish-city-kano",
@@ -2223,7 +2223,7 @@ const ESTATES = [
     priceRange: "₦1.75M – ₦3.5M",
     agency: "PWAN (Property World Africa Network)",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://www.pwanhomes.com/estates/northern/kano" },
-    sourceNote: "Certificate of Occupancy reported in progress. Source: PWAN Homes, El-Dorado Homes — verify before publishing."
+    sourceNote: "Certificate of Occupancy reported in progress. Source: PWAN Homes, El-Dorado Homes."
   },
   {
     id: "pv-newtown-wudil",
@@ -2238,7 +2238,7 @@ const ESTATES = [
     priceRange: "₦1.75M – ₦2.8M",
     agency: "Real Estate Generals (developer name unconfirmed)",
     enquiryContact: { name: "Real Estate Generals", phone: null, email: null, website: null },
-    sourceNote: "Weakest-sourced entry in this set — no single canonical source page found, verify directly before treating as confirmed."
+    sourceNote: "Source: not stated."
   },
   {
     id: "pv-flourish-city-enugu",
@@ -2253,7 +2253,7 @@ const ESTATES = [
     priceRange: "₦4,500,000/plot",
     agency: "Vikkystar Real Estate / PWAN",
     enquiryContact: { name: "PWAN", phone: null, email: null, website: "https://pwan.com.ng/flourish-city-estate-agbogazi-nike-enugu-the-smart-investors-golden-ticket/" },
-    sourceNote: "The cleanest purely-private example found in Enugu. Source: PWAN — verify before publishing."
+    sourceNote: "Source: PWAN."
   },
 
   // ---------------------------------------------------------------
@@ -2272,7 +2272,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OSDPC.name,
     enquiryContact: AGENCIES.OSDPC,
-    sourceNote: "Long-established estate. Source: AJOL geoelectrical study, ResearchGate masterplan — verify before publishing."
+    sourceNote: "Long-established estate. Source: AJOL geoelectrical study, ResearchGate masterplan."
   },
   {
     id: "on-afunbiowo-estate",
@@ -2287,7 +2287,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OSDPC.name,
     enquiryContact: AGENCIES.OSDPC,
-    sourceNote: "Layout dated 2004. Source: ResearchGate figure caption — verify before publishing."
+    sourceNote: "Layout dated 2004. Source: ResearchGate figure caption."
   },
   {
     id: "on-sunshine-gardens",
@@ -2302,7 +2302,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ondo State Government + Lucky Homes Ltd (PPP)",
     enquiryContact: AGENCIES.OSDPC,
-    sourceNote: "Commissioned Feb 2012 under Gov. Mimiko. Source: Vanguard — verify before publishing."
+    sourceNote: "Commissioned Feb 2012 under Gov. Mimiko. Source: Vanguard."
   },
   {
     id: "on-alagbaka-quarters",
@@ -2317,7 +2317,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Ondo State Government",
     enquiryContact: AGENCIES.OSDPC,
-    sourceNote: "Existing since the late-1970s Ajasin administration; marked for demolition/redevelopment 2025 under an Urban Regeneration plan. Source: Sahara Reporters, Tribune — verify before publishing."
+    sourceNote: "Existing since the late-1970s Ajasin administration; marked for demolition/redevelopment 2025 under an Urban Regeneration plan. Source: Sahara Reporters, Tribune."
   },
   {
     id: "on-igbatoro-road",
@@ -2332,7 +2332,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Contracted 2011, targeted for 2016, still incomplete; land-ownership dispute with the Deji of Akure. Source: Guardian, The Nation — verify before publishing."
+    sourceNote: "Contracted 2011, targeted for 2016, still incomplete; land-ownership dispute with the Deji of Akure. Source: Guardian, The Nation."
   },
   {
     id: "on-nscdc-estate",
@@ -2347,7 +2347,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMBN.name,
     enquiryContact: AGENCIES.FMBN,
-    sourceNote: "Contract awarded June 2020, abandoned after partial funding; FMBN/NSCDC site visit Aug 2025. Source: Sahara Reporters — verify before publishing."
+    sourceNote: "Contract awarded June 2020, abandoned after partial funding; FMBN/NSCDC site visit Aug 2025. Source: Sahara Reporters."
   },
   {
     id: "on-ilu-abo",
@@ -2362,7 +2362,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OSDPC.name,
     enquiryContact: AGENCIES.OSDPC,
-    sourceNote: "Land earmarked only, no construction confirmed. Source: The Hope Newspaper — verify before publishing."
+    sourceNote: "Land earmarked only, no construction confirmed. Source: The Hope Newspaper."
   },
 
   // ---------------------------------------------------------------
@@ -2381,7 +2381,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Edo State Development & Property Corporation (ESDPC) + Mixta Africa",
     enquiryContact: AGENCIES.ESDPC,
-    sourceNote: "Phase 1 completed 2018-19. Source: Mixta Africa, Businessday — verify before publishing."
+    sourceNote: "Phase 1 completed 2018-19. Source: Mixta Africa, Businessday."
   },
   {
     id: "ed-esan-garden-city",
@@ -2396,7 +2396,7 @@ const ESTATES = [
     priceRange: null,
     agency: "ESDPC + Maximpact Global Ventures Ltd",
     enquiryContact: AGENCIES.ESDPC,
-    sourceNote: "Development commenced 2024, phase 1 (100 units) targeted end-2024. Source: ThisDay, Nigerian Observer — verify before publishing."
+    sourceNote: "Development commenced 2024, phase 1 (100 units) targeted end-2024. Source: ThisDay, Nigerian Observer."
   },
   {
     id: "ed-orange-estate",
@@ -2411,7 +2411,7 @@ const ESTATES = [
     priceRange: null,
     agency: "ESDPC + Orange Estate Land Developers Nigeria Ltd",
     enquiryContact: AGENCIES.ESDPC,
-    sourceNote: "JV signed Sept 22, 2023. Source: Nigerian Observer — verify before publishing."
+    sourceNote: "JV signed Sept 22, 2023. Source: Nigerian Observer."
   },
   {
     id: "ed-golf-mews",
@@ -2426,7 +2426,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESDPC.name,
     enquiryContact: AGENCIES.ESDPC,
-    sourceNote: "Completed Q1 2023, reported oversubscribed. No single primary article fetched — verify directly with ESDPC before publishing."
+    sourceNote: "Completed Q1 2023, reported oversubscribed. Source: not stated."
   },
   {
     id: "ed-golfview-heights",
@@ -2441,7 +2441,7 @@ const ESTATES = [
     priceRange: null,
     agency: "ESDPC + Median Infrastructure Development Ltd",
     enquiryContact: AGENCIES.ESDPC,
-    sourceNote: "JV signed Aug 17, 2023. Unconfirmed primary source URL — verify directly with ESDPC before publishing."
+    sourceNote: "JV signed Aug 17, 2023. Source: not stated."
   },
   {
     id: "ed-bdpa-estate",
@@ -2456,7 +2456,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ESDPC.name,
     enquiryContact: AGENCIES.ESDPC,
-    sourceNote: "Legacy estate (originally BDPA, now ESDPC); repossession/re-certification activity ongoing. Source: ThisDayLive — verify before publishing."
+    sourceNote: "Legacy estate (originally BDPA, now ESDPC); repossession/re-certification activity ongoing. Source: ThisDayLive."
   },
   {
     id: "ed-iguosa-estate",
@@ -2471,7 +2471,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name + " (originally), transferred to Edo State Govt",
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Originally a Federal Housing Authority National Housing Programme site. Source: fha.gov.ng/past-projects — verify before publishing."
+    sourceNote: "Originally a Federal Housing Authority National Housing Programme site. Source: fha.gov.ng/past-projects."
   },
   {
     id: "ed-nhp-egba-junction",
@@ -2486,7 +2486,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Commissioned Apr 21, 2022; no confirmed proper estate name in sourcing. Source: FMINO — verify before publishing."
+    sourceNote: "Commissioned Apr 21, 2022; no confirmed proper estate name in sourcing. Source: FMINO."
   },
   {
     id: "ed-goshen-garden-city",
@@ -2501,7 +2501,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMBN.name + " (NHF), built by Prucriz Property Investment Ltd",
     enquiryContact: AGENCIES.FMBN,
-    sourceNote: "First-batch keys given Jan 2018 despite incomplete construction. Source: Guardian — verify before publishing."
+    sourceNote: "First-batch keys given Jan 2018 despite incomplete construction. Source: Guardian."
   },
 
   // ---------------------------------------------------------------
@@ -2520,7 +2520,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Groundbreaking Jun 29, 2024; 3-month completion target, delivery unconfirmed. Land donated by Delta State Govt (25 ha). Source: ThisDay, TVC News — verify before publishing."
+    sourceNote: "Groundbreaking Jun 29, 2024; 3-month completion target, delivery unconfirmed. Land donated by Delta State Govt (25 ha). Source: ThisDay, TVC News."
   },
   {
     id: "de-nhp-issele-azagba",
@@ -2535,7 +2535,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Commissioned by Pres. Buhari, ~2022. Source: FMHUD, PM News — verify before publishing."
+    sourceNote: "Commissioned by Pres. Buhari, ~2022. Source: FMHUD, PM News."
   },
   {
     id: "de-fmbn-ibusa",
@@ -2550,7 +2550,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMBN.name + " + NLC/TUC",
     enquiryContact: AGENCIES.FMBN,
-    sourceNote: "Land C of O presented Sept 2025. Source: Nairametrics, ThisDay — verify before publishing."
+    sourceNote: "Land C of O presented Sept 2025. Source: Nairametrics, ThisDay."
   },
   {
     id: "de-ddpa-agbor",
@@ -2565,7 +2565,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Described as the biggest housing estate in Agbor. Source: Delta State OCDS Procurement Portal, The Nation — verify before publishing."
+    sourceNote: "Described as the biggest housing estate in Agbor. Source: Delta State OCDS Procurement Portal, The Nation."
   },
   {
     id: "de-pilot-owa-oyibu",
@@ -2580,7 +2580,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Pilot scheme. Source: Delta State OCDS Portal, thepointersnewsonline.com — verify before publishing."
+    sourceNote: "Pilot scheme. Source: Delta State OCDS Portal, thepointersnewsonline.com."
   },
   {
     id: "de-pilot-ozoro",
@@ -2595,7 +2595,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Pilot scheme; site clearing and access roads noted. Source: thepointersnewsonline.com — verify before publishing."
+    sourceNote: "Pilot scheme; site clearing and access roads noted. Source: thepointersnewsonline.com."
   },
   {
     id: "de-pilot-kwale",
@@ -2610,7 +2610,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Pilot scheme. Source: thepointersnewsonline.com — verify before publishing."
+    sourceNote: "Pilot scheme. Source: thepointersnewsonline.com."
   },
   {
     id: "de-soldiers-estate-agbor",
@@ -2625,7 +2625,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Inaugurated Aug 2025. Source: Tribune, Delta State Government — verify before publishing."
+    sourceNote: "Inaugurated Aug 2025. Source: Tribune, Delta State Government."
   },
   {
     id: "de-ekpan-cooperative",
@@ -2640,7 +2640,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.DELTA_TRUST.name,
     enquiryContact: AGENCIES.DELTA_TRUST,
-    sourceNote: "Delivered under the Okowa-era SMART Agenda. Source: National Reformer News — verify before publishing."
+    sourceNote: "Delivered under the Okowa-era SMART Agenda. Source: National Reformer News."
   },
   {
     id: "de-okuama-cluster",
@@ -2655,7 +2655,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Inaugurated 2025. Source: Businessday — verify before publishing."
+    sourceNote: "Inaugurated 2025. Source: Businessday."
   },
   {
     id: "de-low-cost-asaba-ibusa",
@@ -2670,7 +2670,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Government (legacy Delta State Commission for Housing)",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Reported at roofing stage in 2014; completion status since then unconfirmed. Source: asaba.com (2014) — verify before publishing."
+    sourceNote: "Reported at roofing stage in 2014; completion status since then unconfirmed. Source: asaba.com (2014)."
   },
   {
     id: "de-500-unit-programme",
@@ -2685,7 +2685,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Delta State Ministry of Housing + REDAN (PPP)",
     enquiryContact: AGENCIES.DELTA_HOUSING,
-    sourceNote: "Announced Jul 2025, planning stage — pin marks Asaba as a symbolic location, not a confirmed site. Source: AsabaMetro, Punch — verify before publishing."
+    sourceNote: "Announced Jul 2025, planning stage — pin marks Asaba as a symbolic location, not a confirmed site. Source: AsabaMetro, Punch."
   },
   {
     id: "de-fha-happy-home-asaba",
@@ -2700,7 +2700,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Long-established, era unconfirmed; sourced only from real-estate aggregator listings, not a government-confirmed record. Source: naijahouses.com, PrivateProperty — verify before publishing."
+    sourceNote: "Long-established, era unconfirmed; not a government-confirmed record. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -2719,7 +2719,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BAYELSA_HOUSING.name,
     enquiryContact: AGENCIES.BAYELSA_HOUSING,
-    sourceNote: "Source: HousingTV Africa, Nigeria Housing Market — verify before publishing."
+    sourceNote: "Source: HousingTV Africa, Nigeria Housing Market."
   },
   {
     id: "ba-commissioners-quarters",
@@ -2734,7 +2734,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Bayelsa State Government",
     enquiryContact: AGENCIES.BAYELSA_HOUSING,
-    sourceNote: "Construction started Feb 2022. Source: ThisDay Live, Punch — verify before publishing."
+    sourceNote: "Construction started Feb 2022. Source: ThisDay Live, Punch."
   },
   {
     id: "ba-legislators-quarters",
@@ -2749,7 +2749,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Bayelsa State Government / Ministry of Works",
     enquiryContact: AGENCIES.BAYELSA_HOUSING,
-    sourceNote: "Partially completed/occupied. Source: Punch, Bayelsa State Government — verify before publishing."
+    sourceNote: "Partially completed/occupied. Source: Punch, Bayelsa State Government."
   },
   {
     id: "ba-fha-yenagoa",
@@ -2764,7 +2764,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Listed as ongoing on FHA's own projects page; pin marks Yenagoa city centre symbolically. Source: fha.gov.ng/ongoing-projects — verify before publishing."
+    sourceNote: "Listed as ongoing on FHA's own projects page; pin marks Yenagoa city centre symbolically. Source: fha.gov.ng/ongoing-projects."
   },
   {
     id: "ba-renewed-hope",
@@ -2779,7 +2779,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name + " / " + AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Land request made, not confirmed built or sited; pin is symbolic (Yenagoa). Source: erevisionmediatv.com, renewedhopehomes.fmhud.gov.ng — verify before publishing."
+    sourceNote: "Land request made, not confirmed built or sited; pin is symbolic (Yenagoa). Source: erevisionmediatv.com, renewedhopehomes.fmhud.gov.ng."
   },
   {
     id: "ba-1000-unit-pledge",
@@ -2794,7 +2794,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Bayelsa State Government",
     enquiryContact: AGENCIES.BAYELSA_HOUSING,
-    sourceNote: "Second-term signature pledge; pin marks Yenagoa symbolically. Source: New Telegraph — verify before publishing."
+    sourceNote: "Second-term signature pledge; pin marks Yenagoa symbolically. Source: New Telegraph."
   },
 
   // ---------------------------------------------------------------
@@ -2813,7 +2813,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government + Family Homes Funds Ltd",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Commissioned May 25, 2024. Source: Punch, FHFL, Akwa Ibom Diaspora — verify before publishing."
+    sourceNote: "Commissioned May 25, 2024. Source: Punch, FHFL, Akwa Ibom Diaspora."
   },
   {
     id: "ak-dakkada-luxury",
@@ -2828,7 +2828,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Flagged off Sept 2021 under Gov. Udom Emmanuel, continued under Gov. Eno. Source: AIT Live, Vanguard — verify before publishing."
+    sourceNote: "Flagged off Sept 2021 under Gov. Udom Emmanuel, continued under Gov. Eno. Source: AIT Live, Vanguard."
   },
   {
     id: "ak-ewet-luxury-garden",
@@ -2843,7 +2843,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government, built by Western Legacy Investment Ltd",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Replaced the old timber market; inspected Apr 2026, handover expected within ~2 months. Source: ATQ News, Akwa Ibom Diaspora — verify before publishing."
+    sourceNote: "Replaced the old timber market; inspected Apr 2026, handover expected within ~2 months. Source: ATQ News, Akwa Ibom Diaspora."
   },
   {
     id: "ak-compassionate-homes",
@@ -2858,7 +2858,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government (ARISE Agenda)",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Delivered to vulnerable persons; pin marks Uyo symbolically since sites are spread statewide. Source: Punch, Akwa Ibom Diaspora — verify before publishing."
+    sourceNote: "Delivered to vulnerable persons; pin marks Uyo symbolically since sites are spread statewide. Source: Punch, Akwa Ibom Diaspora."
   },
   {
     id: "ak-aviation-village",
@@ -2873,7 +2873,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Announced Aug 2024 for aviation-agency staff (FAAN, NCAA, NAHCO, Customs, NDLEA). Source: ThisDay, Punch — verify before publishing."
+    sourceNote: "Announced Aug 2024 for aviation-agency staff (FAAN, NCAA, NAHCO, Customs, NDLEA). Source: ThisDay, Punch."
   },
   {
     id: "ak-medical-residences",
@@ -2888,7 +2888,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Source: Punch — verify before publishing."
+    sourceNote: "Source: Punch."
   },
   {
     id: "ak-exco-quarters",
@@ -2903,7 +2903,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Source: Punch — verify before publishing."
+    sourceNote: "Source: Punch."
   },
   {
     id: "ak-judiciary-village",
@@ -2918,7 +2918,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Source: Punch — verify before publishing."
+    sourceNote: "Source: Punch."
   },
   {
     id: "ak-lg-chairmen-residences",
@@ -2933,7 +2933,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Pin marks Uyo symbolically. Source: Punch — verify before publishing."
+    sourceNote: "Pin marks Uyo symbolically. Source: Punch."
   },
   {
     id: "ak-emily-estate",
@@ -2948,7 +2948,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Originally meant as a judges-only estate, now mixed occupancy; a separate judges-only estate is planned. Source: akwaibomstate.gov.ng, MoreNews.ng — verify before publishing."
+    sourceNote: "Originally meant as a judges-only estate, now mixed occupancy; a separate judges-only estate is planned. Source: akwaibomstate.gov.ng, MoreNews.ng."
   },
   {
     id: "ak-uyo-village-townhouses",
@@ -2963,7 +2963,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Akwa Ibom State Government",
     enquiryContact: AGENCIES.AKWA_IBOM_GOVT,
-    sourceNote: "Plans unveiled, not yet built. Source: Punch — verify before publishing."
+    sourceNote: "Plans unveiled, not yet built. Source: Punch."
   },
   {
     id: "ak-renewed-hope-fha",
@@ -2978,7 +2978,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Groundbreaking Nov 6–8, 2025; first FHA estate in the state since 1973. Land provided by Akwa Ibom State Govt. Source: Nigeria Housing Market, Punch, VON — verify before publishing."
+    sourceNote: "Groundbreaking Nov 6–8, 2025; first FHA estate in the state since 1973. Land provided by Akwa Ibom State Govt. Source: Nigeria Housing Market, Punch, VON."
   },
 
   // ---------------------------------------------------------------
@@ -2997,7 +2997,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Cross River State Government / " + AGENCIES.CROSPIL.name,
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Groundbreaking scheduled Jul 4, 2026, PPCP model. Source: Nigeria Housing Market, HousingTV Africa — verify before publishing."
+    sourceNote: "Groundbreaking scheduled Jul 4, 2026, PPCP model. Source: Nigeria Housing Market, HousingTV Africa."
   },
   {
     id: "cr-people-first",
@@ -3012,7 +3012,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Cross River State Government",
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Groundbreaking ~May 2026, financed with Zenith Bank backing; further phases planned. Source: Guardian, Converseer — verify before publishing."
+    sourceNote: "Groundbreaking ~May 2026, financed with Zenith Bank backing; further phases planned. Source: Guardian, Converseer."
   },
   {
     id: "cr-renewed-hope-adiabo",
@@ -3027,7 +3027,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Launched Jul 3, 2025; 25 acres donated by Cross River State Govt. Source: Punch, Africa Housing News — verify before publishing."
+    sourceNote: "Launched Jul 3, 2025; 25 acres donated by Cross River State Govt. Source: Punch, Africa Housing News."
   },
   {
     id: "cr-womens-social-housing",
@@ -3042,7 +3042,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Cross River State Government + Family Homes Funds Ltd",
     enquiryContact: AGENCIES.FHFL,
-    sourceNote: "Pin marks Calabar symbolically. Source: HousingTV Africa, Nigeria Housing Market — verify before publishing."
+    sourceNote: "Pin marks Calabar symbolically. Source: HousingTV Africa, Nigeria Housing Market."
   },
   {
     id: "cr-fg-social-housing",
@@ -3057,7 +3057,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHFL.name,
     enquiryContact: AGENCIES.FHFL,
-    sourceNote: "Announced 2021; completion status unconfirmed, no later reporting found. Pin marks the Odukpani site. Source: NIPC, ThisDay — verify before publishing."
+    sourceNote: "Announced 2021; completion status unconfirmed, no later reporting found. Pin marks the Odukpani site. Source: NIPC, ThisDay."
   },
   {
     id: "cr-fha-odukpani",
@@ -3072,7 +3072,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Completed as of 2013 reporting; still listed as \"ongoing\" on FHA's current site. Source: CrossRiverWatch, fha.gov.ng — verify before publishing."
+    sourceNote: "Completed as of 2013 reporting; still listed as \"ongoing\" on FHA's current site. Source: CrossRiverWatch, fha.gov.ng."
   },
   {
     id: "cr-crospil-odukpani",
@@ -3087,7 +3087,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.CROSPIL.name,
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Layout prepared, plots available, not yet built out. Source: crospil.ng — verify before publishing."
+    sourceNote: "Layout prepared, plots available, not yet built out. Source: crospil.ng."
   },
   {
     id: "cr-state-housing-estate",
@@ -3102,7 +3102,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.CROSPIL.name,
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Legacy estate developed since the 1970s (formerly Cross River State Housing Corporation). Source: crospil.ng, Calitown — verify before publishing."
+    sourceNote: "Legacy estate developed since the 1970s (formerly Cross River State Housing Corporation). Source: crospil.ng, Calitown."
   },
   {
     id: "cr-federal-housing-estate",
@@ -3117,7 +3117,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Legacy estate, built as the federal counterpart to the State Housing Estate. Source: Calitown — verify before publishing."
+    sourceNote: "Legacy estate, built as the federal counterpart to the State Housing Estate. Source: Calitown."
   },
   {
     id: "cr-premier-estate",
@@ -3132,7 +3132,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.CROSPIL.name,
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Acquired 1971, fully allocated. Source: crospil.ng — verify before publishing."
+    sourceNote: "Acquired 1971, fully allocated. Source: crospil.ng."
   },
   {
     id: "cr-crospil-ikot-ansa",
@@ -3147,7 +3147,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.CROSPIL.name,
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Fully developed, plots allocated. Source: crospil.ng — verify before publishing."
+    sourceNote: "Fully developed, plots allocated. Source: crospil.ng."
   },
   {
     id: "cr-anansa-estate",
@@ -3162,7 +3162,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.CROSPIL.name,
     enquiryContact: AGENCIES.CROSPIL,
-    sourceNote: "Fully developed, allocated. Source: crospil.ng — verify before publishing."
+    sourceNote: "Fully developed, allocated. Source: crospil.ng."
   },
 
   // ---------------------------------------------------------------
@@ -3181,7 +3181,7 @@ const ESTATES = [
     priceRange: "₦98M–₦115M (figures vary across sources)",
     agency: "Medorf EXR Solutions",
     enquiryContact: { name: "Medorf EXR Solutions", phone: null, email: null, website: "https://medorfsolutions.com/properties/house/alagbaka-akure/medorf-residence-terrace-alagbaka-akure/" },
-    sourceNote: "Newly launched, marketed as move-in ready. Source: ThisDayLive, Medorf Solutions — verify before publishing."
+    sourceNote: "Newly launched, marketed as move-in ready. Source: ThisDayLive, Medorf Solutions."
   },
   {
     id: "pv-sunshine-park-ondo",
@@ -3196,7 +3196,7 @@ const ESTATES = [
     priceRange: "₦4.5M–₦12M",
     agency: "Jomav Homes and Properties",
     enquiryContact: { name: "Jomav Homes and Properties", phone: null, email: null, website: "https://jomavhomesproperties.com/sunshine-park-and-gardens/" },
-    sourceNote: "Land-plot estate. Source: jomavhomesproperties.com — verify before publishing."
+    sourceNote: "Land-plot estate. Source: jomavhomesproperties.com."
   },
   {
     id: "pv-wura-city",
@@ -3211,7 +3211,7 @@ const ESTATES = [
     priceRange: "₦1.5M–₦4M",
     agency: "Jomav Homes and Properties",
     enquiryContact: { name: "Jomav Homes and Properties", phone: null, email: null, website: "https://jomavhomesproperties.com/wura-city-the-land-of-gold/" },
-    sourceNote: "Open for reservations. Source: jomavhomesproperties.com — verify before publishing."
+    sourceNote: "Open for reservations. Source: jomavhomesproperties.com."
   },
   {
     id: "pv-flourish-ville-ondo",
@@ -3226,7 +3226,7 @@ const ESTATES = [
     priceRange: "₦2,000,000/plot",
     agency: "PWAN (Pwan Homes)",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://pwanhomes.com/estates/south-west/ondo" },
-    sourceNote: "Source: pwanhomes.com — verify before publishing."
+    sourceNote: "Source: pwanhomes.com."
   },
   {
     id: "pv-avilla-estate",
@@ -3241,7 +3241,7 @@ const ESTATES = [
     priceRange: "₦2.4M–₦6M",
     agency: "Developer unconfirmed (likely Jomav Homes, same cluster)",
     enquiryContact: { name: "Growafri listing", phone: null, email: null, website: "https://www.growafri.com/ad-details/akure/land-amp-plots-for-sale/the-avilla-estate/VFQ3Uko0" },
-    sourceNote: "Developer not explicitly named on the source page. Source: growafri.com — verify before publishing."
+    sourceNote: "Developer not explicitly named on the source page. Source: growafri.com."
   },
   {
     id: "pv-graceland-ondo",
@@ -3256,7 +3256,7 @@ const ESTATES = [
     priceRange: "₦16M–₦100M",
     agency: "Developer unconfirmed (resold via multiple agents)",
     enquiryContact: { name: "NigeriaPropertyCentre listings", phone: null, email: null, website: "https://privateproperty.ng/listings/4-bedroom-duplex-for-sale-graceland-estate-phase-2-oba-ileakure-akure-ondo-3PCAHW" },
-    sourceNote: "Built/completed, actively resold. Source: PrivateProperty.ng, Jiji.ng — verify before publishing."
+    sourceNote: "Built/completed, actively resold. Source: public property listings."
   },
   {
     id: "pv-regent-city-ondo",
@@ -3271,7 +3271,7 @@ const ESTATES = [
     priceRange: "₦1.2M–₦3M/plot",
     agency: "PWAN Advantage Resources Ltd",
     enquiryContact: { name: "PWAN", phone: null, email: null, website: "https://nigeriapropertycentre.com/ondo/akure?n=estates" },
-    sourceNote: "Source: PWAN listings, NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: PWAN listings."
   },
   {
     id: "pv-parliament-estate-ondo",
@@ -3286,7 +3286,7 @@ const ESTATES = [
     priceRange: "₦40M–₦75M",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "NigeriaPropertyCentre", phone: null, email: null, website: "https://nigeriapropertycentre.com/ondo/akure?n=estates" },
-    sourceNote: "Some plots titled by survey/family receipt only, not C of O. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Some plots titled by survey/family receipt only, not C of O. Source: public property listings."
   },
   {
     id: "pv-edo-mega-city",
@@ -3301,7 +3301,7 @@ const ESTATES = [
     priceRange: "₦2.5M–₦12M (pre-launch)",
     agency: "Developer unconfirmed (marketed by TPI Homes, Sureland Realtors, AceRoyal Estates)",
     enquiryContact: { name: "TPI Homes & Properties Ltd", phone: null, email: null, website: "https://www.tpihomes.com.ng/property/welcome-to-edo-mega-city-estate-aduwawa-by-pass-benin-city/" },
-    sourceNote: "Land-plot estate, buyer builds own duplex/mansion. Source: TPI Homes, Sureland Realtors — verify before publishing."
+    sourceNote: "Land-plot estate, buyer builds own duplex/mansion. Source: TPI Homes, Sureland Realtors."
   },
   {
     id: "pv-flourish-city-edo",
@@ -3316,7 +3316,7 @@ const ESTATES = [
     priceRange: "₦1.0M–₦1.5M/plot",
     agency: "Developer unconfirmed (PropertyGuru Nigeria listing)",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://pwanhomes.com/estates/south-south/edo" },
-    sourceNote: "Source: Nigeria Property Centre, PWAN Homes — verify before publishing."
+    sourceNote: "Source: PWAN Homes."
   },
   {
     id: "pv-iyekogba-edo",
@@ -3331,7 +3331,7 @@ const ESTATES = [
     priceRange: "₦18M–₦500M+ (wide range across sources)",
     agency: "Iyekogba Property & Investment Limited",
     enquiryContact: { name: "Iyekogba Property & Investment Limited", phone: null, email: null, website: "https://nigerianestates.com/estate/iyekogba-housing-estate" },
-    sourceNote: "Legacy ESDPC-origin layout, now privately managed and actively resold; gated, tarred roads. Source: nigerianestates.com, edoproperty.com — verify before publishing."
+    sourceNote: "Legacy ESDPC-origin layout, now privately managed and actively resold; gated, tarred roads. Source: public property listings."
   },
   {
     id: "pv-biu-estate-edo",
@@ -3346,7 +3346,7 @@ const ESTATES = [
     priceRange: "₦19M–₦60M",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "NigeriaPropertyCentre", phone: null, email: null, website: "https://nigeriapropertycentre.com/edo/oredo/benin?n=estates" },
-    sourceNote: "C of O available. Source: NigeriaPropertyCentre, PrivateProperty.ng — verify before publishing."
+    sourceNote: "C of O available. Source: public property listings."
   },
   {
     id: "pv-cubana-millennium-city",
@@ -3361,7 +3361,7 @@ const ESTATES = [
     priceRange: "₦37M–₦80M",
     agency: "Obi Cubana / Cubana Group",
     enquiryContact: { name: "Cubana Group (via Wegsy Property)", phone: null, email: null, website: "https://www.vanguardngr.com/2025/12/cubana-millennium-city-asaba-landmark-urban-development-unlocking-south-south-and-south-east-nigerias-real-estate-potential/" },
-    sourceNote: "Launched Dec 2025, targeting completion Dec 2026; land sold against house-type designs, not yet built. Source: Vanguard, NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Launched Dec 2025, targeting completion Dec 2026; land sold against house-type designs, not yet built. Source: Vanguard."
   },
   {
     id: "pv-fortune-gardens-delta",
@@ -3376,7 +3376,7 @@ const ESTATES = [
     priceRange: "₦3M–₦8M (conflicting across sources)",
     agency: "Beckybest Realty",
     enquiryContact: { name: "Beckybest Realty", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/delta/asaba/showtype?n=estates" },
-    sourceNote: "Price conflicts between NigeriaPropertyCentre and PrivateProperty.ng. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Listed prices differ between listings. Source: public property listings."
   },
   {
     id: "pv-ivy-estate-delta",
@@ -3391,7 +3391,7 @@ const ESTATES = [
     priceRange: "₦1.5M–₦2.75M/plot",
     agency: "Marketed by Real Estate Generals (developer unconfirmed)",
     enquiryContact: { name: "Real Estate Generals", phone: null, email: null, website: "https://propertytrade.com.ng/property/?r=P-211-1727961214" },
-    sourceNote: "Source: propertytrade.com.ng — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-landview-city-delta",
@@ -3406,7 +3406,7 @@ const ESTATES = [
     priceRange: "₦1.87M–₦2.56M (promo)",
     agency: "Worldmarks Properties",
     enquiryContact: { name: "Worldmarks Properties", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/delta/asaba/showtype?n=estates" },
-    sourceNote: "C of O in progress. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "C of O in progress. Source: public property listings."
   },
   {
     id: "pv-plantation-city-delta",
@@ -3421,7 +3421,7 @@ const ESTATES = [
     priceRange: "₦80M–₦190M",
     agency: "Delta Mega Trend Nigeria Ltd",
     enquiryContact: { name: "Delta Mega Trend Nigeria Ltd", phone: null, email: null, website: "https://www.vanguardngr.com/2020/10/multi-billion-naira-plantation-city-redefines-warri-skylines/" },
-    sourceNote: "Large-scale private-led development on the Warri axis. Source: Vanguard, ThisDay, Guardian — verify before publishing."
+    sourceNote: "Large-scale private-led development on the Warri axis. Source: Vanguard, ThisDay, Guardian."
   },
   {
     id: "pv-bryans-court-delta",
@@ -3436,7 +3436,7 @@ const ESTATES = [
     priceRange: "₦50M–₦200M",
     agency: "Patriotic Homes & Property Ltd",
     enquiryContact: { name: "Standout Properties Ltd", phone: null, email: null, website: "https://standoutpropertiesltd.com/bryans-court/" },
-    sourceNote: "Source: Standout Properties, NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: Standout Properties."
   },
   {
     id: "pv-flourish-city-bayelsa",
@@ -3451,7 +3451,7 @@ const ESTATES = [
     priceRange: "₦1.5M outright / ₦1.85M over 12 months",
     agency: "PWAN Group / PWAN Homes",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://pwanhomes.com/estates/south-south/bayelsa" },
-    sourceNote: "Source: pwanhomes.com — verify before publishing."
+    sourceNote: "Source: pwanhomes.com."
   },
   {
     id: "pv-palmgrove-bayelsa",
@@ -3466,7 +3466,7 @@ const ESTATES = [
     priceRange: "₦3M–₦4M",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "NigeriaPropertyCentre listing", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/bayelsa/yenagoa/922064-flourish-city-estate" },
-    sourceNote: "Listing describes it as \"government-approved\" layout — ambiguous, likely means gazetted, not state-run. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Listing describes it as a \"government-approved\" layout; this likely means gazetted, not state-run. Source: public property listings."
   },
   {
     id: "pv-coral-garden-bayelsa",
@@ -3481,7 +3481,7 @@ const ESTATES = [
     priceRange: "₦6M–₦12M (varies by agent)",
     agency: "Developer unconfirmed, resold via multiple agents",
     enquiryContact: { name: "NigeriaPropertyCentre listing", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/bayelsa/yenagoa/922064-flourish-city-estate" },
-    sourceNote: "Price varies inconsistently between agents — typical of speculative land subdivision. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Price varies between agents. Source: public property listings."
   },
   {
     id: "pv-golden-palace-akwaibom",
@@ -3496,7 +3496,7 @@ const ESTATES = [
     priceRange: "₦2.7M–₦10M",
     agency: "Tcube Market Network",
     enquiryContact: { name: "Tcube Market Network", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/akwa-ibom/uyo/2403150-land" },
-    sourceNote: "Unclear whether bungalows are pre-built or build-to-order. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Not stated whether bungalows are pre-built or built to order. Source: public property listings."
   },
   {
     id: "pv-eden-park-akwaibom",
@@ -3511,7 +3511,7 @@ const ESTATES = [
     priceRange: "₦1.2M outright / ₦1.5M over 12 months",
     agency: "PWAN Homes",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/akwa-ibom/uyo/1080920-buy-a-plot-of-land" },
-    sourceNote: "Near Victor Attah International Airport. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Near Victor Attah International Airport. Source: public property listings."
   },
   {
     id: "pv-flourish-city-akwaibom",
@@ -3526,7 +3526,7 @@ const ESTATES = [
     priceRange: "₦2M–₦6.5M",
     agency: "PWAN Homes",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://www.pwanhomes.com/estates/south-south/akwa-ibom" },
-    sourceNote: "Sources conflict on exact LGA. Source: PWAN Homes — verify before publishing."
+    sourceNote: "Sources conflict on exact LGA. Source: PWAN Homes."
   },
   {
     id: "pv-legend-park-akwaibom",
@@ -3541,7 +3541,7 @@ const ESTATES = [
     priceRange: "₦1.5M–₦2.5M/plot",
     agency: "PWAN Legend",
     enquiryContact: { name: "PWAN", phone: null, email: null, website: "https://pwan.com.ng/land-for-sale-in-uyo-your-gateway-to-smart-real-estate-investment/" },
-    sourceNote: "Source: NigeriaPropertyCentre, PWAN — verify before publishing."
+    sourceNote: "Source: PWAN."
   },
   {
     id: "pv-pearl-villas-akwaibom",
@@ -3556,7 +3556,7 @@ const ESTATES = [
     priceRange: "Price on request",
     agency: "PWAN-Prime Investments and Properties Ltd",
     enquiryContact: { name: "Pearl Villas", phone: null, email: null, website: "https://www.pearl-villas.com/" },
-    sourceNote: "Source: pearl-villas.com, PWAN — verify before publishing."
+    sourceNote: "Source: pearl-villas.com, PWAN."
   },
   {
     id: "pv-akpasak-estate-akwaibom",
@@ -3571,7 +3571,7 @@ const ESTATES = [
     priceRange: "~₦180M",
     agency: "Developer unconfirmed, marketed via Bluehedge Realtors",
     enquiryContact: { name: "Bluehedge Realtors", phone: null, email: null, website: "https://nigeriapropertycentre.com/akwa-ibom/uyo?n=estates" },
-    sourceNote: "Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-riverside-groove-crossriver",
@@ -3586,7 +3586,7 @@ const ESTATES = [
     priceRange: "₦4M–₦5M/plot",
     agency: "Propertysage Limited (agent; developer unconfirmed)",
     enquiryContact: { name: "Propertysage Limited", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/cross-river/calabar/showtype" },
-    sourceNote: "Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-flourish-city-crossriver",
@@ -3601,7 +3601,7 @@ const ESTATES = [
     priceRange: "₦4,400,000/plot",
     agency: "PWAN Homes",
     enquiryContact: { name: "PWAN Homes", phone: null, email: null, website: "https://www.pwanhomes.com/estates/south-south/cross-river" },
-    sourceNote: "Source: pwanhomes.com — verify before publishing."
+    sourceNote: "Source: pwanhomes.com."
   },
   {
     id: "pv-mavenco-crossriver",
@@ -3616,7 +3616,7 @@ const ESTATES = [
     priceRange: "₦16.5M (unclear if per plot or for all 4 plots listed)",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "NigeriaPropertyCentre listing", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/cross-river/calabar/769889-4-plots-solid-land" },
-    sourceNote: "Stale listing (posted 2020), marked \"not currently on the market\" — weakest entry in this set, verify directly before publishing. Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Listing posted 2020, marked \"not currently on the market\". Source: public property listings."
   },
   {
     id: "pv-heritage-villas-crossriver",
@@ -3631,7 +3631,7 @@ const ESTATES = [
     priceRange: "₦3.5M–₦4M/plot",
     agency: "PWAN Heritage & Concerns Ltd",
     enquiryContact: { name: "PWAN Heritage", phone: null, email: null, website: "https://pwanheritage.com/properties/heritage-villas-calabar/" },
-    sourceNote: "Reported sold out. Source: pwanheritage.com — verify before publishing."
+    sourceNote: "Reported sold out. Source: pwanheritage.com."
   },
   {
     id: "pv-imperial-city-crossriver",
@@ -3646,7 +3646,7 @@ const ESTATES = [
     priceRange: "₦3M–₦5.5M/plot",
     agency: "Developer unconfirmed (marketed via Ishpeace Global Ltd, PWAN)",
     enquiryContact: { name: "NigeriaPropertyCentre listing", phone: null, email: null, website: "https://nigeriapropertycentre.com/cross-river/calabar?n=estates" },
-    sourceNote: "Source: NigeriaPropertyCentre — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -3665,7 +3665,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EKITI_HOUSING.name,
     enquiryContact: AGENCIES.EKITI_HOUSING,
-    sourceNote: "Built by Ekiti State Housing Corporation, allocated mostly to low-income civil servants. Source: academic housing studies, ResearchGate — verify before publishing."
+    sourceNote: "Built by Ekiti State Housing Corporation, allocated mostly to low-income civil servants. Source: academic housing studies, ResearchGate."
   },
   {
     id: "ekiti-irewolede-estate",
@@ -3680,7 +3680,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EKITI_HOUSING.name,
     enquiryContact: AGENCIES.EKITI_HOUSING,
-    sourceNote: "Earlier state-government-built estate, studied alongside Obasanjo Estate in housing-the-urban-poor research. Source: ResearchGate, Nigeria Property Centre listings — verify before publishing."
+    sourceNote: "Earlier state-government-built estate, studied alongside Obasanjo Estate in housing-the-urban-poor research. Source: ResearchGate."
   },
   {
     id: "ekiti-federal-housing-agric-olope",
@@ -3695,7 +3695,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Designed 2016 under the National Housing Programme; more than half reported complete as of a 2024 site update, road/power/water infrastructure 40–70% done. Source: Punch Newspapers, FMHUD — verify before publishing."
+    sourceNote: "Designed 2016 under the National Housing Programme; more than half reported complete as of a 2024 site update, road/power/water infrastructure 40–70% done. Source: Punch Newspapers, FMHUD."
   },
 
   // ---------------------------------------------------------------
@@ -3714,7 +3714,7 @@ const ESTATES = [
     priceRange: "₦7.2M–₦16.4M/unit",
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned March 2022, keys handed to paid-up beneficiaries June 2022. Source: Vanguard, FMHUD — verify before publishing."
+    sourceNote: "Commissioned March 2022, keys handed to paid-up beneficiaries June 2022. Source: Vanguard, FMHUD."
   },
 
   // ---------------------------------------------------------------
@@ -3733,7 +3733,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OYO_HOUSING.name,
     enquiryContact: AGENCIES.OYO_HOUSING,
-    sourceNote: "Oyo State Housing Corporation unveiled a plan to complete 2,500 units within 12 months of launch; construction status unconfirmed. Source: nigeriahousingmarket.com — verify before publishing."
+    sourceNote: "Oyo State Housing Corporation unveiled a plan to complete 2,500 units within 12 months of launch; construction status unconfirmed. Source: nigeriahousingmarket.com."
   },
   {
     id: "oyo-egbeda-360-units",
@@ -3748,7 +3748,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OYO_HOUSING.name,
     enquiryContact: AGENCIES.OYO_HOUSING,
-    sourceNote: "Public-private partnership: Oyo State Housing Corporation provided 13 hectares, Remax Realtors Limited financing/building. Flagged off with a December 2022 completion target — not independently confirmed complete. Source: seyimakinde.com, Voice of Nigeria — verify before publishing."
+    sourceNote: "Public-private partnership: Oyo State Housing Corporation provided 13 hectares, Remax Realtors Limited financing/building. Flagged off with a December 2022 completion target — not independently confirmed complete. Source: seyimakinde.com, Voice of Nigeria."
   },
   {
     id: "oyo-owode-estate-phase-2",
@@ -3763,7 +3763,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OYO_HOUSING.name,
     enquiryContact: AGENCIES.OYO_HOUSING,
-    sourceNote: "State government has threatened to revoke undeveloped plots over slow uptake by allottees. Source: The Guardian Nigeria — verify before publishing."
+    sourceNote: "State government has threatened to revoke undeveloped plots over slow uptake by allottees. Source: The Guardian Nigeria."
   },
   {
     id: "oyo-bodija-estate",
@@ -3778,7 +3778,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.OYO_HOUSING.name,
     enquiryContact: AGENCIES.OYO_HOUSING,
-    sourceNote: "Long-established state-developed estate; Oyo State Housing Corporation's own head office sits within it. Source: oyostate.gov.ng — verify before publishing."
+    sourceNote: "Long-established state-developed estate; Oyo State Housing Corporation's own head office sits within it. Source: oyostate.gov.ng."
   },
 
   // ---------------------------------------------------------------
@@ -3797,7 +3797,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Mercy Homes",
     enquiryContact: { name: "Mercy Homes", phone: null, email: null, website: "https://mercy-homes.com/ado-ekiti-estate-land-for-sale/" },
-    sourceNote: "Source: mercy-homes.com — verify before publishing."
+    sourceNote: "Source: mercy-homes.com."
   },
   {
     id: "pv-washington-parks-ekiti",
@@ -3812,7 +3812,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Adron Homes and Properties Ltd",
     enquiryContact: { name: "Adron Homes and Properties Ltd", phone: "+234 908 666 7666", email: null, website: "https://adronhomesproperties.com/state/ekiti/" },
-    sourceNote: "Source: adronhomesproperties.com — verify before publishing."
+    sourceNote: "Source: adronhomesproperties.com."
   },
   {
     id: "pv-wemabod-estate-ekiti",
@@ -3827,7 +3827,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Wemabod Limited",
     enquiryContact: { name: "Wemabod Limited", phone: null, email: null, website: "https://wemabod.com/properties/wemabod-esate-ado-ekiti/" },
-    sourceNote: "Source: wemabod.com — verify before publishing."
+    sourceNote: "Source: wemabod.com."
   },
   {
     id: "pv-springfield-park-ekiti",
@@ -3842,7 +3842,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Jomav Homes and Properties",
     enquiryContact: { name: "Jomav Homes and Properties", phone: null, email: null, website: "https://jomavhomesproperties.com/springfield-park-gardens/" },
-    sourceNote: "Source: jomavhomesproperties.com — verify before publishing."
+    sourceNote: "Source: jomavhomesproperties.com."
   },
   {
     id: "pv-gra-estate-osogbo",
@@ -3857,7 +3857,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Thirty Three Nigeria Limited",
     enquiryContact: { name: "Thirty Three Nigeria Limited", phone: null, email: null, website: null },
-    sourceNote: "2.79-hectare site; swimming pool, tennis court, gym amenities planned. Source: Punch Newspapers — verify before publishing."
+    sourceNote: "2.79-hectare site; swimming pool, tennis court, gym amenities planned. Source: Punch Newspapers."
   },
   {
     id: "pv-buckingham-park-osun",
@@ -3872,7 +3872,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Adron Homes and Properties Ltd",
     enquiryContact: { name: "Adron Homes and Properties Ltd", phone: "+234 908 666 7666", email: null, website: "https://adronhomesproperties.com/state/osun/" },
-    sourceNote: "Source: Nigeria Property Centre, adronhomesproperties.com — verify before publishing."
+    sourceNote: "Source: adronhomesproperties.com."
   },
   {
     id: "pv-west-park-gardens-oyo",
@@ -3887,7 +3887,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Adron Homes and Properties Ltd",
     enquiryContact: { name: "Adron Homes and Properties Ltd", phone: "+234 908 666 7666", email: null, website: "https://adronhomesproperties.com/property/west-park-and-gardens-exceptional-adron-homes/" },
-    sourceNote: "Described as Adron's most-developed/flagship estate in Ibadan, 600+ houses reportedly built with residents in occupation. Source: adronhomesproperties.com — verify before publishing."
+    sourceNote: "Described as Adron's most-developed/flagship estate in Ibadan, 600+ houses reportedly built with residents in occupation. Source: adronhomesproperties.com."
   },
   {
     id: "pv-max-heights-ido-oyo",
@@ -3902,7 +3902,7 @@ const ESTATES = [
     priceRange: null,
     agency: "PWAN Group (MAX Ibadan Estates)",
     enquiryContact: { name: "PWAN Group", phone: null, email: null, website: "https://www.pwanmax.com/ibadan-estates/" },
-    sourceNote: "Land-sale/land-flipping subscription stage as listed. Source: pwanmax.com — verify before publishing."
+    sourceNote: "Land-sale/land-flipping subscription stage as listed. Source: pwanmax.com."
   },
 
   // ---------------------------------------------------------------
@@ -3921,7 +3921,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Federal Housing Authority / Abia State joint project; state provided the land. Groundbreaking held April 2026. Source: Premium Times, Federal Ministry of Information — verify before publishing."
+    sourceNote: "Federal Housing Authority / Abia State joint project; state provided the land. Groundbreaking held April 2026. Source: Premium Times, Federal Ministry of Information."
   },
   {
     id: "abia-civil-service-pocket-layout",
@@ -3936,7 +3936,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ABIA_HOUSING.name,
     enquiryContact: AGENCIES.ABIA_HOUSING,
-    sourceNote: "One of 4 estates announced by Abia State's Ministry of Lands & Housing for civil servants and the public. Source: housingtvafrica.com — verify before publishing."
+    sourceNote: "One of 4 estates announced by Abia State's Ministry of Lands & Housing for civil servants and the public. Source: housingtvafrica.com."
   },
 
   // ---------------------------------------------------------------
@@ -3955,7 +3955,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ASHDC.name,
     enquiryContact: AGENCIES.ASHDC,
-    sourceNote: "Handed to ASHDC in 2006, corporation has worked to complete inherited unfinished units and allocated additional plots. Source: ashdc.org.ng (via directory listing) — verify before publishing."
+    sourceNote: "Handed to ASHDC in 2006, corporation has worked to complete inherited unfinished units and allocated additional plots. Source: ashdc.org.ng (via a public directory listing)."
   },
   {
     id: "anambra-udoka-estate",
@@ -3970,7 +3970,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ASHDC.name,
     enquiryContact: AGENCIES.ASHDC,
-    sourceNote: "Described as ASHDC's high-brow Awka estate. Source: ashdc.org.ng (via directory listing) — verify before publishing."
+    sourceNote: "Described as ASHDC's high-brow Awka estate. Source: ashdc.org.ng (via a public directory listing)."
   },
   {
     id: "anambra-isiagu-housing-project",
@@ -3985,7 +3985,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ASHDC.name,
     enquiryContact: AGENCIES.ASHDC,
-    sourceNote: "Public-private partnership between ASHDC and private developer Rockland Development Ltd on behalf of Anambra State Government. Source: ashdc.org.ng (via directory listing) — verify before publishing."
+    sourceNote: "Public-private partnership between ASHDC and private developer Rockland Development Ltd on behalf of Anambra State Government. Source: ashdc.org.ng (via a public directory listing)."
   },
 
   // ---------------------------------------------------------------
@@ -4004,7 +4004,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EBONYI_HOUSING.name,
     enquiryContact: AGENCIES.EBONYI_HOUSING,
-    sourceNote: "Built for families displaced by communal conflict in Ishielu, 70 units allocated per affected community. Source: Tribune, Independent Newspaper Nigeria — verify before publishing."
+    sourceNote: "Built for families displaced by communal conflict in Ishielu, 70 units allocated per affected community. Source: Tribune, Independent Newspaper Nigeria."
   },
   {
     id: "ebonyi-civil-servants-estate",
@@ -4019,7 +4019,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EBONYI_HOUSING.name,
     enquiryContact: AGENCIES.EBONYI_HOUSING,
-    sourceNote: "State commissioner reported 80–98% completion across the government's current estate projects as of early 2026. Source: Tribune, Guardian Nigeria — verify before publishing."
+    sourceNote: "State commissioner reported 80–98% completion across the government's current estate projects as of early 2026. Source: Tribune, Guardian Nigeria."
   },
   {
     id: "ebonyi-nnodo-estate",
@@ -4034,7 +4034,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EBONYI_HOUSING.name,
     enquiryContact: AGENCIES.EBONYI_HOUSING,
-    sourceNote: "Includes event halls, a cultural centre, and self-sustaining power/water utilities per state reporting. Source: propertyaccess.ng — verify before publishing."
+    sourceNote: "Includes event halls, a cultural centre, and self-sustaining power/water utilities per state reporting. Source: public property listings."
   },
   {
     id: "ebonyi-centenary-city",
@@ -4049,7 +4049,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EBONYI_HOUSING.name,
     enquiryContact: AGENCIES.EBONYI_HOUSING,
-    sourceNote: "Ground-breaking slated for early 2026 per state officials — not yet under construction as of sourcing. Source: propertyaccess.ng — verify before publishing."
+    sourceNote: "Ground-breaking slated for early 2026 per state officials — not yet under construction as of sourcing. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -4068,7 +4068,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.IMO_HOUSING.name,
     enquiryContact: AGENCIES.IMO_HOUSING,
-    sourceNote: "Long-established estate, shares a boundary with Umuguma Housing Estate. Source: mccapitalproperties.com listings — verify before publishing."
+    sourceNote: "Long-established estate, shares a boundary with Umuguma Housing Estate. Source: public property listings."
   },
   {
     id: "imo-redemption-estate",
@@ -4083,7 +4083,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.IMO_HOUSING.name,
     enquiryContact: AGENCIES.IMO_HOUSING,
-    sourceNote: "Imo State Housing Corporation owns Redemption Estates 1 through 4 in Owerri. Source: iiardjournals.org abstract — verify before publishing."
+    sourceNote: "Imo State Housing Corporation owns Redemption Estates 1 through 4 in Owerri. Source: iiardjournals.org abstract."
   },
   {
     id: "imo-diaspora-estate",
@@ -4098,7 +4098,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.IMO_HOUSING.name,
     enquiryContact: AGENCIES.IMO_HOUSING,
-    sourceNote: "Aimed at Imo indigenes in the diaspora (USA, UAE, Europe); allocation on a first-come, first-served basis per the state Housing Commissioner. Source: starpostexpress.com — verify before publishing."
+    sourceNote: "Aimed at Imo indigenes in the diaspora (USA, UAE, Europe); allocation on a first-come, first-served basis per the state Housing Commissioner. Source: starpostexpress.com."
   },
   {
     id: "imo-umuguma-estate",
@@ -4113,7 +4113,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.IMO_HOUSING.name,
     enquiryContact: AGENCIES.IMO_HOUSING,
-    sourceNote: "Mixed residential/commercial, still expanding. Source: mccapitalproperties.com listings — verify before publishing."
+    sourceNote: "Mixed residential/commercial, still expanding. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -4132,7 +4132,7 @@ const ESTATES = [
     priceRange: "₦3M/plot",
     agency: "PWAN Group",
     enquiryContact: { name: "PWAN Group", phone: null, email: null, website: "https://pwanhomes.com/estates/south-east/abia" },
-    sourceNote: "Government Allocation title as listed. Source: pwanhomes.com — verify before publishing."
+    sourceNote: "Government Allocation title as listed. Source: pwanhomes.com."
   },
   {
     id: "pv-flourish-pride-abia",
@@ -4147,7 +4147,7 @@ const ESTATES = [
     priceRange: "₦4M–₦5M/plot",
     agency: "PWAN Group",
     enquiryContact: { name: "PWAN Group", phone: null, email: null, website: "https://pwanhomes.com/estates/south-east/abia" },
-    sourceNote: "Source: pwanhomes.com — verify before publishing."
+    sourceNote: "Source: pwanhomes.com."
   },
   {
     id: "pv-landview-city-aba",
@@ -4162,7 +4162,7 @@ const ESTATES = [
     priceRange: "₦3.6M–₦5.4M/plot",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "Landview City Aba", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-dubai-estate-awka",
@@ -4177,7 +4177,7 @@ const ESTATES = [
     priceRange: null,
     agency: "GSS Group",
     enquiryContact: { name: "GSS Group", phone: null, email: null, website: null },
-    sourceNote: "30-hectare private development; local reporting has also raised infrastructure/security concerns (no streetlights, some crime reports) — worth confirming current state before relying on this. Source: Vanguard, Fides Media — verify before publishing."
+    sourceNote: "30-hectare private development; local reporting has also raised infrastructure/security concerns (no streetlights, some crime reports). Source: Vanguard, Fides Media."
   },
   {
     id: "pv-legend-villas-anambra",
@@ -4192,7 +4192,7 @@ const ESTATES = [
     priceRange: "₦3.5M/plot",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "Legend Villas listing", phone: null, email: null, website: null },
-    sourceNote: "Source: Nigeria Property Centre listings — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-ivy-estate-ebonyi",
@@ -4207,7 +4207,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Reg Integrated Services",
     enquiryContact: { name: "Reg Integrated Services", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-cedar-city-ebonyi",
@@ -4222,7 +4222,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Developer unconfirmed",
     enquiryContact: { name: "Cedar City Estate listing", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-fortune-garden-imo",
@@ -4237,7 +4237,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Fortress Symbols Nig Ltd",
     enquiryContact: { name: "Fortress Symbols Nig Ltd", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-eastern-haven-imo",
@@ -4252,7 +4252,7 @@ const ESTATES = [
     priceRange: null,
     agency: "PWAN Haven",
     enquiryContact: { name: "PWAN Haven", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -4271,7 +4271,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BIPC.name,
     enquiryContact: AGENCIES.BIPC,
-    sourceNote: "Flagged off by the state government via BIPC; allocation planned 40% civil servants / 40% general public / 20% low-income. Source: ThisDayLive, ndigerianhousingmarket.com, Tribune — verify before publishing."
+    sourceNote: "Flagged off by the state government via BIPC; allocation planned 40% civil servants / 40% general public / 20% low-income. Source: ThisDayLive, nigeriahousingmarket.com, Tribune."
   },
   {
     id: "benue-nhp-welfare-quarters",
@@ -4286,7 +4286,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Handed over from FMHUD to BIPC on behalf of Benue State Government. Source: Federal Ministry of Information and National Orientation, AIT — verify before publishing."
+    sourceNote: "Handed over from FMHUD to BIPC on behalf of Benue State Government. Source: Federal Ministry of Information and National Orientation, AIT."
   },
 
   // ---------------------------------------------------------------
@@ -4305,7 +4305,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned by President Buhari; Kogi State Government provided the land. Source: Tribune Online — verify before publishing."
+    sourceNote: "Commissioned by President Buhari; Kogi State Government provided the land. Source: Tribune Online."
   },
   {
     id: "kogi-fhf-228-units",
@@ -4320,7 +4320,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KIPL.name,
     enquiryContact: AGENCIES.KIPL,
-    sourceNote: "MoU signed between Kogi State Government and Family Homes Funds Limited, March 2025; exact site not yet disclosed. Source: kogistate.gov.ng — verify before publishing."
+    sourceNote: "MoU signed between Kogi State Government and Family Homes Funds Limited, March 2025; exact site not yet disclosed. Source: kogistate.gov.ng."
   },
   {
     id: "kogi-smart-housing-estate",
@@ -4335,7 +4335,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KIPL.name,
     enquiryContact: AGENCIES.KIPL,
-    sourceNote: "Public-private partnership between KIPL and MC Dream Ltd. Source: newsnowexpress.com.ng — verify before publishing."
+    sourceNote: "Public-private partnership between KIPL and MC Dream Ltd. Source: newsnowexpress.com.ng."
   },
 
   // ---------------------------------------------------------------
@@ -4354,7 +4354,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Handed over from the Federal Government to Kwara State. Source: News Agency of Nigeria (NAN) — verify before publishing."
+    sourceNote: "Handed over from the Federal Government to Kwara State. Source: News Agency of Nigeria (NAN)."
   },
   {
     id: "kwara-nhp-osin-aremu",
@@ -4369,7 +4369,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned by President Buhari, first phase of the National Housing Programme in Kwara. Source: fmhud.gov.ng, ilorin.info — verify before publishing."
+    sourceNote: "Commissioned by President Buhari, first phase of the National Housing Programme in Kwara. Source: fmhud.gov.ng, ilorin.info."
   },
   {
     id: "kwara-harmony-estate",
@@ -4384,7 +4384,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KWARA_HOUSING.name,
     enquiryContact: AGENCIES.KWARA_HOUSING,
-    sourceNote: "Public-private-partnership mass housing, commissioned by then-Governor Bukola Saraki; older sourcing (c.2008-09) but property listings suggest the estate is still active. Source: ilorin.info, ResearchGate — verify before publishing."
+    sourceNote: "Public-private-partnership mass housing, commissioned by then-Governor Bukola Saraki; older sourcing (c.2008-09) but property listings suggest the estate is still active. Source: ilorin.info, ResearchGate."
   },
   {
     id: "kwara-renewed-hope-estate",
@@ -4399,7 +4399,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Federal-state collaboration under the Renewed Hope Housing Programme; construction not yet confirmed started. Source: nannews.ng — verify before publishing."
+    sourceNote: "Federal-state collaboration under the Renewed Hope Housing Programme; construction not yet confirmed started. Source: nannews.ng."
   },
 
   // ---------------------------------------------------------------
@@ -4418,7 +4418,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Ground-broken by Governor Abdullahi Sule, July 2024, under FG's Renewed Hope Cities and Housing programme. Source: nasarawastate.gov.ng — verify before publishing."
+    sourceNote: "Ground-broken by Governor Abdullahi Sule, July 2024, under FG's Renewed Hope Cities and Housing programme. Source: nasarawastate.gov.ng."
   },
   {
     id: "nasarawa-nhp-ungwar-rere",
@@ -4433,7 +4433,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Completed and unveiled March 2022, but a 2024 report found the estate unoccupied with visible deterioration (blown roofs, vandalized fittings) — flagged here rather than smoothed over. Source: Leadership Newspaper — verify before publishing."
+    sourceNote: "Completed and unveiled March 2022, but a 2024 report found the estate unoccupied with visible deterioration (blown roofs, vandalized fittings). Source: Leadership Newspaper."
   },
   {
     id: "nasarawa-nhp-kwandere",
@@ -4448,7 +4448,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "FMBN ground-broke 2018, inaugurated 2021; a 2024 report found it similarly unoccupied to the nearby Ungwar Rere estate. Source: Leadership Newspaper — verify before publishing."
+    sourceNote: "FMBN ground-broke 2018, inaugurated 2021; a 2024 report found it similarly unoccupied to the nearby Ungwar Rere estate. Source: Leadership Newspaper."
   },
 
   // ---------------------------------------------------------------
@@ -4467,7 +4467,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.NIGER_HOUSING.name,
     enquiryContact: AGENCIES.NIGER_HOUSING,
-    sourceNote: "Built under a Build-Transfer-Operate model. Source: academic PPP case study (academia.edu) — verify before publishing."
+    sourceNote: "Built under a Build-Transfer-Operate model. Source: academic PPP case study (academia.edu)."
   },
   {
     id: "niger-talba-estate",
@@ -4482,7 +4482,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.NIGER_HOUSING.name,
     enquiryContact: AGENCIES.NIGER_HOUSING,
-    sourceNote: "One of 3 flagship Niger State Housing Corporation estates in Minna. Source: academic PPP case study (academia.edu) — verify before publishing."
+    sourceNote: "One of 3 flagship Niger State Housing Corporation estates in Minna. Source: academic PPP case study (academia.edu)."
   },
   {
     id: "niger-airport-city-estate",
@@ -4497,7 +4497,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.NIGER_HOUSING.name,
     enquiryContact: AGENCIES.NIGER_HOUSING,
-    sourceNote: "Source: academic PPP case study (academia.edu) — verify before publishing."
+    sourceNote: "Source: academic PPP case study (academia.edu)."
   },
   {
     id: "niger-tisbuk-ppp-pilot",
@@ -4512,7 +4512,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.NIGER_HOUSING.name,
     enquiryContact: AGENCIES.NIGER_HOUSING,
-    sourceNote: "Niger State Housing Corporation as land provider, Tis-Buk Reality Ltd as developer; large-scale plan announced across the state, this pilot is the first disclosed site. Source: Tribune Online — verify before publishing."
+    sourceNote: "Niger State Housing Corporation as land provider, Tis-Buk Reality Ltd as developer; large-scale plan announced across the state, this pilot is the first disclosed site. Source: Tribune Online."
   },
   {
     id: "niger-tugungo-village-estate",
@@ -4527,7 +4527,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.NIGER_HOUSING.name,
     enquiryContact: AGENCIES.NIGER_HOUSING,
-    sourceNote: "Aimed at civil servants and the general public. Source: state government reporting — verify before publishing."
+    sourceNote: "Aimed at civil servants and the general public. Source: state government reporting."
   },
 
   // ---------------------------------------------------------------
@@ -4546,7 +4546,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "N771 million Federal Government investment. Source: OnlineNigeria.com — verify before publishing."
+    sourceNote: "N771 million Federal Government investment. Source: OnlineNigeria.com."
   },
   {
     id: "plateau-mhunulg-mass-housing",
@@ -4561,7 +4561,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.PLATEAU_HOUSING.name,
     enquiryContact: AGENCIES.PLATEAU_HOUSING,
-    sourceNote: "State government partnership with MHUNULG Housing Ltd for local government staff housing. Source: National Accord Newspaper — verify before publishing."
+    sourceNote: "State government partnership with MHUNULG Housing Ltd for local government staff housing. Source: National Accord Newspaper."
   },
   {
     id: "plateau-nlc-bassa-estate",
@@ -4576,7 +4576,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.PLATEAU_HOUSING.name,
     enquiryContact: AGENCIES.PLATEAU_HOUSING,
-    sourceNote: "A civil society organisation has publicly demanded refund of a N150m loan tied to the governor's brother over this stalled project. Source: The Newspointer — verify before publishing."
+    sourceNote: "A civil society organisation has publicly demanded refund of a N150m loan tied to the governor's brother over this stalled project. Source: The Newspointer."
   },
 
   // ---------------------------------------------------------------
@@ -4595,7 +4595,7 @@ const ESTATES = [
     priceRange: null,
     agency: "PWAN Group",
     enquiryContact: { name: "PWAN Group", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-lokogoma-kogi",
@@ -4610,7 +4610,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Developer unconfirmed",
     enquiryContact: { name: "Lokogoma Estate listing", phone: null, email: null, website: null },
-    sourceNote: "Source: nigeria-property.com listings — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-pwan-ilorin-east",
@@ -4625,7 +4625,7 @@ const ESTATES = [
     priceRange: null,
     agency: "PWAN Group",
     enquiryContact: { name: "PWAN Group", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-emirates-park-niger",
@@ -4640,7 +4640,7 @@ const ESTATES = [
     priceRange: "₦2M–₦4M/plot",
     agency: "Adron Homes and Properties Ltd",
     enquiryContact: { name: "Adron Homes and Properties Ltd", phone: "+234 908 666 7666", email: null, website: "https://adronhomesproperties.com/state/niger/" },
-    sourceNote: "Source: adronhomesproperties.com — verify before publishing."
+    sourceNote: "Source: adronhomesproperties.com."
   },
   {
     id: "pv-snowfall-park-plateau",
@@ -4655,7 +4655,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Adron Homes and Properties Ltd",
     enquiryContact: { name: "Adron Homes and Properties Ltd", phone: "+234 908 666 7666", email: null, website: "https://adronhomesproperties.com/state/plateau/" },
-    sourceNote: "Source: adronhomesproperties.com — verify before publishing."
+    sourceNote: "Source: adronhomesproperties.com."
   },
 
   // ---------------------------------------------------------------
@@ -4674,7 +4674,7 @@ const ESTATES = [
     priceRange: "₦9.7M (2 bed) / ₦11.7M (3 bed)",
     agency: AGENCIES.ADAMAWA_IPDC.name,
     enquiryContact: AGENCIES.ADAMAWA_IPDC,
-    sourceNote: "Stalled for years due to inflation/economic setbacks, now being revived and sold to civil servants under the current administration. Source: adamawastate.gov.ng — verify before publishing."
+    sourceNote: "Stalled for years due to inflation/economic setbacks, now being revived and sold to civil servants under the current administration. Source: adamawastate.gov.ng."
   },
   {
     id: "adamawa-bajubure-estate",
@@ -4689,7 +4689,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "State council sanctioned over N16bn for a 17km internal road network; construction timeline not independently confirmed. Source: nasfm.com.ng — verify before publishing."
+    sourceNote: "State council sanctioned over N16bn for a 17km internal road network; construction timeline not independently confirmed. Source: nasfm.com.ng."
   },
 
   // ---------------------------------------------------------------
@@ -4708,7 +4708,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BAUCHI_GOVT.name,
     enquiryContact: AGENCIES.BAUCHI_GOVT,
-    sourceNote: "Public-private partnership with Terraquest Development Company Ltd; World Bank PPP database records a contract dispute over an unpaid state compensation of ~N23m. Source: World Bank PPP Knowledge Lab, academic PPP case study — verify before publishing."
+    sourceNote: "Public-private partnership with Terraquest Development Company Ltd; World Bank PPP database records a contract dispute over an unpaid state compensation of ~N23m. Source: World Bank PPP Knowledge Lab, academic PPP case study."
   },
   {
     id: "bauchi-2500-units-fhf",
@@ -4723,7 +4723,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BAUCHI_GOVT.name,
     enquiryContact: AGENCIES.BAUCHI_GOVT,
-    sourceNote: "State government reported units nearing completion across the state's 5 emirate councils. Source: Voice of Nigeria, politicsnigeria.com — verify before publishing."
+    sourceNote: "State government reported units nearing completion across the state's 5 emirate councils. Source: Voice of Nigeria, politicsnigeria.com."
   },
   {
     id: "bauchi-fg-500-units",
@@ -4738,7 +4738,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Source: The Guardian Nigeria — verify before publishing."
+    sourceNote: "Source: The Guardian Nigeria."
   },
 
   // ---------------------------------------------------------------
@@ -4757,7 +4757,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BORNO_HOUSING.name,
     enquiryContact: AGENCIES.BORNO_HOUSING,
-    sourceNote: "Long-established Maiduguri estate, subject of an academic property-management case study. Source: academia.edu — verify before publishing."
+    sourceNote: "Long-established Maiduguri estate, subject of an academic property-management case study. Source: academia.edu."
   },
   {
     id: "borno-bakassi-gra-estate",
@@ -4772,7 +4772,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BORNO_HOUSING.name,
     enquiryContact: AGENCIES.BORNO_HOUSING,
-    sourceNote: "PPP with Thinklab Group Limited to complete a previously uncompleted housing project. Source: state government reporting — verify before publishing."
+    sourceNote: "PPP with Thinklab Group Limited to complete a previously uncompleted housing project. Source: state government reporting."
   },
   {
     id: "borno-teachers-village",
@@ -4787,7 +4787,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BORNO_HOUSING.name,
     enquiryContact: AGENCIES.BORNO_HOUSING,
-    sourceNote: "PPP with Thinklab Group Limited, part of the same completion-of-uncompleted-projects initiative as Bakassi GRA. Source: state government reporting — verify before publishing."
+    sourceNote: "PPP with Thinklab Group Limited, part of the same completion-of-uncompleted-projects initiative as Bakassi GRA. Source: state government reporting."
   },
   {
     id: "borno-kashim-shettima-estate",
@@ -4802,7 +4802,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BORNO_HOUSING.name,
     enquiryContact: AGENCIES.BORNO_HOUSING,
-    sourceNote: "Formerly Metro Housing Estate, renamed for the Vice President; earmarked for military/security personnel and federal workers. Source: state government reporting — verify before publishing."
+    sourceNote: "Formerly Metro Housing Estate, renamed for the Vice President; earmarked for military/security personnel and federal workers. Source: state government reporting."
   },
   {
     id: "borno-mai-mala-buni-estate",
@@ -4817,7 +4817,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.BORNO_HOUSING.name,
     enquiryContact: AGENCIES.BORNO_HOUSING,
-    sourceNote: "Named for Yobe State Governor Mai Mala Buni. Source: thehumanitariantimes.news.blog — verify before publishing."
+    sourceNote: "Named for Yobe State Governor Mai Mala Buni. Source: thehumanitariantimes.news.blog."
   },
 
   // ---------------------------------------------------------------
@@ -4836,7 +4836,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.GOMBE_IPDC.name,
     enquiryContact: AGENCIES.GOMBE_IPDC,
-    sourceNote: "Source: gombeinvestment.com.ng — verify before publishing."
+    sourceNote: "Source: gombeinvestment.com.ng."
   },
   {
     id: "gombe-dukku-road-estate",
@@ -4851,7 +4851,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.GOMBE_IPDC.name,
     enquiryContact: AGENCIES.GOMBE_IPDC,
-    sourceNote: "Source: gombeinvestment.com.ng — verify before publishing."
+    sourceNote: "Source: gombeinvestment.com.ng."
   },
   {
     id: "gombe-renewed-hope-estate",
@@ -4866,7 +4866,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned under the Renewed Hope Housing Project's first phase. Source: fmhud.gov.ng, Blueprint Newspapers — verify before publishing."
+    sourceNote: "Commissioned under the Renewed Hope Housing Project's first phase. Source: fmhud.gov.ng, Blueprint Newspapers."
   },
   {
     id: "gombe-fhf-600-homes",
@@ -4881,7 +4881,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.GOMBE_IPDC.name,
     enquiryContact: AGENCIES.GOMBE_IPDC,
-    sourceNote: "Across two sites, for low-income families. Source: fhfl.com.ng — verify before publishing."
+    sourceNote: "Across two sites, for low-income families. Source: fhfl.com.ng."
   },
   {
     id: "gombe-shongo-gardens",
@@ -4896,7 +4896,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.GOMBE_IPDC.name,
     enquiryContact: AGENCIES.GOMBE_IPDC,
-    sourceNote: "Newly unveiled layout with groundbreaking performed by the state governor. Source: Tribune Online — verify before publishing."
+    sourceNote: "Newly unveiled layout with groundbreaking performed by the state governor. Source: Tribune Online."
   },
 
   // ---------------------------------------------------------------
@@ -4915,7 +4915,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "National Housing Programme estate valued at over N700m. Source: fmhud.gov.ng — verify before publishing."
+    sourceNote: "National Housing Programme estate valued at over N700m. Source: fmhud.gov.ng."
   },
   {
     id: "taraba-ddi-ishaku-garden",
@@ -4930,7 +4930,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.TARABA_GOVT.name,
     enquiryContact: AGENCIES.TARABA_GOVT,
-    sourceNote: "PPP with Wesany International Concept Ltd, begun 2017; an investigative report found most units still incomplete at the time the governor commissioned the estate. Source: Premium Times — verify before publishing."
+    sourceNote: "PPP with Wesany International Concept Ltd, begun 2017; an investigative report found most units still incomplete at the time the governor commissioned the estate. Source: Premium Times."
   },
 
   // ---------------------------------------------------------------
@@ -4949,7 +4949,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.YSHPDC.name,
     enquiryContact: AGENCIES.YSHPDC,
-    sourceNote: "For low- and middle-income earners. Source: propertyaccess.ng — verify before publishing."
+    sourceNote: "For low- and middle-income earners. Source: public property listings."
   },
   {
     id: "yobe-maisandari-estate",
@@ -4964,7 +4964,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Taken over from the Federal Government at a cost of over N2bn. Source: Leadership Newspaper — verify before publishing."
+    sourceNote: "Taken over from the Federal Government at a cost of over N2bn. Source: Leadership Newspaper."
   },
   {
     id: "yobe-1000-unit-programme",
@@ -4979,7 +4979,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.YSHPDC.name,
     enquiryContact: AGENCIES.YSHPDC,
-    sourceNote: "Part of a wider 2,350-unit state housing programme. Source: Daily Trust, housingtvafrica.com — verify before publishing."
+    sourceNote: "Part of a wider 2,350-unit state housing programme. Source: Daily Trust, housingtvafrica.com."
   },
   {
     id: "yobe-don-etiebet-estate",
@@ -4994,7 +4994,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.YSHPDC.name,
     enquiryContact: AGENCIES.YSHPDC,
-    sourceNote: "Older, established estate bordering Malari Quarters. Source: Daily Trust (5 locations real estate thrives in Damaturu) — verify before publishing."
+    sourceNote: "Older, established estate bordering Malari Quarters. Source: Daily Trust (5 locations real estate thrives in Damaturu)."
   },
 
   // ---------------------------------------------------------------
@@ -5013,7 +5013,7 @@ const ESTATES = [
     priceRange: null,
     agency: "Developer unconfirmed",
     enquiryContact: { name: "Nich Home listing", phone: null, email: null, website: null },
-    sourceNote: "Source: property listing aggregators — verify before publishing."
+    sourceNote: "Source: public property listings."
   },
   {
     id: "pv-flourish-court-taraba",
@@ -5028,7 +5028,7 @@ const ESTATES = [
     priceRange: null,
     agency: "PWAN Group",
     enquiryContact: { name: "PWAN Group", phone: null, email: null, website: "https://www.pwanhomes.com/estates/northern/taraba" },
-    sourceNote: "Source: pwanhomes.com, el-doradohomes.com — verify before publishing."
+    sourceNote: "Source: pwanhomes.com, el-doradohomes.com."
   },
 
   // ---------------------------------------------------------------
@@ -5047,7 +5047,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned by President Buhari, April 2022. Source: Housing Cable Nigeria — verify before publishing."
+    sourceNote: "Commissioned by President Buhari, April 2022. Source: Housing Cable Nigeria."
   },
   {
     id: "jigawa-ibrahim-aliyu-bypass",
@@ -5062,7 +5062,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.JSIPDC.name,
     enquiryContact: AGENCIES.JSIPDC,
-    sourceNote: "State government released a N2bn loan to the State Housing Development Authority for this and related estate development. Source: tvcnews.tv — verify before publishing."
+    sourceNote: "State government released a N2bn loan to the State Housing Development Authority for this and related estate development. Source: tvcnews.tv."
   },
   {
     id: "jigawa-560-mass-housing",
@@ -5077,7 +5077,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.JSIPDC.name,
     enquiryContact: AGENCIES.JSIPDC,
-    sourceNote: "N19.6bn approved; part of a rolling multi-year state-wide programme. Source: nigerianeye.com, tvcnews.tv — verify before publishing."
+    sourceNote: "N19.6bn approved; part of a rolling multi-year state-wide programme. Source: nigerianeye.com, tvcnews.tv."
   },
 
   // ---------------------------------------------------------------
@@ -5096,7 +5096,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KSDPC.name,
     enquiryContact: AGENCIES.KSDPC,
-    sourceNote: "Nigeria's first large-scale prefabricated mass housing estate, built by Family Homes Funds and executed by Karmod Nigeria in under 6 months. Source: EnviroNews Nigeria, karmod.com.ng — verify before publishing."
+    sourceNote: "Nigeria's first large-scale prefabricated mass housing estate, built by Family Homes Funds and executed by Karmod Nigeria in under 6 months. Source: EnviroNews Nigeria, karmod.com.ng."
   },
   {
     id: "kaduna-widows-estate",
@@ -5111,7 +5111,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KSDPC.name,
     enquiryContact: AGENCIES.KSDPC,
-    sourceNote: "Free housing for widows under the Family Homes Funds scheme. Source: housingtvafrica.com — verify before publishing."
+    sourceNote: "Free housing for widows under the Family Homes Funds scheme. Source: housingtvafrica.com."
   },
   {
     id: "kaduna-renewed-hope-sobawa",
@@ -5126,7 +5126,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Groundbreaking performed by the Federal Housing Authority; construction start not independently confirmed. Source: ThisDayLive — verify before publishing."
+    sourceNote: "Groundbreaking performed by the Federal Housing Authority; construction start not independently confirmed. Source: ThisDayLive."
   },
 
   // ---------------------------------------------------------------
@@ -5145,7 +5145,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KATSINA_GOVT.name,
     enquiryContact: AGENCIES.KATSINA_GOVT,
-    sourceNote: "₦155bn MoU with COSMOS Residential City Nigeria Limited, 16-24 month build timeline; construction start not independently confirmed. Source: nigeriahousingmarket.com, ThisDayLive — verify before publishing."
+    sourceNote: "₦155bn MoU with COSMOS Residential City Nigeria Limited, 16-24 month build timeline; construction start not independently confirmed. Source: nigeriahousingmarket.com, ThisDayLive."
   },
   {
     id: "katsina-renewed-hope-estate",
@@ -5160,7 +5160,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Source: Federal Ministry of Information and National Orientation — verify before publishing."
+    sourceNote: "Source: Federal Ministry of Information and National Orientation."
   },
   {
     id: "katsina-jibia-mass-housing",
@@ -5175,7 +5175,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KATSINA_GOVT.name,
     enquiryContact: AGENCIES.KATSINA_GOVT,
-    sourceNote: "Delivered in partnership with UNDP, funded by the Government of Germany; commissioned June 2026. Source: katsinastate.gov.ng, Leadership Newspaper — verify before publishing."
+    sourceNote: "Delivered in partnership with UNDP, funded by the Government of Germany; commissioned June 2026. Source: katsinastate.gov.ng, Leadership Newspaper."
   },
   {
     id: "katsina-batagarawa-estate",
@@ -5190,7 +5190,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KATSINA_GOVT.name,
     enquiryContact: AGENCIES.KATSINA_GOVT,
-    sourceNote: "One of several older state estates (1,848 units built since 1987 across Batagarawa, Kofar Marusa, Ahmadu Coomassie, Goruba and other sites). Source: katsinastate.gov.ng — verify before publishing."
+    sourceNote: "One of several older state estates (1,848 units built since 1987 across Batagarawa, Kofar Marusa, Ahmadu Coomassie, Goruba and other sites). Source: katsinastate.gov.ng."
   },
 
   // ---------------------------------------------------------------
@@ -5209,7 +5209,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KEBBI_HOUSING.name,
     enquiryContact: AGENCIES.KEBBI_HOUSING,
-    sourceNote: "Built in collaboration with Family Homes Limited. Source: promptnewsonline.com — verify before publishing."
+    sourceNote: "Built in collaboration with Family Homes Limited. Source: promptnewsonline.com."
   },
   {
     id: "kebbi-5000-units-programme",
@@ -5224,7 +5224,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KEBBI_HOUSING.name,
     enquiryContact: AGENCIES.KEBBI_HOUSING,
-    sourceNote: "Flagged off by the state governor; construction progress not independently confirmed. Source: newsdiaryonline.com — verify before publishing."
+    sourceNote: "Flagged off by the state governor; construction progress not independently confirmed. Source: newsdiaryonline.com."
   },
   {
     id: "kebbi-fha-pilot-500",
@@ -5239,7 +5239,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Governor pledged compensation to landowners for this FHA pilot; land allocation still in progress as of sourcing. Source: state government reporting — verify before publishing."
+    sourceNote: "Governor pledged compensation to landowners for this FHA pilot; land allocation still in progress as of sourcing. Source: state government reporting."
   },
   {
     id: "kebbi-aliero-estate",
@@ -5254,7 +5254,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.KEBBI_HOUSING.name,
     enquiryContact: AGENCIES.KEBBI_HOUSING,
-    sourceNote: "Older, established estate in Birnin Kebbi. Source: local directory listings — verify before publishing."
+    sourceNote: "Older, established estate in Birnin Kebbi. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -5273,7 +5273,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.SOKOTO_GOVT.name,
     enquiryContact: AGENCIES.SOKOTO_GOVT,
-    sourceNote: "₦22bn project with Teamwork Construction Company Nigeria Ltd, 12-month completion target disclosed at groundbreaking. Source: Tribune Online, Africa Housing News — verify before publishing."
+    sourceNote: "₦22bn project with Teamwork Construction Company Nigeria Ltd, 12-month completion target disclosed at groundbreaking. Source: Tribune Online, Africa Housing News."
   },
   {
     id: "sokoto-gidan-salanke-estate",
@@ -5288,7 +5288,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.SOKOTO_GOVT.name,
     enquiryContact: AGENCIES.SOKOTO_GOVT,
-    sourceNote: "Source: zawya.com — verify before publishing."
+    sourceNote: "Source: zawya.com."
   },
   {
     id: "sokoto-kwannawa-estate",
@@ -5303,7 +5303,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Acquired by the state from the Federal Ministry of Housing. Source: zawya.com — verify before publishing."
+    sourceNote: "Acquired by the state from the Federal Ministry of Housing. Source: zawya.com."
   },
   {
     id: "sokoto-nhp-80-units",
@@ -5318,7 +5318,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Inaugurated by President Buhari. Source: The Guardian Nigeria — verify before publishing."
+    sourceNote: "Inaugurated by President Buhari. Source: The Guardian Nigeria."
   },
 
   // ---------------------------------------------------------------
@@ -5337,7 +5337,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Commissioned by President Buhari, May 2023. Source: state government reporting — verify before publishing."
+    sourceNote: "Commissioned by President Buhari, May 2023. Source: state government reporting."
   },
   {
     id: "zamfara-police-estate",
@@ -5352,7 +5352,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.ZAMFARA_HOUSING.name,
     enquiryContact: AGENCIES.ZAMFARA_HOUSING,
-    sourceNote: "State governor pledged land in partnership with the Nigeria Police Trust Fund (NPTF); construction not yet confirmed started. Source: radionigeria.gov.ng — verify before publishing."
+    sourceNote: "State governor pledged land in partnership with the Nigeria Police Trust Fund (NPTF); construction not yet confirmed started. Source: radionigeria.gov.ng."
   },
   {
     id: "zamfara-federal-low-cost-estate",
@@ -5367,7 +5367,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Older, established federal estate in Gusau. Source: local directory listings — verify before publishing."
+    sourceNote: "Older, established federal estate in Gusau. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -5386,6 +5386,6 @@ const ESTATES = [
     priceRange: "₦3M/plot",
     agency: "PWAN Max",
     enquiryContact: { name: "PWAN Max", phone: null, email: null, website: null },
-    sourceNote: "Source: pwan.com.ng — verify before publishing."
+    sourceNote: "Source: pwan.com.ng."
   }
 ];
