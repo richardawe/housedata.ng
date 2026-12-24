@@ -12,9 +12,15 @@
  *     admin approval in api/admin/verification-review.php, which also
  *     writes the estate_verifications audit row), with the date and the
  *     check that was recorded.
+ *
+ * Redesign R4: the estate page follows the Property mockup (back link,
+ * picture band, "Estate" label, large heading, fact strip, details column,
+ * bordered contact panel), styled in redesign.css under body.hd-est. With
+ * no verified photo it shows a decorative house drawing (_house_drawings.php).
  */
 
 require_once __DIR__ . '/_site_chrome.php';
+require_once __DIR__ . '/_house_drawings.php';
 
 const SITE_ORIGIN = 'https://housedata.ng';
 const NOT_STATED = 'Not stated';
@@ -179,9 +185,72 @@ function estate_contact_html(array $contact): string {
 
     $html = '';
     foreach ($rows as [$k, $v]) {
-        $html .= '<div class="popup-row estate-page-row"><span class="k">' . h($k) . '</span><span>' . $v . '</span></div>';
+        $html .= estate_fact_row($k, $v);
     }
     return $html;
+}
+
+/**
+ * One label-and-value row (R3 lot page look). $valueHtml is already
+ * escaped. The "estate-page-row" class and the span.k / second span shape
+ * are what tests and tools use to find a row (e.g. the Source row).
+ */
+function estate_fact_row(string $label, string $valueHtml): string {
+    return '<div class="hd-est-fact estate-page-row"><span class="k">' . h($label) . '</span><span class="v">' . $valueHtml . '</span></div>';
+}
+
+/** Verified photo paths, only those under /uploads/, and only for a verified estate. */
+function estate_verified_photos(array $row): array {
+    if (!estate_is_verified($row)) return [];
+    return array_values(array_filter([
+        stated($row['verified_photo1_path'] ?? null),
+        stated($row['verified_photo2_path'] ?? null),
+        stated($row['verified_photo3_path'] ?? null),
+    ], fn ($p) => $p !== null && str_starts_with($p, '/uploads/')));
+}
+
+/**
+ * Which house drawing an estate gets, from its stored unit_types text.
+ * When the text names more than one kind, or none ("Mixed",
+ * "Unconfirmed", ...), it is the duplex, as R3 does for lots.
+ */
+function estate_drawing_kind(array $row): string {
+    $text = (string) (stated($row['unit_types'] ?? null) ?? '');
+    $patterns = [
+        'land' => '/\b(plots?|land)\b/i',
+        'terrace' => '/terrace/i',
+        'bungalow' => '/bungalow/i',
+        'block' => '/\b(flats?|apartments?)\b/i',
+        'duplex' => '/duplex/i',
+        'villa' => '/\b(detached|villas?)\b/i',
+    ];
+    $found = [];
+    foreach ($patterns as $kind => $re) {
+        if (preg_match($re, $text) === 1) $found[] = $kind;
+    }
+    return count($found) === 1 ? $found[0] : 'duplex';
+}
+
+/** Tone (day, dusk, clear) from the estate id, for variety only. */
+function estate_drawing_tone(array $row): string {
+    return array_keys(AUCTION_DRAWING_TONES)[crc32((string) ($row['id'] ?? '')) % 3];
+}
+
+/** The picture band: verified photos when there are any, otherwise the (decorative) house drawing. */
+function estate_picture_html(array $row): string {
+    $photos = estate_verified_photos($row);
+    if (!$photos) {
+        return '<div class="hd-est-pics"><div class="hd-est-pic">' . auction_house_svg(estate_drawing_kind($row), estate_drawing_tone($row)) . '</div></div>';
+    }
+    $alt = 'Verified photo of ' . h($row['name']);
+    $img = fn (string $p, bool $lazy) => '<a href="' . h($p) . '" target="_blank" rel="noopener"><img src="' . h($p) . '" alt="' . $alt . '"' . ($lazy ? ' loading="lazy"' : '') . '></a>';
+    $html = '<div class="hd-est-pics hd-est-photos"><div class="hd-est-pic">' . $img($photos[0], false) . '</div>';
+    if (count($photos) > 1) {
+        $html .= '<div class="hd-est-pic-more">';
+        foreach (array_slice($photos, 1) as $p) $html .= '<div class="hd-est-pic">' . $img($p, true) . '</div>';
+        $html .= '</div>';
+    }
+    return $html . '</div>';
 }
 
 function estate_page_html(array $row): string {
@@ -206,31 +275,30 @@ function estate_page_html(array $row): string {
     ];
     $detailsHtml = '';
     foreach ($details as $k => $v) {
-        $detailsHtml .= '<div class="popup-row estate-page-row"><span class="k">' . h($k) . '</span><span>' . value_or_not_stated($v) . '</span></div>';
+        $detailsHtml .= estate_fact_row($k, value_or_not_stated($v));
+    }
+
+    // Fact strip (the mockup's Bedrooms / Bathrooms / Land / Seller row), stored fields only. No price here.
+    $strip = [
+        'Status' => $row['status'] ?? null,
+        'Type' => $row['type'] ?? null,
+        'Unit types' => $row['unit_types'] ?? null,
+        'Scale' => $row['units_text'] ?? null,
+    ];
+    $stripHtml = '';
+    foreach ($strip as $k => $v) {
+        $stripHtml .= '<div><dt>' . h($k) . '</dt><dd>' . value_or_not_stated($v) . '</dd></div>';
     }
 
     $verificationHtml = '';
-    $photosHtml = '';
     if (estate_is_verified($row)) {
         $date = format_date_en_gb($row['verified_at'] ?? null) ?? format_date_en_gb($row['verification_recorded_at'] ?? null);
         $method = VERIFICATION_METHOD_LABEL[$row['verification_method'] ?? ''] ?? null;
-        $verificationHtml = '<p class="popup-verified">&#10003; Verified &mdash; confirmed ' . ($date !== null ? h($date) : NOT_STATED) . '</p>'
-            . '<div class="popup-row estate-page-row"><span class="k">Checked</span><span>' . value_or_not_stated($method) . '</span></div>';
-        $photos = array_values(array_filter([
-            stated($row['verified_photo1_path'] ?? null),
-            stated($row['verified_photo2_path'] ?? null),
-            stated($row['verified_photo3_path'] ?? null),
-        ], fn ($p) => $p !== null && str_starts_with($p, '/uploads/')));
-        if ($photos) {
-            $photosHtml = '<div class="popup-verified-photos">';
-            foreach ($photos as $p) {
-                $photosHtml .= '<a href="' . h($p) . '" target="_blank" rel="noopener"><img src="' . h($p) . '" alt="Verified photo of ' . h($row['name']) . '" loading="lazy"></a>';
-            }
-            $photosHtml .= '</div>';
-        }
+        $verificationHtml = '<p class="popup-verified hd-est-verified">&#10003; Verified &mdash; confirmed ' . ($date !== null ? h($date) : NOT_STATED) . '</p>'
+            . estate_fact_row('Checked', value_or_not_stated($method));
     }
 
-    $sourceHtml = '<div class="popup-row estate-page-row"><span class="k">Source</span><span>' . value_or_not_stated(source_row_text($row['source_note'] ?? null)) . '</span></div>';
+    $sourceHtml = estate_fact_row('Source', value_or_not_stated(source_row_text($row['source_note'] ?? null)));
     $mapLink = '/estates#estate=' . rawurlencode($id);
 
     $ld = [
@@ -275,50 +343,38 @@ function estate_page_html(array $row): string {
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/styles.css?v=20260716">
-' . site_chrome_head_html() . '<style>
-  /* Estate page only: the popup rows, given room on a full page. */
-  .estate-page-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 20px; }
-  .estate-page-card .popup-name { font-size: 22px; }
-  .estate-page-row { font-size: 14px; }
-  .estate-page-row .k { width: 96px; }
-  .estate-page-card .popup-verified, .estate-page-card .popup-note { font-size: 12.5px; }
-  .estate-page-card .popup-verified-photos img { width: 120px; height: 92px; }
-</style>
-<script type="application/ld+json">' . $ldJson . '</script>
+' . site_chrome_head_html() . '<script type="application/ld+json">' . $ldJson . '</script>
 </head>
-<body class="ab-body">
+<body class="ab-body hd-est">
 
 ' . site_header_html('estates') . '
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-text">
-      <p class="eyebrow">Housedata.ng &middot; Estates</p>
+<main class="hd-est-main">
+  <a class="hd-est-back" href="' . h($mapLink) . '">See this estate on the Housedata.ng map</a>
+  ' . estate_picture_html($row) . '
+
+  <div class="hd-est-cols">
+    <div class="hd-est-body">
+      <p class="hd-est-labels"><span class="record-label">Estate</span><span class="popup-status status-' . h($statusCls) . '">' . h($row['status']) . '</span><span class="popup-type popup-type-' . $typeCls . '">' . h($row['type']) . '</span></p>
       <h1>' . h($row['name']) . '</h1>
-      <p class="strap">' . $place . '</p>
+      <p class="hd-est-place">' . $place . '</p>
+      <dl class="hd-est-strip">' . $stripHtml . '</dl>
+
+      <section class="hd-est-section">
+        <h2>Estate details</h2>
+        <div class="hd-est-facts">' . $detailsHtml . '</div>
+      </section>
+
+      <section class="hd-est-section">
+        <h2>Source and checks</h2>
+        <div class="hd-est-facts">' . $sourceHtml . $verificationHtml . '</div>
+      </section>
     </div>
+
+    <aside class="hd-est-aside" aria-labelledby="hd-est-contact">
+      <h2 id="hd-est-contact">Enquire</h2>
+      <div class="hd-est-facts">' . estate_contact_html(estate_enquiry_contact($row)) . '</div>
+    </aside>
   </div>
-</header>
-
-<main class="ab-main">
-  <section class="ab-section estate-page-card">
-    <span class="popup-status status-' . h($statusCls) . '">' . h($row['status']) . '</span>
-    <span class="popup-type popup-type-' . $typeCls . '">' . h($row['type']) . '</span>
-    <p class="popup-name">' . h($row['name']) . '</p>
-    <p class="popup-area">' . $place . '</p>
-    ' . $detailsHtml . '
-    <div class="popup-enquire">
-      <div class="popup-enquire-label">Enquire</div>
-      ' . estate_contact_html(estate_enquiry_contact($row)) . '
-    </div>
-    <div class="popup-enquire">
-      <div class="popup-enquire-label">Source and checks</div>
-      ' . $sourceHtml . '
-      ' . $verificationHtml . '
-      ' . $photosHtml . '
-    </div>
-  </section>
-
-  <p class="ab-back"><a href="' . h($mapLink) . '">&larr; See this estate on the Housedata.ng map</a></p>
 </main>
 
 ' . site_footer_html() . '

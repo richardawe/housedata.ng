@@ -232,13 +232,14 @@ test('every page loads Onest and redesign.css (versioned); pages with styles.css
         assert_contains('href="/redesign.css?v=' . REDESIGN_CSS_VERSION . '"', $html, $name);
         assert_not_contains('redesign.css?v=20261224r1', $html, $name);
         assert_not_contains('redesign.css?v=20261224r2', $html, $name);
+        assert_not_contains('redesign.css?v=20261224r3', $html, $name);
         $styles = strpos($html, 'styles.css?v=20260716');
         if ($name !== '404.html' && $name !== '/ (homepage)') { // 404.html has its own inline styles; the homepage needs only redesign.css
             assert_true($styles !== false, "$name: styles.css?v=20260716 still loaded");
             assert_true($styles < strpos($html, '/redesign.css?v='), "$name: redesign.css loads after styles.css");
         }
     }
-    assert_same('20261224r3', REDESIGN_CSS_VERSION);
+    assert_same('20261224r4', REDESIGN_CSS_VERSION);
 });
 
 test('/estates (estates.html): the whole map page moved unchanged, header inside .hd-screen, scripts versioned', function () use ($repo) {
@@ -388,6 +389,8 @@ test('auction list and lot pages (R3): no green title banner, the rust band or t
     assert_true(preg_match('#\.hd-lot-src \{[^}]*overflow-wrap: anywhere#', $css) === 1, 'source link text wraps');
     // R3 styles are scoped too: every new rule starts with .hd-auc or .hd-lot
     $r3 = substr($css, strpos($css, '*/', strpos($css, 'auctions list and lot pages (R3')) + 2);
+    $r4At = strpos($r3, '/* ---------------------------- estate pages (R4');
+    if ($r4At !== false) $r3 = substr($r3, 0, $r4At); // R4 rules follow, checked by their own test
     $r3 = preg_replace('#/\*.*?\*/#s', '', $r3);
     preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r3, $m);
     $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
@@ -395,6 +398,26 @@ test('auction list and lot pages (R3): no green title banner, the rust band or t
     foreach ($selectors as $sel) {
         foreach (explode(',', $sel) as $one) {
             assert_true(preg_match('#^\s*\.hd-(auc|lot|house)#', $one) === 1, 'unscoped R3 rule: ' . trim($one));
+        }
+    }
+});
+
+test('estate pages (R4): new design scoped to body.hd-est; long values wrap; lot styles untouched', function () use ($repo) {
+    $html = estate_page_html($GLOBALS['estateRow']);
+    assert_contains('<body class="ab-body hd-est">', $html);
+    assert_not_contains('<header class="site-header">', $html);
+    assert_true(strpos($html, '<header class="hd-header">') < strpos($html, '<main class="hd-est-main">'), 'content under the shared header');
+    $css = file_get_contents("$repo/redesign.css");
+    $at = strpos($css, 'estate pages (R4');
+    assert_true($at !== false, 'R4 section present');
+    $r4 = preg_replace('#/\*.*?\*/#s', '', substr($css, strpos($css, '*/', $at) + 2));
+    assert_true(preg_match('#\.hd-est-fact \.v \{[^}]*overflow-wrap: anywhere#', $r4) === 1, 'long website, email and source values wrap');
+    preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r4, $m);
+    $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
+    assert_true(count($selectors) > 30, 'found the R4 rules');
+    foreach ($selectors as $sel) {
+        foreach (explode(',', $sel) as $one) {
+            assert_true(preg_match('#^\s*\.hd-est#', $one) === 1, 'unscoped R4 rule: ' . trim($one));
         }
     }
 });
@@ -408,7 +431,7 @@ test('routes: /estates in .htaccess and the dev router; the map links point at /
     $router = file_get_contents("$repo/scripts/dev-router.php");
     foreach (["\$path === '/estates'", "readfile(\$root . '/estates.html')", "require \$root . '/index.php'"] as $s) assert_contains($s, $router);
     assert_contains("readfile(__DIR__ . '/estates.html');", file_get_contents("$repo/estate.php"));
-    assert_contains('<p class="ab-back"><a href="/estates#estate=lagos-test-gardens">&larr; See this estate on the Housedata.ng map</a></p>', estate_page_html($GLOBALS['estateRow']));
+    assert_contains('<a class="hd-est-back" href="/estates#estate=lagos-test-gardens">See this estate on the Housedata.ng map</a>', estate_page_html($GLOBALS['estateRow']));
     assert_contains('<a class="home-link" href="/estates">Back to the map</a>', file_get_contents("$repo/404.html"));
     foreach (['submit.html', 'verify-estate.html', 'access-bank.html', 'estates.html', '404.html'] as $f) {
         assert_true(preg_match('#href="(\.\./)?index\.html#', file_get_contents("$repo/$f")) !== 1, "$f: no links to index.html");
