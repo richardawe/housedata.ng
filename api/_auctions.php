@@ -557,7 +557,7 @@ function public_page_head(string $title, string $description, string $canonical,
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/styles.css?v=20260716">
-<style>
+' . site_chrome_head_html() . '<style>
   /* Auction pages only: the estate page card, plus tabs and a lot list. */
   .estate-page-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 20px; }
   .estate-page-card .popup-name { font-size: 22px; }
@@ -622,6 +622,7 @@ function auctions_list_html(array $lots, string $tab, DateTimeInterface $now): s
         . ($t === $tab ? ' aria-current="page"' : '') . '>' . h($label) . ' (' . $n . ')</a>';
 
     return public_page_head($title, $description, $canonical) . '
+' . site_header_html('auctions', $tab === 'upcoming') . '
 <header class="site-header">
   <div class="header-inner">
     <div class="header-text">
@@ -639,6 +640,7 @@ function auctions_list_html(array $lots, string $tab, DateTimeInterface $now): s
   <p class="ab-back"><a href="/">&larr; Housedata.ng map</a></p>
 </main>
 
+' . site_footer_html() . '
 </body>
 </html>
 ';
@@ -717,6 +719,7 @@ function auction_lot_html(array $lot, array $siblings, DateTimeInterface $now): 
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 
     return public_page_head($title, $description, $canonical, $ld) . '
+' . site_header_html('auctions') . '
 <header class="site-header">
   <div class="header-inner">
     <div class="header-text">
@@ -745,6 +748,7 @@ function auction_lot_html(array $lot, array $siblings, DateTimeInterface $now): 
   <p class="ab-back"><a href="/auctions' . ($eff === 'upcoming' ? '' : '?tab=past') . '">&larr; All ' . ($eff === 'upcoming' ? 'upcoming' : 'past') . ' auctions</a></p>
 </main>
 
+' . site_footer_html() . '
 </body>
 </html>
 ';

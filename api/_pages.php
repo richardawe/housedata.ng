@@ -14,6 +14,8 @@
  *     check that was recorded.
  */
 
+require_once __DIR__ . '/_site_chrome.php';
+
 const SITE_ORIGIN = 'https://housedata.ng';
 const NOT_STATED = 'Not stated';
 
@@ -273,7 +275,7 @@ function estate_page_html(array $row): string {
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/styles.css?v=20260716">
-<style>
+' . site_chrome_head_html() . '<style>
   /* Estate page only: the popup rows, given room on a full page. */
   .estate-page-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 20px; }
   .estate-page-card .popup-name { font-size: 22px; }
@@ -286,6 +288,7 @@ function estate_page_html(array $row): string {
 </head>
 <body class="ab-body">
 
+' . site_header_html('estates') . '
 <header class="site-header">
   <div class="header-inner">
     <div class="header-text">
@@ -318,6 +321,7 @@ function estate_page_html(array $row): string {
   <p class="ab-back"><a href="' . h($mapLink) . '">&larr; See this estate on the Housedata.ng map</a></p>
 </main>
 
+' . site_footer_html() . '
 </body>
 </html>
 ';

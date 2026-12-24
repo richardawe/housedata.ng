@@ -38,6 +38,8 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 
 <link rel="stylesheet" href="styles.css?v=20260716">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/redesign.css?v=20261224r1">
 
 <script type="application/ld+json">
 {
@@ -50,6 +52,20 @@
 </script>
 </head>
 <body>
+
+<div class="hd-screen">
+
+<header class="hd-header">
+  <div class="hd-header-inner">
+    <a class="hd-brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect width="30" height="30" rx="7" fill="#0b5d3b"/><path d="M7 15.5 15 8l8 7.5V23H7z" fill="#ffffff"/><rect x="13" y="16" width="4" height="7" fill="#ffc83d"/></svg>housedata.ng</a>
+    <nav class="hd-nav" aria-label="Main">
+      <a href="/" aria-current="page">Map</a>
+      <a href="/">Estates</a>
+      <a href="/auctions">Auctions</a>
+    </nav>
+    <a class="hd-signin" id="hd-signin" href="/?signin=1">Sign in</a>
+  </div>
+</header>
 
 <header class="site-header">
   <div class="header-inner">
@@ -188,6 +204,22 @@
     </div>
   </section>
 </main>
+
+</div>
+
+<footer class="hd-footer">
+  <div class="hd-footer-inner">
+    <div class="hd-footer-about">
+      <p class="hd-footer-name">housedata.ng</p>
+      <p class="hd-footer-text">We publish listings and auction notices. We never hold deposits, bids or purchase money. Have a lawyer check the title before you pay anyone.</p>
+    </div>
+    <nav class="hd-footer-links" aria-label="Footer">
+      <a href="/auctions">Auctions</a>
+      <a href="/">Map</a>
+      <a href="/submit.html">Submit an estate</a>
+    </nav>
+  </div>
+</footer>
 
 <div class="modal-overlay" id="modal-estate-detail" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-label="Estate details">
@@ -367,5 +399,6 @@
 <script src="infrastructure.js?v=20260716"></script>
 <script src="app.js?v=20261224"></script>
 <script src="analytics.js?v=20260716"></script>
+<script src="/site-header.js?v=20261224r1"></script>
 </body>
 </html>

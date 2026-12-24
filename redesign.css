@@ -1,0 +1,198 @@
+/*
+ * Housedata.ng redesign, job R1: design tokens plus the shared top
+ * navigation bar (.hd-header) and footer (.hd-footer), taken from the
+ * SiteHeader / SiteFooter / Main mockups.
+ *
+ * Loaded after styles.css. Everything here is scoped to .hd-header,
+ * .hd-footer and .hd-screen so nothing inside the existing pages changes;
+ * later jobs (R2 to R5) restyle the pages themselves using the tokens.
+ * Self-contained on purpose: 404.html loads this file without styles.css.
+ */
+
+:root {
+  --hd-font: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hd-white: #ffffff;
+  --hd-green: #0b5d3b;
+  --hd-green-hover: #073d27;
+  --hd-ink: #12201a;
+  --hd-sky: #a9d3e6;       /* home hero */
+  --hd-rust: #b93a16;      /* auctions */
+  --hd-yellow: #ffc83d;    /* accents, keyboard focus */
+  --hd-line: #dfe5e0;
+  --hd-footer-bg: #0a3324;
+  --hd-footer-soft: #cfe0d6;
+  --hd-width: 1240px;
+  --hd-radius-sm: 8px;
+  --hd-radius-md: 12px;
+  --hd-radius-lg: 16px;
+}
+
+/* ---------------------------- top navigation bar ---------------------------- */
+
+.hd-header {
+  font-family: var(--hd-font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--hd-ink);
+  background: var(--hd-white);
+  border-bottom: 1px solid var(--hd-line);
+  flex: none;
+}
+
+.hd-header *,
+.hd-footer * { box-sizing: border-box; }
+
+.hd-header-inner {
+  max-width: var(--hd-width);
+  margin: 0 auto;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+}
+
+.hd-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--hd-ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.hd-brand svg { flex: none; display: block; }
+
+.hd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  order: 1;
+  flex: 1 1 250px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hd-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hd-ink);
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+
+.hd-nav a:hover { color: var(--hd-green); }
+
+.hd-nav a[aria-current] {
+  color: var(--hd-ink);
+  box-shadow: inset 0 -3px 0 var(--hd-green);
+}
+
+.hd-signin {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--hd-green);
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-green);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.hd-signin:hover { background: var(--hd-green); color: var(--hd-white); }
+
+.hd-signin.is-signed-in { border-color: var(--hd-line); color: var(--hd-ink); }
+.hd-signin.is-signed-in:hover { background: var(--hd-white); color: var(--hd-green); border-color: var(--hd-green); }
+
+/* Phone (PhoneHome mockup): logo and Sign in on the first row, the links on a second row. */
+@media (max-width: 639px) {
+  .hd-nav { order: 3; flex-basis: 100%; }
+}
+
+/* ---------------------------- footer ---------------------------- */
+
+.hd-footer {
+  font-family: var(--hd-font);
+  background: var(--hd-footer-bg);
+  color: var(--hd-white);
+  flex: none;
+}
+
+.hd-footer-inner {
+  max-width: var(--hd-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 64px;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.hd-footer-about { flex: 2 1 280px; max-width: 460px; }
+
+.hd-footer-name {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--hd-white);
+}
+
+.hd-footer-text {
+  margin: 0;
+  color: var(--hd-footer-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.hd-footer-links {
+  flex: 1 1 130px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hd-footer-links a {
+  color: var(--hd-white);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+.hd-footer-links a:hover { color: var(--hd-footer-soft); }
+
+/* ---------------------------- keyboard focus ---------------------------- */
+
+.hd-header :focus-visible,
+.hd-footer :focus-visible {
+  outline: 3px solid var(--hd-yellow);
+  outline-offset: 2px;
+}
+
+/* ---------------------------- homepage ---------------------------- */
+
+/* The homepage map fills the window as before (styles.css makes body a
+   full-height flex column); .hd-screen holds everything that used to sit
+   directly in body, so the footer sits below the map instead of
+   squeezing it. */
+.hd-screen {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
