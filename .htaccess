@@ -26,6 +26,9 @@ Options -Indexes
 #   /sitemap.xml    generated from the database by sitemap.php. The static
 #                   sitemap.xml file stays as the fallback if mod_rewrite
 #                   is ever unavailable.
+#   /auctions       server-rendered auction list (Phase 2); ?tab=past for
+#                   the past tab.
+#   /auction/<slug> server-rendered auction lot page (404 if unknown).
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -33,6 +36,8 @@ Options -Indexes
   RewriteRule ^(index\.html)?$ estate.php?legacy=1&id=%2 [L]
   RewriteRule ^estate/([A-Za-z0-9_-]{1,80})/?$ estate.php?id=$1 [L]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^auctions/?$ auctions.php [L,QSA]
+  RewriteRule ^auction/([a-z0-9-]{1,120})/?$ auction.php?slug=$1 [L]
 </IfModule>
 
 # Compression
