@@ -1,14 +1,18 @@
 <?php
 /**
- * Redesign R1 tests: the shared top navigation bar and footer appear on
+ * Redesign R1/R2 tests: the shared top navigation bar and footer appear on
  * every page type in scope, the copies pasted into the static pages match
  * the PHP include exactly, nothing links to pages that do not exist yet,
- * and no mockup sample content made it onto the site. No database.
+ * and no mockup sample content made it onto the site. R2 adds the new
+ * homepage (rendered here from fixture data), the estate map moved to
+ * /estates (estates.html) and the SiteHeader mockup's items, where "For
+ * sale", "Account" and "List a property" are shown but are not links.
+ * No database.
  *
  *   php tests/site_chrome_test.php
  */
 require __DIR__ . '/_harness.php';
-require __DIR__ . '/../api/_auctions.php';
+require __DIR__ . '/../api/_home.php';
 
 $repo = realpath(__DIR__ . '/..');
 
@@ -47,6 +51,12 @@ function hrefs(string $html): array {
     return $m[1];
 }
 
+/** Text of every <a>…</a> in $html, tags stripped. */
+function link_texts(string $html): array {
+    preg_match_all('#<a\b[^>]*>(.*?)</a>#s', $html, $m);
+    return array_map(fn ($t) => trim(html_entity_decode(strip_tags($t))), $m[1]);
+}
+
 $now = new DateTimeImmutable('2026-12-24 12:00', new DateTimeZone('UTC'));
 $estateRow = [
     'id' => 'lagos-test-gardens', 'name' => 'Test Gardens Estate',
@@ -61,7 +71,7 @@ $estateRow = [
     'verified_photo1_path' => null, 'verified_photo2_path' => null, 'verified_photo3_path' => null,
     'verification_method' => null, 'verification_recorded_at' => null,
 ];
-$lot = auction_public_row([
+$lotRow = [
     'id' => 1, 'slug' => 'amcon-auction-2026-03-11-lot-3-okota-lagos', 'lot_number' => '3',
     'description' => 'Six bedroom detached house.', 'guide_price_kobo' => null, 'sold_price_kobo' => null,
     'currency' => 'NGN', 'status' => 'upcoming', 'result_source_url' => null, 'result_recorded_at' => null,
@@ -74,11 +84,36 @@ $lot = auction_public_row([
     'how_to_bid' => 'Sealed bids.', 'source_url' => 'https://notices.example/amcon/',
     'original_status' => 'original_not_found', 'private_terms' => '[]', 'has_contact_conflict' => 'f',
     'source_document_address' => null,
-]);
+];
+$lot = auction_public_row($lotRow);
+
+/** A lot closing on $deadline (UTC), for the homepage tests. */
+function lot_closing(array $base, int $id, string $slug, string $deadline, array $extra = []): array {
+    return auction_public_row(array_merge($base, ['id' => $id, 'slug' => $slug, 'lot_number' => (string) $id, 'event_id' => $id, 'bid_deadline' => $deadline], $extra));
+}
+
+// Estate counts as the homepage query returns them: every state and the FCT has at least one estate.
+$estateCountRows = [];
+foreach (NIGERIAN_STATES as $state) $estateCountRows[] = ['state' => $state, 'type' => 'Government', 'n' => 5];
+$estateCountRows[] = ['state' => 'Lagos', 'type' => 'Private', 'n' => 21];
+$estateCountRows[] = ['state' => 'Enugu', 'type' => 'Private', 'n' => 20];
+$estateCountRows[] = ['state' => 'Ogun', 'type' => 'Private', 'n' => 19];
+$estateCountRows[] = ['state' => 'FCT', 'type' => 'Private', 'n' => 18];
+$estateCountRows[] = ['state' => 'Delta', 'type' => 'Private', 'n' => 14];
+$homeStats = home_estate_stats($estateCountRows);
+$homeLots = [
+    lot_closing($lotRow, 11, 'later-lot', '2027-01-28 15:00:00+00', ['state' => 'Rivers', 'area' => 'Trans Amadi', 'property_type' => 'commercial', 'deposit_percent' => null]),
+    lot_closing($lotRow, 12, 'soonest-lot', '2027-01-14 15:00:00+00'),
+    lot_closing($lotRow, 13, 'middle-lot', '2027-01-21 15:00:00+00', ['state' => 'Kaduna', 'area' => 'Kaduna South', 'property_type' => 'flat', 'seller_body_kind' => 'bank', 'seller_body' => 'Test Bank Plc']),
+    lot_closing($lotRow, 14, 'fourth-lot', '2027-02-01 15:00:00+00'),
+    $lot, // closed in March 2026: never shown as "closing next"
+];
+$homeHtml = home_page_html($homeStats, home_upcoming_lots($homeLots, $now));
 
 // Every page type in scope => [html, expected aria-current marks].
 $pages = [
-    'index.html' => [file_get_contents("$repo/index.html"), ['Map=page']],
+    '/ (homepage)' => [$homeHtml, []],
+    'estates.html' => [file_get_contents("$repo/estates.html"), ['Estates=page']],
     '404.html' => [file_get_contents("$repo/404.html"), []],
     'submit.html' => [file_get_contents("$repo/submit.html"), []],
     'verify-estate.html' => [file_get_contents("$repo/verify-estate.html"), []],
@@ -105,31 +140,60 @@ test('header and footer markup is the same on every page (static copies match th
     }
 });
 
-test('the current section is marked: Map on the homepage, Estates on estate pages, Auctions on auction pages', function () use ($pages) {
+test('the current section is marked: Estates on the map and estate pages, Auctions on auction pages, nothing on the homepage', function () use ($pages) {
     foreach ($pages as $name => [$html, $expected]) {
         assert_same($expected, current_marks(chrome_block($html, 'header', 'hd-header', $name)), $name);
     }
 });
 
-test('header: logo to /, Map and Estates to /, Auctions to /auctions, Sign in to /?signin=1', function () {
+test('header (SiteHeader mockup): logo to /, For sale, Auctions to /auctions, Estates to /estates, Account, List a property; no Sign in', function () {
     $h = site_header_html();
     assert_contains('<a class="hd-brand" href="/">', $h);
     assert_contains('housedata.ng</a>', $h);
-    assert_same(['/', '/', '/', '/auctions', '/?signin=1'], hrefs($h));
-    foreach (['>Map<', '>Estates<', '>Auctions<', '>Sign in<'] as $label) assert_contains($label, $h);
+    assert_same(['/', '/auctions', '/estates'], hrefs($h));
+    assert_same(['housedata.ng', 'Auctions', 'Estates'], link_texts($h));
+    // order as in the mockup
+    $pos = array_map(fn ($l) => strpos($h, $l), ['>For sale<', '>Auctions<', '>Estates<', '>Account<', '>List a property<']);
+    assert_true(!in_array(false, $pos, true), 'all five items present');
+    $sorted = $pos; sort($sorted);
+    assert_same($sorted, $pos, 'For sale, Auctions, Estates, Account, then List a property');
+    assert_not_contains('Sign in', $h);
+    assert_not_contains('hd-signin', $h);
+    assert_not_contains('>Map<', $h);
 });
 
-test('footer: the approved text and links to Auctions, Map and Submit an estate only', function () {
+test('header: For sale, Account and List a property are shown only as non-links (no href, not focusable)', function () use ($pages) {
+    foreach ($pages as $name => [$html]) {
+        $h = chrome_block($html, 'header', 'hd-header', $name);
+        foreach (['For sale', 'Account', 'List a property'] as $label) {
+            $class = $label === 'List a property' ? 'hd-list-btn' : 'hd-soon';
+            assert_contains('<span class="' . $class . '" title="Coming soon">' . $label . '<span class="hd-sr"> (coming soon)</span></span>', $h, "$name: $label");
+            assert_true(!in_array($label, link_texts($h), true), "$name: $label is not a link");
+        }
+        assert_true(preg_match('#<span[^>]*(tabindex|href|role="(link|button)")#', $h) !== 1, "$name: the spans are not focusable or link-like");
+    }
+});
+
+test('footer: the approved text and links to Auctions, Map (/estates) and Submit an estate only', function () {
     $f = site_footer_html();
     assert_contains('We publish listings and auction notices. We never hold deposits, bids or purchase money. Have a lawyer check the title before you pay anyone.', $f);
-    assert_same(['/auctions', '/', '/submit.html'], hrefs($f));
-    foreach (['>Auctions<', '>Map<', '>Submit an estate<'] as $label) assert_contains($label, $f);
+    assert_same(['/auctions', '/estates', '/submit.html'], hrefs($f));
+    assert_same(['Auctions', 'Map', 'Submit an estate'], link_texts($f));
 });
 
-test('no page links to /for-sale, /sell or /account', function () use ($pages) {
-    foreach ($pages as $name => [$html]) {
+test('no page links to /for-sale, /sell or /account', function () use ($pages, $repo) {
+    $all = $pages + [
+        'index.html (fallback)' => [file_get_contents("$repo/index.html")],
+        'homepage, no data' => [home_page_html(null, null)],
+        'homepage, no lots' => [home_page_html(home_estate_stats([]), [])],
+    ];
+    foreach ($all as $name => [$html]) {
         foreach (hrefs($html) as $href) {
-            assert_true(preg_match('#^/?(for-sale|sell|account)(/|\?|$|\.)#', $href) !== 1, "$name links to $href");
+            assert_true(preg_match('#^(https?://[^/]+)?/?(for-sale|sell|account)(/|\?|$|\.|\#)#', $href) !== 1, "$name links to $href");
+        }
+        // and no link at all whose text is one of the pages not built yet
+        foreach (['For sale', 'Account', 'Your account', 'List a property', 'Properties for sale', 'See all properties for sale'] as $label) {
+            assert_true(!in_array($label, link_texts($html), true), "$name: '$label' is a link");
         }
     }
 });
@@ -137,66 +201,193 @@ test('no page links to /for-sale, /sell or /account', function () use ($pages) {
 test('header and footer link only to pages that exist', function () use ($repo) {
     foreach (array_merge(hrefs(site_header_html()), hrefs(site_footer_html())) as $href) {
         $path = parse_url($href, PHP_URL_PATH);
-        $ok = $path === '/' || $path === '/auctions' || is_file($repo . $path);
+        $ok = ($path === '/' && is_file("$repo/index.php")) || $path === '/auctions'
+            || ($path === '/estates' && is_file("$repo/estates.html")) || is_file($repo . $path);
         assert_true($ok, "no page for $href");
     }
 });
 
-test('no mockup sample content or links to pages that do not exist yet', function () use ($pages) {
-    $banned = ['For sale', 'List a property', 'Your account', 'Estates by state', 'Properties for sale',
-               '[YOUR FEE]', 'Sample listings', 'Sample lots', '₦285,000,000', 'Title document seen',
-               'Seller identity checked', '.dc.html', 'House.dc', 'Lekki Phase 1 · 450 sqm'];
+test('no mockup sample content, prices or check badges anywhere', function () use ($pages) {
+    $banned = ['Your account', 'Estates by state', 'Properties for sale', 'See all properties for sale',
+               '[YOUR FEE]', 'Sample listings', 'Sample lots', '₦285,000,000', '₦95,000,000', '₦68,000,000', '₦14,500,000',
+               'Title document seen', 'Seller identity checked', 'Title not checked yet', '.dc.html', 'House.dc', 'Lekki Phase 1 · 450 sqm',
+               '6-bed detached house, Isolo', 'Block of 8 flats, Kaduna South', 'Warehouse and yard, Trans Amadi',
+               'Land in Ikorodu', '2-bed flat in Yaba', 'Auctions in Lagos', '3-bed house in Ajah under 100 million'];
     foreach ($pages as $name => [$html]) {
         $chrome = chrome_block($html, 'header', 'hd-header', $name) . chrome_block($html, 'footer', 'hd-footer', $name);
         foreach ($banned as $s) assert_not_contains($s, $chrome, "$name header/footer");
         foreach (['[YOUR FEE]', '.dc.html', 'Sample listings', 'Sample lots'] as $s) assert_not_contains($s, $html, $name);
     }
+    foreach ([$pages['/ (homepage)'][0], home_page_html(null, null)] as $home) {
+        // "Properties for sale will appear here once sellers list them." is the approved honest line (not a link; checked above)
+        foreach (array_diff($banned, ['Properties for sale']) as $s) assert_not_contains($s, $home, 'homepage');
+        assert_not_contains('Verified', $home, 'homepage');
+        assert_true(preg_match('/₦\s?\d/', $home) !== 1, 'homepage shows no prices');
+    }
 });
 
-test('every page loads Onest and redesign.css (versioned) after styles.css; other versions unchanged', function () use ($pages) {
+test('every page loads Onest and redesign.css (versioned); pages with styles.css load it first', function () use ($pages) {
     foreach ($pages as $name => [$html]) {
         assert_contains('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap', $html, $name);
         assert_contains('href="/redesign.css?v=' . REDESIGN_CSS_VERSION . '"', $html, $name);
+        assert_not_contains('redesign.css?v=20261224r1', $html, $name);
         $styles = strpos($html, 'styles.css?v=20260716');
-        if ($name !== '404.html') { // 404.html has its own inline styles, no styles.css
+        if ($name !== '404.html' && $name !== '/ (homepage)') { // 404.html has its own inline styles; the homepage needs only redesign.css
             assert_true($styles !== false, "$name: styles.css?v=20260716 still loaded");
             assert_true($styles < strpos($html, '/redesign.css?v='), "$name: redesign.css loads after styles.css");
         }
     }
-    assert_same('20261224r1', REDESIGN_CSS_VERSION);
+    assert_same('20261224r2', REDESIGN_CSS_VERSION);
 });
 
-test('homepage: header inside .hd-screen above the title banner, footer below the map, site-header.js loaded', function () use ($repo) {
-    $html = file_get_contents("$repo/index.html");
+test('/estates (estates.html): the whole map page moved unchanged, header inside .hd-screen, scripts versioned', function () use ($repo) {
+    $html = file_get_contents("$repo/estates.html");
     $screen = strpos($html, '<div class="hd-screen">');
     assert_true($screen !== false, 'has .hd-screen');
     assert_true($screen < strpos($html, '<header class="hd-header">'), 'header inside .hd-screen');
     assert_true(strpos($html, '<header class="hd-header">') < strpos($html, '<header class="site-header">'), 'above the banner');
     assert_true(strpos($html, '</main>') < strpos($html, '<footer class="hd-footer">'), 'footer after the map');
+    assert_contains('<link rel="canonical" href="https://housedata.ng/estates">', $html);
     assert_contains('<script src="/site-header.js?v=' . REDESIGN_CSS_VERSION . '"></script>', $html);
-    // the existing controls the header drives are still there
-    foreach (['id="account-signin-btn"', 'id="account-signed-in"', 'id="bookmarked-filter-btn"', 'id="modal-login"', 'id="search-input"'] as $s) {
+    assert_contains('<script src="/app.js?v=20261224r2"></script>', $html);
+    // every feature of the old homepage is still on the page
+    foreach (['id="map"', 'id="search-input"', 'id="state-select"', 'data-filter-type="Government"', 'data-filter-status="Completed"',
+              'id="lga-select"', 'data-view="list"', 'id="estate-list"', 'id="infra-toggle"', 'id="sheet-financing"',
+              'id="modal-calculator"', 'id="modal-lead"', 'id="modal-about-mreif"', 'id="modal-about-fmbn"', 'id="modal-estate-detail"',
+              'id="account-signin-btn"', 'id="account-signed-in"', 'id="bookmarked-filter-btn"', 'id="modal-login"', 'id="login-form"',
+              '/vendor/leaflet/leaflet.js', '/infrastructure.js?v=20260716', '/analytics.js?v=20260716'] as $s) {
         assert_contains($s, $html);
     }
-    assert_contains('<script src="app.js?v=20261224"></script>', $html);
+    // root-relative assets, so the page works at /estates (and /?estate=<unknown>, which serves it)
+    assert_true(preg_match('#(src|href)="(?!/|https?:|data:|\#|mailto:|tel:)#', $html) !== 1, 'no relative asset or page paths');
 });
 
-test('existing title banners are kept on every page that had one', function () use ($pages) {
-    foreach ($pages as $name => [$html]) {
-        if ($name === '404.html') continue;
-        assert_same(1, substr_count($html, '<header class="site-header">'), $name);
-        assert_true(strpos($html, '<header class="hd-header">') < strpos($html, '<header class="site-header">'), "$name: new bar above the banner");
+test('the old index.html is only a fallback that sends visitors to / (or #estate= links to /estates), with no redirect loop at /', function () use ($repo) {
+    $html = file_get_contents("$repo/index.html");
+    assert_not_contains('id="map"', $html);
+    assert_contains('<meta name="robots" content="noindex, follow">', $html);
+    assert_contains('if (window.location.pathname !== "/")', $html);
+    assert_contains('"/estates"', $html);
+    assert_same(['https://housedata.ng/', '/', '/estates'], hrefs($html));
+});
+
+test('site-header.js opens the map page\'s sign-in dialog for ?signin=1 and no longer needs a header link', function () use ($repo) {
+    $js = file_get_contents("$repo/site-header.js");
+    assert_contains('params.get("signin") !== "1"', $js);
+    assert_contains('signinBtn.click()', $js);
+    assert_not_contains('hd-signin', $js);
+});
+
+test('homepage: Main mockup sections, in order, with no green title banner', function () use ($homeHtml) {
+    $order = ['<header class="hd-header">', '<h1>Homes, land and auctions across Nigeria</h1>',
+              'Every property shows who is selling, where the details came from and what has been checked.',
+              '<svg class="hd-home-street"', '<h2>New on the market</h2>', '<h2>Auctions closing next</h2>',
+              'housing estates, in every state</h2>', '<h2>Selling? Pay only once we approve your listing</h2>',
+              '<footer class="hd-footer">'];
+    $last = -1;
+    foreach ($order as $s) {
+        $p = strpos($homeHtml, $s);
+        assert_true($p !== false && $p > $last, "in order: $s");
+        $last = $p;
     }
+    assert_not_contains('<header class="site-header">', $homeHtml);
+    assert_contains('<body class="hd-home">', $homeHtml);
+    assert_contains('<link rel="canonical" href="https://housedata.ng/">', $homeHtml);
 });
 
-test('redesign.css: design colours, Onest, 1240px width, 3px yellow focus, phone second row', function () use ($repo) {
+test('homepage: search sends the words to the estate map at /estates?q=', function () use ($homeHtml) {
+    assert_contains('<form class="hd-home-search" action="/estates" method="get" role="search">', $homeHtml);
+    assert_contains('<input id="home-q" name="q" type="search"', $homeHtml);
+    assert_contains('<label for="home-q" class="hd-sr">', $homeHtml);
+    assert_contains('<button type="submit">Search</button>', $homeHtml);
+});
+
+test('homepage: "New on the market" is one honest line, with no listings and no link', function () use ($homeHtml) {
+    preg_match('#<section class="hd-home-section hd-home-new">(.*?)</section>#s', $homeHtml, $m);
+    assert_same('<h2>New on the market</h2>
+  <p>Properties for sale will appear here once sellers list them.</p>', trim($m[1]));
+});
+
+test('homepage: selling band keeps heading and text, with no fee line and no List a property button', function () use ($homeHtml) {
+    preg_match('#<section class="hd-home-sell">(.*?)</section>#s', $homeHtml, $m);
+    assert_contains('Owners, estate agents and developers can list. A person reviews every submission before it goes live.', $m[1]);
+    assert_same([], hrefs($m[1]));
+    assert_not_contains('List a property', $m[1]);
+    assert_not_contains('fee', strtolower($m[1]));
+});
+
+test('homepage: "Auctions closing next" shows the next three real upcoming lots, soonest first, each linking to its lot page', function () use ($homeHtml) {
+    assert_contains('<a class="hd-home-btn-white" href="/auctions">See the auction calendar</a>', $homeHtml);
+    preg_match_all('#<a class="hd-home-lot" href="([^"]+)"><span class="hd-home-lot-date"><b>(\d+)</b><span>(\w+)</span></span><span class="hd-home-lot-text"><b>([^<]+)</b><span>([^<]+)</span>#', $homeHtml, $m, PREG_SET_ORDER);
+    assert_same([
+        ['/auction/soonest-lot', '14', 'January', 'Lot 12: Detached house in Okota, Lagos', 'Lagos · AMCON · 10% deposit'],
+        ['/auction/middle-lot', '21', 'January', 'Lot 13: Flat in Kaduna South, Kaduna', 'Kaduna · Test Bank Plc · 10% deposit'],
+        ['/auction/later-lot', '28', 'January', 'Lot 11: Commercial property in Trans Amadi, Rivers', 'Rivers · AMCON · deposit not stated'],
+    ], array_map(fn ($x) => array_slice($x, 1), $m));
+    assert_not_contains('fourth-lot', $homeHtml);
+    assert_not_contains('amcon-auction-2026-03-11-lot-3-okota-lagos', $homeHtml, 'a closed lot is not "closing next"');
+});
+
+test('homepage: with no upcoming lots it says so plainly and links to past auctions; if lots cannot be read it says that', function () {
+    $none = home_page_html(null, []);
+    assert_contains('<p class="hd-home-empty">No upcoming auction lots right now. <a href="/auctions?tab=past">See past auctions</a>.</p>', $none);
+    assert_not_contains('class="hd-home-lot"', $none);
+    $down = home_page_html(null, null);
+    assert_contains('<p class="hd-home-empty">Auction lots could not be loaded just now. <a href="/auctions">Open the auction list</a>.</p>', $down);
+});
+
+test('homepage: estate counts and state bars come from the data', function () use ($homeHtml, $homeStats) {
+    $total = 37 * 5 + 21 + 20 + 19 + 18 + 14;
+    assert_same($total, $homeStats['total']);
+    assert_same(185, $homeStats['government']);
+    assert_same(92, $homeStats['private']);
+    assert_true($homeStats['every_state'], 'every state covered');
+    assert_contains('<h2>' . number_format($total) . ' housing estates, in every state</h2>', $homeHtml);
+    assert_contains('185 government estates and 92 private ones, with status, location and the public source for each.', $homeHtml);
+    assert_contains('<a class="hd-home-btn-outline" href="/estates">Explore estates by state</a>', $homeHtml);
+    preg_match_all('#<span class="hd-home-bar-name">([^<]+)</span><span class="hd-home-bar-track" aria-hidden="true"><span class="hd-home-bar-fill" style="width: ([\d.]+)%"></span></span><b class="hd-home-bar-n">(\d+)<#', $homeHtml, $m);
+    assert_same(['Lagos', 'Enugu', 'Ogun', 'FCT', 'Delta'], $m[1]);
+    assert_same(['26', '25', '24', '23', '19'], $m[3]);
+    assert_same(['100', '96.2', '92.3', '88.5', '73.1'], $m[2]);
+});
+
+test('homepage: "in every state" only when every state and the FCT has an estate; singular wording; no data', function () {
+    $s = home_estate_stats([['state' => 'Lagos', 'type' => 'Government', 'n' => 1], ['state' => 'Oyo', 'type' => 'Private', 'n' => 1]]);
+    assert_true(!$s['every_state']);
+    $html = home_page_html($s, []);
+    assert_contains('<h2>2 housing estates, across 2 states</h2>', $html);
+    assert_contains('1 government estate and 1 private one,', $html);
+    $empty = home_page_html(null, []);
+    assert_contains('Estate counts could not be loaded just now.', $empty);
+    assert_true(preg_match('#\d+ housing estates#', $empty) !== 1, 'no number without data');
+});
+
+test('redesign.css: design colours, Onest, 1240px width, 3px yellow focus, phone second row, header items', function () use ($repo) {
     $css = file_get_contents("$repo/redesign.css");
     foreach (['#0b5d3b', '#12201a', '#a9d3e6', '#b93a16', '#ffc83d', '#dfe5e0', '1240px', '"Onest"',
-              'outline: 3px solid var(--hd-yellow)', '@media (max-width: 639px)'] as $s) {
+              'outline: 3px solid var(--hd-yellow)', '@media (max-width: 639px)', '.hd-list-btn', '.hd-nav .hd-soon', '.hd-sr',
+              '.hd-home-hero', '.hd-home-auctions', '.hd-home-sell'] as $s) {
         assert_contains($s, $css);
     }
+    assert_not_contains('.hd-signin', $css);
     // scoped: no bare element or body rules that would restyle existing pages
     assert_true(preg_match('#^\s*(body|html|a|p|h[1-6]|main|header|footer|nav)\s*[{,]#m', $css) !== 1, 'no unscoped element rules');
+});
+
+test('routes: /estates in .htaccess and the dev router; the map links point at /estates', function () use ($repo) {
+    $ht = file_get_contents("$repo/.htaccess");
+    foreach (['DirectoryIndex index.php index.html', 'RewriteRule ^estates$ estates.html [L]', 'RewriteRule ^estates/$ /estates [R=301,L]',
+              'RewriteRule ^index\.html$ / [R=301,L]'] as $s) assert_contains($s, $ht);
+    assert_true(strpos($ht, 'RewriteRule ^(index\.html)?$ estate.php?legacy=1&id=%2 [L]') < strpos($ht, 'RewriteRule ^index\.html$ / [R=301,L]'),
+        '/index.html?estate= still reaches estate.php first');
+    $router = file_get_contents("$repo/scripts/dev-router.php");
+    foreach (["\$path === '/estates'", "readfile(\$root . '/estates.html')", "require \$root . '/index.php'"] as $s) assert_contains($s, $router);
+    assert_contains("readfile(__DIR__ . '/estates.html');", file_get_contents("$repo/estate.php"));
+    assert_contains('<p class="ab-back"><a href="/estates#estate=lagos-test-gardens">&larr; See this estate on the Housedata.ng map</a></p>', estate_page_html($GLOBALS['estateRow']));
+    assert_contains('<a class="home-link" href="/estates">Back to the map</a>', file_get_contents("$repo/404.html"));
+    foreach (['submit.html', 'verify-estate.html', 'access-bank.html', 'estates.html', '404.html'] as $f) {
+        assert_true(preg_match('#href="(\.\./)?index\.html#', file_get_contents("$repo/$f")) !== 1, "$f: no links to index.html");
+    }
 });
 
 test_summary();

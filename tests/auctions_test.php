@@ -411,7 +411,7 @@ $site = "$tmp/site";
 foreach (['api', 'api/admin', 'scripts', 'dashboard'] as $d) mkdir("$site/$d", 0777, true);
 foreach (glob("$repo/api/*.php") as $file) copy($file, "$site/api/" . basename($file));
 foreach (glob("$repo/api/admin/*.php") as $file) copy($file, "$site/api/admin/" . basename($file));
-foreach (['estate.php', 'auctions.php', 'auction.php', 'sitemap.php', 'index.html', '404.html', 'sitemap.xml', 'app.js', 'styles.css',
+foreach (['estate.php', 'auctions.php', 'auction.php', 'sitemap.php', 'index.html', 'index.php', 'estates.html', '404.html', 'sitemap.xml', 'app.js', 'styles.css',
           'dashboard/auctions.php', 'dashboard/auctions.js', 'scripts/dev-router.php'] as $file) copy("$repo/$file", "$site/$file");
 file_put_contents("$site/api/mailer.php", '<?php function send_mail(string $to, string $subject, string $bodyHtml): bool { return true; }');
 file_put_contents("$site/api/config.php", '<?php
@@ -672,11 +672,28 @@ test('sitemap: estates, /auctions and every auction lot (past lots included)', f
     foreach ($slugs as $s) assert_true(in_array("https://housedata.ng/auction/$s", $locs, true), "lot $s");
 });
 
-test('Phase 1 still works alongside: estate page, redirect, homepage', function () {
+test('Phase 1 still works alongside: estate page, redirect, map at /estates (R2)', function () {
     assert_same(200, http('GET', '/estate/lagos-test-estate')['status']);
     $r = http('GET', '/?estate=lagos-test-estate');
     assert_same(301, $r['status']);
-    assert_contains('id="map"', http('GET', '/')['body']);
+    assert_contains('id="map"', http('GET', '/estates')['body']);
+});
+
+test('R2 homepage: "Auctions closing next" lists only real upcoming lots, soonest first, linking to their pages', function () use ($pdo) {
+    $now = new DateTimeImmutable('now');
+    $all = auction_lots_fetch_all($pdo);
+    $upcoming = auction_tabs($all, $now)['upcoming'];
+    $body = http('GET', '/')['body'];
+    assert_same(200, http('GET', '/')['status']);
+    assert_contains('Auctions closing next', $body);
+    assert_contains('<a class="hd-home-btn-white" href="/auctions">See the auction calendar</a>', $body);
+    preg_match_all('#<a class="hd-home-lot" href="(/auction/[a-z0-9-]+)">#', $body, $m);
+    $expected = array_map(fn ($l) => auction_lot_path($l['slug']), array_slice($upcoming, 0, 3));
+    assert_same($expected, $m[1], 'homepage lots are the first three upcoming lots');
+    if (!$upcoming) assert_contains('No upcoming auction lots right now. <a href="/auctions?tab=past">See past auctions</a>.', $body);
+    foreach (['Sample lots', '6-bed detached house, Isolo', 'Block of 8 flats, Kaduna South', 'Warehouse and yard, Trans Amadi'] as $s) {
+        assert_not_contains($s, $body);
+    }
 });
 
 test_summary();

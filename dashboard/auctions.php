@@ -17,7 +17,7 @@ function gate(int $code, string $message): void {
         . '<title>Auctions — Housedata.ng</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="../styles.css?v=20260716">'
         . '<style>.v-gate{max-width:480px;margin:60px auto;text-align:center;}</style></head><body>'
         . '<section class="v-gate"><p>' . htmlspecialchars($message) . '</p>'
-        . '<p><a href="../index.html">Sign in on the main site &rarr;</a>, then reload this page.</p></section></body></html>';
+        . '<p><a href="/estates?signin=1">Sign in on the main site &rarr;</a>, then reload this page.</p></section></body></html>';
     exit;
 }
 

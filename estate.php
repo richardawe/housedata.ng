@@ -10,9 +10,10 @@
  *                        inactive id.
  *   /?estate={id}      → estate.php?legacy=1&id={id}
  *                        301 to /estate/{id} for an active estate. Any
- *                        other id gets the homepage exactly as before
- *                        (the map opens with nothing selected), so old
- *                        links never break.
+ *                        other id gets the estate map exactly as before
+ *                        (estates.html, which was the homepage until
+ *                        redesign R2; the map opens with nothing
+ *                        selected), so old links never break.
  */
 require_once __DIR__ . '/api/_pages.php';
 
@@ -26,10 +27,10 @@ if ($method !== 'GET' && $method !== 'HEAD') {
 $id = isset($_GET['id']) && is_string($_GET['id']) ? $_GET['id'] : '';
 $legacy = ($_GET['legacy'] ?? '') === '1';
 
-function send_homepage(): void {
+function send_map_page(): void {
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-cache');
-    readfile(__DIR__ . '/index.html');
+    readfile(__DIR__ . '/estates.html');
     exit;
 }
 
@@ -56,9 +57,9 @@ function load_estate(string $id) {
 }
 
 if ($legacy) {
-    if (!estate_id_is_valid($id)) send_homepage();
+    if (!estate_id_is_valid($id)) send_map_page();
     $row = load_estate($id);
-    if (!is_array($row)) send_homepage();
+    if (!is_array($row)) send_map_page();
     http_response_code(301);
     header('Location: ' . estate_page_path($id));
     header('Cache-Control: public, max-age=3600');
