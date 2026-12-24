@@ -3,9 +3,12 @@
  * Dynamic sitemap (rebuild Phase 1), served at /sitemap.xml through
  * .htaccess (and scripts/dev-router.php locally). Lists the three
  * existing static pages plus one /estate/{id} entry per ACTIVE estate.
+ * Phase 2 adds /auctions and one /auction/{slug} entry per auction lot.
  *
  * If the database is unreachable it answers 503 rather than a short
- * sitemap, so search engines retry instead of dropping estate pages.
+ * sitemap, so search engines retry instead of dropping estate pages. If
+ * only the auction tables can't be read (e.g. migration 0006 not applied
+ * yet) the estates are still listed, as in Phase 1.
  */
 require_once __DIR__ . '/api/_pages.php';
 
@@ -23,6 +26,16 @@ try {
     exit;
 }
 
+$auctionLots = [];
+try {
+    $auctionLots = db()->query(
+        'SELECT l.slug, l.updated_at FROM auction_lots l JOIN auction_events e ON e.id = l.event_id
+         WHERE l.slug IS NOT NULL ORDER BY e.bid_deadline DESC NULLS LAST, l.event_id, l.id'
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (Throwable $e) {
+    error_log('[sitemap.php] auction lot query failed: ' . get_class($e));
+}
+
 header('Content-Type: application/xml; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
-echo sitemap_xml($estates);
+echo sitemap_xml($estates, $auctionLots);

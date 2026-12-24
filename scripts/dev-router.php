@@ -5,7 +5,8 @@
  *
  *   php -S 127.0.0.1:8000 scripts/dev-router.php
  *
- * then open http://127.0.0.1:8000/estate/<id>. Needs an api/config.php
+ * then open http://127.0.0.1:8000/estate/<id>, /auctions or
+ * /auction/<slug>. Needs an api/config.php
  * pointing at a LOCAL database. Refuses to run under any other server.
  * Keep in step with the "Pages" block in .htaccess.
  */
@@ -33,6 +34,20 @@ if (preg_match('#^/estate/([A-Za-z0-9_-]{1,80})/?$#', $path, $m)) {
 // .htaccess: RewriteRule ^sitemap\.xml$ sitemap.php
 if ($path === '/sitemap.xml') {
     require $root . '/sitemap.php';
+    return true;
+}
+
+// .htaccess: RewriteRule ^auctions/?$ auctions.php [L,QSA]
+if (preg_match('#^/auctions/?$#', $path)) {
+    $_GET = $query;
+    require $root . '/auctions.php';
+    return true;
+}
+
+// .htaccess: RewriteRule ^auction/([a-z0-9-]{1,120})/?$ auction.php?slug=$1
+if (preg_match('#^/auction/([a-z0-9-]{1,120})/?$#', $path, $m)) {
+    $_GET = ['slug' => $m[1]];
+    require $root . '/auction.php';
     return true;
 }
 

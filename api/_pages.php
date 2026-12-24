@@ -315,8 +315,13 @@ function estate_page_html(array $row): string {
  * Sitemap: the three existing static URLs (same lastmod/changefreq/
  * priority as the old static sitemap.xml) plus one entry per ACTIVE
  * estate. $estates rows need id and updated_at.
+ *
+ * Phase 2: once there is at least one auction lot, /auctions, its past
+ * tab and one /auction/{slug} entry per lot follow the estates (past lots
+ * included: they stay online permanently). $auctionLots rows need slug
+ * and updated_at.
  */
-function sitemap_xml(array $estates): string {
+function sitemap_xml(array $estates, array $auctionLots = []): string {
     $static = [
         ['/', '2026-07-05', 'weekly', '1.0'],
         ['/access-bank.html', '2026-07-03', 'monthly', '0.6'],
@@ -339,6 +344,18 @@ function sitemap_xml(array $estates): string {
             try { $lastmod = (new DateTimeImmutable($e['updated_at']))->format('Y-m-d'); } catch (Exception $ex) {}
         }
         $xml .= $entry(estate_page_url($e['id']), $lastmod, 'monthly', '0.7');
+    }
+    $lots = array_values(array_filter($auctionLots, fn ($l) => is_string($l['slug'] ?? null) && preg_match('/^[a-z0-9-]{1,120}$/', $l['slug'])));
+    if ($lots) {
+        $xml .= $entry(SITE_ORIGIN . '/auctions', null, 'daily', '0.8');
+        $xml .= $entry(SITE_ORIGIN . '/auctions?tab=past', null, 'weekly', '0.6');
+        foreach ($lots as $l) {
+            $lastmod = null;
+            if (!empty($l['updated_at'])) {
+                try { $lastmod = (new DateTimeImmutable($l['updated_at']))->format('Y-m-d'); } catch (Exception $ex) {}
+            }
+            $xml .= $entry(SITE_ORIGIN . '/auction/' . $l['slug'], $lastmod, 'weekly', '0.7');
+        }
     }
     return $xml . "</urlset>\n";
 }
