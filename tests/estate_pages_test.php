@@ -131,6 +131,31 @@ test('page: a place name is not repeated when area and LGA match', function () u
     assert_contains('estate in Yola South, Adamawa, Nigeria.', $m['description']);
 });
 
+test('page: Source row does not repeat the "Source:" label; empty note shows "Not stated"', function () use ($fullRow) {
+    $sourceRow = function (array $row): ?string {
+        $doc = new DOMDocument();
+        @$doc->loadHTML(estate_page_html($row));
+        $n = (new DOMXPath($doc))->query("//div[contains(@class,'estate-page-row')][span[@class='k' and text()='Source']]/span[2]")->item(0);
+        return $n ? $n->textContent : null;
+    };
+    $cases = [
+        'Source: public property listings.' => 'public property listings.',
+        'Source: not stated.' => 'not stated.',
+        'Completed July 2020. Source: Estate Intel.' => 'Completed July 2020. Source: Estate Intel.',
+        'Compiled from the agency website.' => 'Compiled from the agency website.',
+        'Source:' => 'Not stated',
+        '  ' => 'Not stated',
+    ];
+    foreach ($cases as $note => $expected) {
+        assert_same($expected, $sourceRow(array_merge($fullRow, ['source_note' => $note])), "Source row for " . var_export($note, true));
+    }
+    $html = estate_page_html(array_merge($fullRow, ['source_note' => 'Source: public property listings.']));
+    assert_not_contains('Source: Source:', strip_tags(str_replace('</span><span>', '</span>: <span>', $html)), 'label plus note');
+    $html = estate_page_html(array_merge($fullRow, ['source_note' => 'Source: <b>A & B</b>.']));
+    assert_contains('&lt;b&gt;A &amp; B&lt;/b&gt;.', $html, 'note is still HTML-escaped');
+    assert_not_contains('<b>A', $html);
+});
+
 test('ids: only slug-shaped ids are accepted', function () {
     assert_true(estate_id_is_valid('lagos-oba-adeboruwa'));
     assert_true(!estate_id_is_valid(''), 'empty');

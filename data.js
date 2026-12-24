@@ -2486,7 +2486,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FMHUD.name,
     enquiryContact: AGENCIES.FMHUD,
-    sourceNote: "Commissioned Apr 21, 2022; no confirmed proper estate name in sourcing. Source: FMINO."
+    sourceNote: "Commissioned Apr 21, 2022; estate name not confirmed. Source: FMINO."
   },
   {
     id: "ed-goshen-garden-city",
@@ -3466,7 +3466,7 @@ const ESTATES = [
     priceRange: "₦3M–₦4M",
     agency: "Developer unconfirmed",
     enquiryContact: { name: "NigeriaPropertyCentre listing", phone: null, email: null, website: "https://nigeriapropertycentre.com/for-sale/land/mixed-use-land/bayelsa/yenagoa/922064-flourish-city-estate" },
-    sourceNote: "Listing describes it as a \"government-approved\" layout; this likely means gazetted, not state-run. Source: public property listings."
+    sourceNote: "Listing describes it as a \"government-approved\" layout. Source: public property listings."
   },
   {
     id: "pv-coral-garden-bayelsa",
@@ -4049,7 +4049,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.EBONYI_HOUSING.name,
     enquiryContact: AGENCIES.EBONYI_HOUSING,
-    sourceNote: "Ground-breaking slated for early 2026 per state officials — not yet under construction as of sourcing. Source: public property listings."
+    sourceNote: "Ground-breaking slated for early 2026 per state officials; not yet under construction. Source: public property listings."
   },
 
   // ---------------------------------------------------------------
@@ -5239,7 +5239,7 @@ const ESTATES = [
     priceRange: null,
     agency: AGENCIES.FHA.name,
     enquiryContact: AGENCIES.FHA,
-    sourceNote: "Governor pledged compensation to landowners for this FHA pilot; land allocation still in progress as of sourcing. Source: state government reporting."
+    sourceNote: "Governor pledged compensation to landowners for this FHA pilot; land allocation still in progress. Source: state government reporting."
   },
   {
     id: "kebbi-aliero-estate",

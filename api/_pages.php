@@ -70,6 +70,18 @@ function place_parts(array $row, array $keys): array {
 }
 
 /** Escaped value, or the "Not stated" marker. */
+/**
+ * The estate page's Source row already has the label "Source", so a note
+ * that starts with "Source:" is shown without it (otherwise the row reads
+ * "Source: Source: ..."). The stored note is unchanged, and the map popup,
+ * which has no label, still prints the full note.
+ */
+function source_row_text($note): ?string {
+    $note = stated($note);
+    if ($note === null) return null;
+    return stated(preg_replace('/^Source:\s*/i', '', $note));
+}
+
 function value_or_not_stated($value): string {
     $value = stated($value);
     return $value === null ? '<span class="popup-no-contact">' . NOT_STATED . '</span>' : h($value);
@@ -216,7 +228,7 @@ function estate_page_html(array $row): string {
         }
     }
 
-    $sourceHtml = '<div class="popup-row estate-page-row"><span class="k">Source</span><span>' . value_or_not_stated($row['source_note'] ?? null) . '</span></div>';
+    $sourceHtml = '<div class="popup-row estate-page-row"><span class="k">Source</span><span>' . value_or_not_stated(source_row_text($row['source_note'] ?? null)) . '</span></div>';
     $mapLink = '/#estate=' . rawurlencode($id);
 
     $ld = [
