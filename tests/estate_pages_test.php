@@ -44,6 +44,25 @@ function page_meta(string $html): array {
     ];
 }
 
+/** Inner HTML of the estate page's parts (fact strip, details, source, contact panel, picture band), via DOM. */
+function estate_sections(string $html): array {
+    $doc = new DOMDocument();
+    @$doc->loadHTML('<?xml encoding="UTF-8">' . $html);
+    $xp = new DOMXPath($doc);
+    $inner = function (string $q) use ($xp, $doc): string {
+        $n = $xp->query($q)->item(0);
+        return $n ? $doc->saveHTML($n) : '';
+    };
+    return [
+        'strip' => $inner("//dl[@class='hd-est-strip']"),
+        'details' => $inner("//section[h2='Estate details']"),
+        'source' => $inner("//section[h2='Source and checks']"),
+        'contact' => $inner("//aside[contains(@class,'hd-est-aside')]"),
+        'pics' => $inner("//div[contains(@class,'hd-est-pics')]"),
+        'main' => $inner('//main'),
+    ];
+}
+
 $fullRow = [
     'id' => 'lagos-test-gardens',
     'name' => 'Test Gardens Estate',
@@ -93,8 +112,14 @@ test('page: shows the estate\'s existing data', function () use ($fullRow) {
 test('page: empty fields show "Not stated" and nothing is made up', function () use ($emptyRow) {
     $html = estate_page_html($emptyRow);
     $m = page_meta($html);
-    // unit types, scale, price, agency, contact name/phone/email/website, source
-    assert_same(9, substr_count(strstr($html, '<body'), 'Not stated'), 'Not stated count in the page body');
+    // details: unit types, scale, price, agency (4); contact name/phone/email/website (4); source (1);
+    // plus the fact strip at the top, which repeats unit types and scale (2) = 11
+    assert_same(11, substr_count(strstr($html, '<body'), 'Not stated'), 'Not stated count in the page body');
+    $sections = estate_sections($html);
+    assert_same(2, substr_count($sections['strip'], 'Not stated'), 'fact strip: unit types, scale');
+    assert_same(4, substr_count($sections['details'], 'Not stated'), 'details: unit types, scale, price, agency');
+    assert_same(4, substr_count($sections['contact'], 'Not stated'), 'contact: name, phone, email, website');
+    assert_same(1, substr_count($sections['source'], 'Not stated'), 'source');
     assert_contains('Price: Not stated.', $m['description']);
     assert_not_contains('₦', $html, 'no price invented');
     assert_not_contains('tel:', $html, 'no phone invented');
@@ -154,6 +179,150 @@ test('page: Source row does not repeat the "Source:" label; empty note shows "No
     $html = estate_page_html(array_merge($fullRow, ['source_note' => 'Source: <b>A & B</b>.']));
     assert_contains('&lt;b&gt;A &amp; B&lt;/b&gt;.', $html, 'note is still HTML-escaped');
     assert_not_contains('<b>A', $html);
+});
+
+// --- R4: estate page in the new design (Property mockup) ----------------
+
+test('R4 page: no old green title banner; the estate name is the only h1', function () use ($fullRow) {
+    $html = estate_page_html($fullRow);
+    assert_not_contains('<header class="site-header">', $html);
+    assert_not_contains('class="eyebrow"', $html);
+    assert_not_contains('Housedata.ng &middot; Estates', $html);
+    assert_not_contains('estate-page-card', $html);
+    assert_same(1, substr_count($html, '<h1'), 'one h1');
+    assert_contains('<h1>Test Gardens Estate</h1>', $html);
+    assert_contains('<p class="hd-est-place">Igbogbo &middot; Ikorodu &middot; Lagos</p>', $html);
+    assert_contains('<body class="ab-body hd-est">', $html);
+    assert_contains('<header class="hd-header">', $html, 'shared header kept');
+    assert_contains('<footer class="hd-footer">', $html, 'shared footer kept');
+});
+
+test('R4 page: "Estate" label with the status and type badges, on every estate', function () use ($fullRow, $emptyRow) {
+    foreach ([[$fullRow, 'completed', 'Completed', 'gov', 'Government'], [$emptyRow, 'announced', 'Announced', 'priv', 'Private'],
+              [array_merge($fullRow, ['status' => 'In Progress']), 'progress', 'In Progress', 'gov', 'Government']] as [$row, $cls, $status, $tcls, $type]) {
+        assert_contains('<p class="hd-est-labels"><span class="record-label">Estate</span><span class="popup-status status-' . $cls . '">' . $status
+            . '</span><span class="popup-type popup-type-' . $tcls . '">' . $type . '</span></p>', estate_page_html($row));
+    }
+});
+
+test('R4 page: fact strip has Status, Type, Unit types and Scale only, never the price', function () use ($fullRow) {
+    $s = estate_sections(estate_page_html($fullRow));
+    preg_match_all('#<dt>([^<]+)</dt>#', $s['strip'], $m);
+    assert_same(['Status', 'Type', 'Unit types', 'Scale'], $m[1]);
+    assert_contains('<dd>2 &amp; 3 bed flats</dd>', $s['strip']);
+    assert_contains('<dd>480 units</dd>', $s['strip']);
+    assert_not_contains('₦', $s['strip'], 'no price in large type at the top');
+    assert_contains('₦25M – ₦40M', $s['details'], 'price stays in the details list');
+});
+
+test('R4 page: details, source and contact rows keep every field and link', function () use ($fullRow) {
+    $s = estate_sections(estate_page_html($fullRow));
+    preg_match_all('#<span class="k">([^<]+)</span>#', $s['details'], $m);
+    assert_same(['Status', 'Type', 'Area', 'LGA', 'State', 'Unit types', 'Scale', 'Price', 'Agency'], $m[1]);
+    preg_match_all('#<span class="k">([^<]+)</span>#', $s['contact'], $m);
+    assert_same(['Name', 'Phone', 'Email', 'Website'], $m[1]);
+    assert_contains('<h2 id="hd-est-contact">Enquire</h2>', $s['contact']);
+    assert_contains('<a href="tel:07000000000">07000000000 / 08000000000</a>', $s['contact']);
+    assert_contains('<a href="mailto:info@example.gov.ng">info@example.gov.ng</a>', $s['contact']);
+    assert_contains('<a href="https://example.gov.ng" target="_blank" rel="noopener">example.gov.ng</a>', $s['contact']);
+    assert_contains('Compiled from the agency website.', $s['source']);
+});
+
+test('R4 page: the map link goes to /estates#estate=<id>, once', function () use ($fullRow) {
+    $html = estate_page_html($fullRow);
+    assert_contains('<a class="hd-est-back" href="/estates#estate=lagos-test-gardens">See this estate on the Housedata.ng map</a>', $html);
+    assert_same(1, substr_count($html, 'href="/estates#estate=lagos-test-gardens"'));
+});
+
+test('R4 page: no photo shows a decorative house drawing, no <img>', function () use ($fullRow, $emptyRow) {
+    foreach ([$fullRow, $emptyRow] as $row) {
+        $s = estate_sections(estate_page_html($row));
+        assert_contains('<svg class="hd-house', $s['pics']);
+        assert_contains('aria-hidden="true"', $s['pics']);
+        assert_not_contains('<img', $s['pics']);
+    }
+    // an unverified estate's stored photos are not shown either
+    $s = estate_sections(estate_page_html(array_merge($fullRow, ['verified_photo1_path' => '/uploads/verification/x/a.jpg'])));
+    assert_contains('<svg class="hd-house', $s['pics']);
+    assert_not_contains('<img', $s['pics']);
+});
+
+test('R4 page: drawing kind from unit_types, duplex when mixed or none; tone from the id', function () use ($fullRow) {
+    $cases = [
+        'Serviced plots' => 'land', 'Land' => 'land', '3-bed terrace' => 'terrace', 'Terraced houses' => 'terrace',
+        '2-bed bungalows' => 'bungalow', '2 & 3 bed flats' => 'block', 'Apartments' => 'block', '4-bed duplex' => 'duplex',
+        'Detached houses' => 'villa', 'Villas' => 'villa',
+        '2-bed flats, 3-bed bungalows' => 'duplex', 'Mixed' => 'duplex', 'Unconfirmed' => 'duplex',
+        'Not yet detailed publicly' => 'duplex', '' => 'duplex',
+    ];
+    foreach ($cases as $text => $kind) {
+        assert_same($kind, estate_drawing_kind(['unit_types' => $text]), var_export($text, true));
+    }
+    assert_same('duplex', estate_drawing_kind(['unit_types' => null]), 'null');
+    assert_contains('<svg class="hd-house hd-house-block"', estate_page_html($fullRow));
+    assert_contains('<svg class="hd-house hd-house-bungalow"', estate_page_html(array_merge($fullRow, ['unit_types' => '2-bed bungalows'])));
+    assert_true(in_array(estate_drawing_tone($fullRow), ['day', 'dusk', 'clear'], true));
+    assert_same(estate_drawing_tone($fullRow), estate_drawing_tone($fullRow), 'stable per id');
+    $tones = [];
+    foreach (range(1, 30) as $i) $tones[estate_drawing_tone(['id' => "estate-$i"])] = true;
+    assert_same(3, count($tones), 'all three tones are used across estates');
+});
+
+test('R4 page: a verified estate shows its verified photos in the picture band instead of the drawing', function () use ($fullRow) {
+    $verified = array_merge($fullRow, [
+        'verified' => 't', 'verified_at' => '2026-11-03 10:00:00+00',
+        'verification_method' => 'site_visit', 'verification_recorded_at' => '2026-11-03 10:00:00+00',
+        'verified_photo1_path' => '/uploads/verification/x/a.jpg', 'verified_photo2_path' => '/uploads/verification/x/b.jpg',
+        'verified_photo3_path' => 'https://elsewhere.example/c.jpg',
+    ]);
+    $s = estate_sections(estate_page_html($verified));
+    assert_not_contains('<svg', $s['pics'], 'no drawing when there is a photo');
+    assert_contains('<a href="/uploads/verification/x/a.jpg" target="_blank" rel="noopener"><img src="/uploads/verification/x/a.jpg" alt="Verified photo of Test Gardens Estate">', $s['pics']);
+    assert_contains('<img src="/uploads/verification/x/b.jpg" alt="Verified photo of Test Gardens Estate" loading="lazy">', $s['pics']);
+    assert_not_contains('elsewhere.example', estate_page_html($verified), 'only paths under /uploads/');
+    assert_contains('Verified — confirmed 3 Nov 2026', $s['source'], 'verified line in Source and checks');
+    assert_contains('Verified &mdash; confirmed 3 Nov 2026', estate_page_html($verified));
+    assert_contains('<span class="k">Checked</span><span class="v">site visit</span>', $s['source']);
+
+    // verified but no photo: the drawing
+    $s = estate_sections(estate_page_html(array_merge($verified, ['verified_photo1_path' => null, 'verified_photo2_path' => null, 'verified_photo3_path' => null])));
+    assert_contains('<svg class="hd-house', $s['pics']);
+});
+
+test('R4 page: canonical, robots, Open Graph and JSON-LD unchanged', function () use ($fullRow) {
+    $html = estate_page_html($fullRow);
+    foreach ([
+        '<link rel="canonical" href="https://housedata.ng/estate/lagos-test-gardens">',
+        '<meta name="robots" content="index, follow">',
+        '<meta name="theme-color" content="#073d27">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Housedata.ng">',
+        '<meta property="og:title" content="Test Gardens Estate, Igbogbo, Lagos — Housedata.ng">',
+        '<meta property="og:url" content="https://housedata.ng/estate/lagos-test-gardens">',
+        '<meta property="og:image" content="https://housedata.ng/assets/og-image.png">',
+        '<meta property="og:locale" content="en_NG">',
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Test Gardens Estate","url":"https://housedata.ng/estate/lagos-test-gardens","address":{"@type":"PostalAddress","addressLocality":"Igbogbo","addressRegion":"Lagos","addressCountry":"NG"}}</script>',
+        '<link rel="stylesheet" href="/styles.css?v=20260716">',
+        '<link rel="stylesheet" href="/redesign.css?v=' . REDESIGN_CSS_VERSION . '">',
+    ] as $s) assert_contains($s, $html);
+});
+
+test('R4 page: none of the mockup\'s sample features, check badges or dead links', function () use ($fullRow, $emptyRow) {
+    $verified = array_merge($fullRow, ['verified' => 't', 'verified_at' => '2026-11-03 10:00:00+00', 'verification_method' => 'phone_call',
+        'verified_photo1_path' => '/uploads/verification/x/a.jpg']);
+    foreach ([$fullRow, $emptyRow, $verified] as $row) {
+        $html = estate_page_html($row);
+        $main = estate_sections($html)['main'];
+        foreach (['<form', '<input', '<textarea', 'Ask the seller', 'Send enquiry', 'Save property', 'Report this listing',
+                  'monthly cost', 'Price history', 'Access road', '>Parking<', '>Garden<', '>House<', 'Sample', 'sample', '285,000,000',
+                  'What we checked', 'About the property', 'Title document', 'Seller identity', 'Right to sell', 'Land registry',
+                  'For sale', 'for sale', 'nearby', 'Back to results'] as $s) {
+            assert_not_contains($s, $main, $row['id']);
+        }
+        foreach (['href="/for-sale', 'href="/sell', 'href="/account', 'href="/verify', 'href="/property'] as $s) {
+            assert_not_contains($s, $html, $row['id']);
+        }
+    }
 });
 
 test('ids: only slug-shaped ids are accepted', function () {
@@ -402,8 +571,13 @@ test('estate page: private estate with no price shows "Not stated"', function ()
 test('estate page: estate with every optional field empty', function () {
     $r = get('/estate/oyo-bare-estate');
     assert_same(200, $r['status']);
-    assert_same(9, substr_count(strstr($r['body'], '<body'), 'Not stated'), 'Not stated count in the page body');
+    // 9 fields not stated, plus unit types and scale repeated in the fact strip
+    assert_same(11, substr_count(strstr($r['body'], '<body'), 'Not stated'), 'Not stated count in the page body');
     assert_not_contains('Verified', $r['body']);
+    assert_contains('<span class="record-label">Estate</span>', $r['body']);
+    assert_contains('<svg class="hd-house hd-house-duplex"', $r['body'], 'no unit types: the duplex drawing');
+    assert_not_contains('<img', $r['body']);
+    assert_not_contains('<header class="site-header">', $r['body']);
 });
 
 test('estate page: unknown, inactive and malformed ids return 404', function () {
@@ -512,6 +686,12 @@ test('estate page: verified estate shows the recorded check', function () use ($
     $r = get('/estate/lagos-gov-estate');
     assert_contains('Verified &mdash; confirmed 1 Oct 2026', $r['body']);
     assert_contains('site visit', $r['body']);
+    assert_contains('<svg class="hd-house', $r['body'], 'verified, but no photo: still the drawing');
+
+    $pdo->exec("UPDATE estates SET verified_photo1_path = '/uploads/verification/t/1.jpg' WHERE id = 'lagos-gov-estate'");
+    $r = get('/estate/lagos-gov-estate');
+    assert_contains('<img src="/uploads/verification/t/1.jpg" alt="Verified photo of Gov Estate">', $r['body']);
+    assert_not_contains('<svg class="hd-house', $r['body'], 'photo replaces the drawing');
 });
 
 test_summary();

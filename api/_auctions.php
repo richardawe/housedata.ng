@@ -18,6 +18,7 @@
  *     are replaced with "[name removed]" in everything a public page shows.
  */
 require_once __DIR__ . '/_pages.php';
+require_once __DIR__ . '/_house_drawings.php';
 
 const LAGOS_TZ = 'Africa/Lagos';
 const RESULT_NOT_PUBLISHED = 'Result not published';
@@ -594,17 +595,14 @@ function auction_result_html(array $lot, string $eff): string {
 }
 
 // ---------------------------------------------------------------------
-// House drawings (from the House mockup), shown when a lot has no photo
+// House drawings (from the House mockup), shown when a lot has no photo.
+// The tones and auction_house_svg() live in _house_drawings.php, shared
+// with the estate pages.
 // ---------------------------------------------------------------------
 
 const AUCTION_DRAWING_FOR_TYPE = [
     'land' => 'land', 'terraced_house' => 'terrace', 'bungalow' => 'bungalow', 'flat' => 'block',
     'duplex' => 'duplex', 'detached_house' => 'villa', 'semi_detached_house' => 'villa',
-];
-const AUCTION_DRAWING_TONES = [
-    'day' => ['sky' => '#cfe6ec', 'sun' => '#fff3c4', 'far' => '#a9cbb4', 'wall' => '#fbf6ea', 'shade' => '#e6dbc4'],
-    'dusk' => ['sky' => '#ffd9a8', 'sun' => '#ff9b54', 'far' => '#d9a77c', 'wall' => '#fff4e2', 'shade' => '#ecc9a0'],
-    'clear' => ['sky' => '#a9d3e6', 'sun' => '#ffe08a', 'far' => '#7fb39a', 'wall' => '#ffffff', 'shade' => '#dbe4e4'],
 ];
 
 /** Drawing kind from the stored property type; anything else (commercial, mixed use, other, not stated) gets the duplex. */
@@ -617,22 +615,6 @@ function auction_drawing_tone(array $lot): string {
     $n = (string) ($lot['lot_number'] ?? '');
     $i = ctype_digit($n) ? (int) $n : crc32($n);
     return array_keys(AUCTION_DRAWING_TONES)[abs($i) % 3];
-}
-
-/** The inline SVG drawing. Decorative: hidden from screen readers, so nobody takes it for a photo. */
-function auction_house_svg(string $kind, string $tone): string {
-    $shapes = [
-        'duplex' => '<circle cx="330" cy="58" r="24" fill="{sun}"/><path d="M0 176c50-30 96-22 140-8s90-26 150-14 80 6 110 0v106H0z" fill="{far}"/><rect y="212" width="400" height="48" fill="#c98a5e"/><path d="M0 232h400v28H0z" fill="#b4734a"/><path d="M66 214c-2-40 0-74 6-104l6 1c-4 32-5 66-3 103z" fill="#7a5a3c"/><path d="M74 110c-22-14-40-8-50 10 18-8 34-8 50-6-14 6-24 18-24 34 8-16 16-24 27-30 4 14 14 24 30 28-8-12-14-20-22-32 14-2 26 4 36 16-4-22-22-34-44-24 4-10 12-16 24-18-14-6-26 2-27 22z" fill="#1f6b45"/><rect x="118" y="92" width="196" height="122" fill="{wall}"/><path d="M250 92h64v122h-64z" fill="{shade}"/><path d="M104 82h224v13H104z" fill="#26332d"/><path d="M118 95h196v7H118z" fill="#00000022"/><rect x="132" y="108" width="62" height="38" fill="#26414a"/><path d="M132 108h62l-40 38h-22z" fill="#47707c"/><rect x="264" y="110" width="34" height="34" fill="#26414a"/><path d="M264 110h34l-24 34h-10z" fill="#3d626d"/><path d="M112 150h144v9H112z" fill="#26332d"/><path d="M124 136h78v14h-78z" fill="#ffffff66"/><path d="M124 135h78v2h-78z" fill="#26332d"/><rect x="132" y="168" width="44" height="46" fill="#26414a"/><path d="M132 168h44l-30 46h-14z" fill="#47707c"/><rect x="196" y="166" width="30" height="48" fill="#8a4b26"/><circle cx="220" cy="191" r="2" fill="#ffc83d"/><rect x="258" y="170" width="50" height="44" fill="#26332d"/><path d="M258 178h50M258 187h50M258 196h50M258 205h50" stroke="#46564e" stroke-width="1.5"/><path d="M318 214c-4-16 6-28 18-26 6-12 26-10 28 4 14 0 18 14 12 22z" fill="#1f6b45"/><path d="M340 214c0-10 8-18 18-16 12-2 20 8 18 16z" fill="#175438"/><path d="M0 214h400v4H0z" fill="#00000018"/>',
-        'terrace' => '<circle cx="62" cy="60" r="22" fill="{sun}"/><path d="M0 170c70-24 130-10 200-14s140-16 200 0v104H0z" fill="{far}"/><rect y="212" width="400" height="48" fill="#a9b0a9"/><path d="M0 232h400v28H0z" fill="#8f9891"/><path d="M20 246h50M110 246h50M200 246h50M290 246h50" stroke="#ffffff" stroke-width="3"/><rect x="34" y="96" width="110" height="118" fill="{wall}"/><rect x="144" y="84" width="110" height="130" fill="{shade}"/><rect x="254" y="96" width="112" height="118" fill="{wall}"/><path d="M28 86h118v12H28zM140 74h118v12H140zM252 86h120v12H252z" fill="#6e2a16"/><path d="M50 112h34v32H50zM98 112h30v32H98zM160 102h34v36h-34zM208 102h30v36h-30zM270 112h34v32h-34zM318 112h32v32h-32z" fill="#26414a"/><path d="M50 112h34l-22 32H50zM160 102h34l-24 36h-10zM270 112h34l-22 32h-12z" fill="#47707c"/><path d="M34 154h110v6H34zM144 148h110v6H144zM254 154h112v6H254z" fill="#00000026"/><path d="M54 168h26v46H54zM164 164h26v50h-26zM274 168h26v46h-26z" fill="#8a4b26"/><path d="M94 172h40v42H94zM204 168h40v46h-40zM314 172h40v42h-40z" fill="#26332d"/><path d="M0 214c6-20 28-20 32 0zM368 214c4-18 28-18 32 0z" fill="#1f6b45"/>',
-        'bungalow' => '<circle cx="318" cy="66" r="26" fill="{sun}"/><path d="M0 168c60-34 110-24 170-10s150-34 230-6v108H0z" fill="{far}"/><rect y="210" width="400" height="50" fill="#8fae6a"/><path d="M0 232h400v28H0z" fill="#779a55"/><path d="M176 212h44l34 48h-106z" fill="#e0c49c"/><rect x="74" y="142" width="250" height="70" fill="{wall}"/><path d="M230 142h94v70h-94z" fill="{shade}"/><path d="M56 146 112 90h176l56 56z" fill="#a33d1c"/><path d="M230 90h58l56 56H230z" fill="#842f14"/><path d="M74 146h250v7H74z" fill="#00000022"/><rect x="96" y="164" width="48" height="30" fill="#26414a"/><path d="M96 164h48l-28 30H96z" fill="#47707c"/><rect x="184" y="160" width="28" height="52" fill="#6b3a1e"/><rect x="250" y="164" width="50" height="30" fill="#26414a"/><path d="M275 164v30M120 164v30" stroke="#ffffff" stroke-width="2"/><path d="M340 212c-8-34 8-62 24-62s30 28 20 62z" fill="#1f6b45"/><path d="M364 150c16 0 30 28 20 62h-18z" fill="#175438"/><path d="M20 212c-4-18 8-30 20-26 12-4 24 10 18 26z" fill="#1f6b45"/>',
-        'block' => '<circle cx="70" cy="70" r="24" fill="{sun}"/><path d="M20 120h50v100H20zM340 96h44v124h-44zM300 134h30v86h-30z" fill="{far}"/><rect y="214" width="400" height="46" fill="#a9b0a9"/><path d="M0 234h400v26H0z" fill="#8f9891"/><rect x="112" y="40" width="130" height="176" fill="{wall}"/><rect x="242" y="40" width="52" height="176" fill="{shade}"/><path d="M104 32h198v11H104z" fill="#26332d"/><path d="M126 58h40v22h-40zM184 58h40v22h-40zM126 98h40v22h-40zM184 98h40v22h-40zM126 138h40v22h-40zM184 138h40v22h-40zM256 58h24v22h-24zM256 98h24v22h-24zM256 138h24v22h-24z" fill="#26414a"/><path d="M126 58h40l-24 22h-16zM184 98h40l-24 22h-16zM126 138h40l-24 22h-16z" fill="#47707c"/><path d="M120 82h110v7H120zM120 122h110v7H120zM120 162h110v7H120z" fill="#0b5d3b"/><rect x="158" y="180" width="38" height="36" fill="#26414a"/><path d="M150 174h54v7h-54z" fill="#26332d"/><path d="M58 216c-6-26 6-44 20-44s28 18 20 44zM308 216c-4-20 6-32 18-32s22 12 18 32z" fill="#1f6b45"/>',
-        'land' => '<circle cx="300" cy="62" r="26" fill="{sun}"/><path d="M0 150c60-30 120-26 190-10s140-24 210-4v124H0z" fill="{far}"/><path d="M0 158c100-12 260-10 400 0v102H0z" fill="#8fae6a"/><path d="M0 214c120-14 280-10 400 4v42H0z" fill="#779a55"/><path d="M112 168h176l60 68H52z" fill="#c98a5e"/><path d="M112 168h176l60 68H52z" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="9 7"/><path d="M108 146h8v26h-8zM284 146h8v26h-8zM46 208h10v32H46zM344 208h10v32h-10z" fill="#ffffff"/><path d="M108 146h8v8h-8zM284 146h8v8h-8zM46 208h10v9H46zM344 208h10v9h-10z" fill="#b93a16"/><path d="M12 168c-4-30 8-50 20-50s28 20 20 50zM352 160c-4-26 8-44 20-44s26 18 20 44z" fill="#1f6b45"/>',
-        'villa' => '<circle cx="336" cy="58" r="22" fill="{sun}"/><path d="M0 160c70-40 130-26 190-12s140-30 210-4v116H0z" fill="{far}"/><rect x="88" y="98" width="224" height="114" fill="{wall}"/><path d="M236 98h76v114h-76z" fill="{shade}"/><path d="M72 102 122 54h156l50 48z" fill="#7b3420"/><path d="M236 54h42l50 48h-92z" fill="#622614"/><path d="M158 102l42-32 42 32z" fill="#f6efe2"/><path d="M164 102h10v90h-10zM226 102h10v90h-10z" fill="#ffffff"/><path d="M104 116h40v28h-40zM184 116h32v28h-32zM256 116h38v28h-38z" fill="#26414a"/><path d="M104 116h40l-24 28h-16zM184 116h32l-20 28h-12z" fill="#47707c"/><path d="M0 184h150v32H0zM252 184h148v32H252z" fill="#e6dcc8"/><path d="M0 180h150v6H0zM252 180h148v6H252z" fill="#bfae8f"/><path d="M150 176h8v40h-8zM244 176h8v40h-8z" fill="#8d7c5f"/><path d="M160 184v32M170 184v32M180 184v32M190 184v32M201 184v32M212 184v32M222 184v32M233 184v32M158 190h86" stroke="#26332d" stroke-width="3"/><rect y="214" width="400" height="46" fill="#c98a5e"/><path d="M0 234h400v26H0z" fill="#b4734a"/><path d="M22 182c-6-28 6-46 20-46s28 18 20 46zM350 182c-6-28 4-42 18-42s26 14 20 42z" fill="#1f6b45"/>',
-    ];
-    $kind = isset($shapes[$kind]) ? $kind : 'duplex';
-    $t = AUCTION_DRAWING_TONES[$tone] ?? AUCTION_DRAWING_TONES['day'];
-    $body = strtr($shapes[$kind], ['{sun}' => $t['sun'], '{far}' => $t['far'], '{wall}' => $t['wall'], '{shade}' => $t['shade']]);
-    return '<svg class="hd-house hd-house-' . $kind . '" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" style="background:' . $t['sky'] . '">' . $body . '</svg>';
 }
 
 /** The lot's public photo if one exists (it wins), otherwise its house drawing. */
