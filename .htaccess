@@ -17,6 +17,24 @@ Options -Indexes
 #   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # </IfModule>
 
+# Pages (rebuild Phase 1). Keep in step with scripts/dev-router.php,
+# which copies these rules for local preview with PHP's built-in server.
+#   /?estate=<id>   old map links → estate.php decides: 301 to
+#                   /estate/<id> for an active estate, otherwise the
+#                   homepage exactly as before.
+#   /estate/<id>    server-rendered estate page (404 if unknown/inactive).
+#   /sitemap.xml    generated from the database by sitemap.php. The static
+#                   sitemap.xml file stays as the fallback if mod_rewrite
+#                   is ever unavailable.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{QUERY_STRING} (^|&)estate=([^&]*)
+  RewriteRule ^(index\.html)?$ estate.php?legacy=1&id=%2 [L]
+  RewriteRule ^estate/([A-Za-z0-9_-]{1,80})/?$ estate.php?id=$1 [L]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
 # Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
