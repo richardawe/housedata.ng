@@ -212,6 +212,7 @@
       '<div class="popup-row"><span class="k">Unit types</span><span>' + esc(estate.unitTypes) + "</span></div>" +
       unitsLine +
       priceLine +
+      '<div class="popup-links"><a href="/estate/' + encodeURIComponent(estate.id) + '">Full estate page &rarr;</a></div>' +
       '<div class="popup-enquire">' +
       '<div class="popup-enquire-label">Enquire</div>' +
       '<div class="popup-enquire-agency">' + esc(estate.enquiryContact.name) + "</div>" +
@@ -982,7 +983,14 @@
     initLeadForm();
     render();
 
+    // "/#estate=<id>" comes from the estate page's "See this estate on the
+    // map" link (old "/?estate=<id>" links now 301 to /estate/<id> on the
+    // server, but are still honoured here if they ever reach the page).
+    var hashMatch = window.location.hash.match(/^#estate=([^&]+)/);
     var deepLinkId = new URLSearchParams(window.location.search).get("estate");
+    if (hashMatch) {
+      try { deepLinkId = decodeURIComponent(hashMatch[1]); } catch (e) {}
+    }
     if (deepLinkId && markers[deepLinkId]) {
       selectEstate(deepLinkId, true);
     }
