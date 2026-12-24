@@ -1,15 +1,18 @@
 <?php
 /**
- * Source-notes cleanup tests (migration 0008).
+ * Source-notes cleanup tests (migrations 0008 and 0009).
  *
  * Part 1 (no database): data.js holds 328 cleaned seed notes with no
  * internal wording or listing-portal names, and they match the
- * before-and-after list in db/source_notes_cleanup_0008.md.
+ * before-and-after lists in db/source_notes_cleanup_0008.md and
+ * db/source_notes_followup_0009.md (four notes reworded by 0009). The 20
+ * infrastructure notes in infrastructure.js carry no internal wording.
  *
  * Part 2 spins up a throwaway local Postgres cluster and PHP's built-in
  * web server in a temp folder (same approach as estate_pages_test.php; no
  * live database or setting is touched). It applies 0008 to the 328 seed
- * rows, checks the rollback restores the originals and the schema, and
+ * rows, checks the rollback restores the originals and the schema, applies
+ * 0009 and checks its rollback puts the 0008 text back, and
  * checks source_note_internal never reaches the API, the estate pages or
  * the sitemap. Part 2 skips itself if no local Postgres binaries are found.
  *
@@ -20,6 +23,8 @@ require __DIR__ . '/_harness.php';
 $repo = realpath(__DIR__ . '/..');
 $m0008 = "$repo/db/migrations/0008_clean_estate_source_notes.sql";
 $rb0008 = "$repo/db/rollback/0008_clean_estate_source_notes_rollback.sql";
+$m0009 = "$repo/db/migrations/0009_reword_four_source_notes.sql";
+$rb0009 = "$repo/db/rollback/0009_reword_four_source_notes_rollback.sql";
 
 /** Words that must never appear in a public source note. */
 const INTERNAL_WORDING = '/verify before publishing|verify directly|lower-confidence|weakest|low confidence|cross-verified|treat as|'
@@ -37,10 +42,10 @@ function data_js_notes(string $repo): array {
     return $notes;
 }
 
-/** id => [before, after], read from the before-and-after list. */
-function before_after(string $repo): array {
+/** id => [before, after], read from a before-and-after list. */
+function before_after(string $repo, string $file = 'source_notes_cleanup_0008.md'): array {
     $rows = [];
-    foreach (file("$repo/db/source_notes_cleanup_0008.md", FILE_IGNORE_NEW_LINES) as $line) {
+    foreach (file("$repo/db/$file", FILE_IGNORE_NEW_LINES) as $line) {
         if (preg_match('/^\| \d+ \| `([^`]+)` \| (.*) \| (.*) \|$/', $line, $m)) {
             $rows[$m[1]] = [str_replace('\\|', '|', $m[2]), str_replace('\\|', '|', $m[3])];
         }
@@ -50,6 +55,32 @@ function before_after(string $repo): array {
 
 $notes = data_js_notes($repo);
 $pairs = before_after($repo);
+$pairs0009 = before_after($repo, 'source_notes_followup_0009.md');
+
+/** The four notes reworded by 0009: id => [0008 text, 0009 text]. */
+const REWORDED_0009 = [
+    'kebbi-fha-pilot-500' => [
+        'Governor pledged compensation to landowners for this FHA pilot; land allocation still in progress as of sourcing. Source: state government reporting.',
+        'Governor pledged compensation to landowners for this FHA pilot; land allocation still in progress. Source: state government reporting.',
+    ],
+    'ebonyi-centenary-city' => [
+        'Ground-breaking slated for early 2026 per state officials — not yet under construction as of sourcing. Source: public property listings.',
+        'Ground-breaking slated for early 2026 per state officials; not yet under construction. Source: public property listings.',
+    ],
+    'ed-nhp-egba-junction' => [
+        'Commissioned Apr 21, 2022; no confirmed proper estate name in sourcing. Source: FMINO.',
+        'Commissioned Apr 21, 2022; estate name not confirmed. Source: FMINO.',
+    ],
+    'pv-palmgrove-bayelsa' => [
+        'Listing describes it as a "government-approved" layout; this likely means gazetted, not state-run. Source: public property listings.',
+        'Listing describes it as a "government-approved" layout. Source: public property listings.',
+    ],
+];
+
+/** The estate page shows the note after a "Source" label, without the note's own leading "Source:". */
+function expected_source_row(string $note): string {
+    return preg_replace('/^Source:\s*/i', '', $note);
+}
 
 // ---------------------------------------------------------------------
 // Part 1: data.js and the before-and-after list (no database)
@@ -71,23 +102,64 @@ test('data.js: portal-only notes say "public property listings", unsourced notes
     assert_same('Partnership signed 2025; 80-hectare site. Source: Guardian Nigeria.', $notes['rv-ph-airportcity'], 'non-portal source kept');
 });
 
-test('before-and-after list: covers all 328 estates and matches data.js', function () use ($notes, $pairs) {
+test('before-and-after lists: cover all 328 estates and match data.js (0009 text for its four)', function () use ($notes, $pairs, $pairs0009) {
     assert_same(328, count($pairs));
+    assert_same(REWORDED_0009, $pairs0009, '0009 list');
     foreach ($notes as $id => $note) {
         assert_true(isset($pairs[$id]), "$id missing from the list");
-        assert_same($note, $pairs[$id][1], "$id after-text");
+        if (isset($pairs0009[$id])) {
+            assert_same($pairs[$id][1], $pairs0009[$id][0], "$id 0009 before-text is the 0008 after-text");
+            assert_same($note, $pairs0009[$id][1], "$id 0009 after-text");
+        } else {
+            assert_same($note, $pairs[$id][1], "$id after-text");
+        }
     }
     $internal = count(array_filter($pairs, fn ($p) => stripos($p[0], 'verify before publishing') !== false));
     assert_same(324, $internal, 'originals ending "verify before publishing"');
 });
 
-test('migration 0008: sets exactly the data.js notes, seed rows only', function () use ($m0008, $notes) {
+test('migration 0008: sets exactly the listed notes, seed rows only', function () use ($m0008, $pairs) {
     $sql = file_get_contents($m0008);
-    foreach ($notes as $id => $note) {
+    foreach (array_map(fn ($p) => $p[1], $pairs) as $id => $note) {
         $needle = "('" . str_replace("'", "''", $id) . "', '" . str_replace("'", "''", $note) . "')";
         assert_true(strpos($sql, $needle) !== false, "migration value for $id");
     }
     assert_true(strpos($sql, "e.source = 'seed'") !== false, 'limited to seed rows');
+});
+
+test('data.js: the four notes reworded by 0009 read as approved', function () use ($notes) {
+    foreach (REWORDED_0009 as $id => [$old, $new]) assert_same($new, $notes[$id], $id);
+    foreach ($notes as $id => $note) {
+        assert_true(!preg_match('/as of sourcing|in sourcing|this likely means/i', $note), "$id still sounds internal");
+    }
+});
+
+test('migration 0009 and rollback: only the four ids, seed rows only, 0008 text in the rollback', function () use ($m0009, $rb0009) {
+    $quote = fn ($s) => str_replace("'", "''", $s);
+    foreach ([$m0009 => 1, $rb0009 => 0] as $file => $which) {
+        $sql = file_get_contents($file);
+        preg_match_all("/^  \\('([^']+)', '/m", $sql, $m);
+        assert_same(array_keys(REWORDED_0009), $m[1], basename($file) . ' ids');
+        foreach (REWORDED_0009 as $id => $texts) {
+            assert_true(strpos($sql, "('$id', '" . $quote($texts[$which]) . "')") !== false, basename($file) . " value for $id");
+        }
+        assert_true(strpos($sql, "e.source = 'seed'") !== false, basename($file) . ' limited to seed rows');
+        $code = preg_replace('/^--.*$/m', '', $sql);
+        assert_true(stripos($code, 'source_note_internal') === false, basename($file) . ' leaves source_note_internal alone');
+        assert_same(1, preg_match_all('/\bSET\s+source_note\s*=\s*v\.note\b/i', $code), basename($file) . ' sets only source_note');
+    }
+});
+
+test('infrastructure.js: 20 notes keep their sources, no internal wording, each ends with a full stop', function () use ($repo) {
+    preg_match_all('/^    sourceNote: (".*")$/m', file_get_contents("$repo/infrastructure.js"), $m);
+    $infra = array_map('json_decode', $m[1]);
+    assert_same(20, count($infra), 'infrastructure notes');
+    foreach ($infra as $note) {
+        assert_true(!preg_match(INTERNAL_WORDING, $note, $w), "internal wording in \"$note\": " . ($w[0] ?? ''));
+        assert_true(preg_match('/(^|\. )Source: [^ ].*[^.]\.$/', $note) === 1, "\"$note\" names a source and ends with one full stop");
+    }
+    assert_same('Source: Wikivoyage, Rail Journal.', $infra[0]);
+    assert_true(in_array('Route is a straight-line approximation between named coastal towns, not a confirmed alignment. Source: Wikipedia, Construction Review Online.', $infra, true), 'factual caveat kept');
 });
 
 // ---------------------------------------------------------------------
@@ -222,7 +294,49 @@ test('rollback 0008: original notes back, column gone, schema as before', functi
     assert_same(327, (int) $pdo->query('SELECT count(*) FROM estates WHERE source_note_internal IS NOT NULL')->fetchColumn());
 });
 
-// --- public output through a real web server, with 0008 applied --------
+test('migration 0009: rewords the four seed notes only; source_note_internal untouched', function () use ($pdo, $psql, $m0009) {
+    // One of the four stored as a developer submission must be left alone.
+    $pdo->exec("UPDATE estates SET source = 'developer_submission' WHERE id = 'ed-nhp-egba-junction'");
+    $before = $pdo->query('SELECT id, source_note, source_note_internal, source FROM estates')->fetchAll(PDO::FETCH_UNIQUE);
+    run("$psql -d hd -f " . escapeshellarg($m0009));
+    $after = $pdo->query('SELECT id, source_note, source_note_internal, source FROM estates')->fetchAll(PDO::FETCH_UNIQUE);
+    $changed = [];
+    foreach ($after as $id => $r) {
+        assert_same($before[$id]['source_note_internal'], $r['source_note_internal'], "$id internal note");
+        if ($r['source_note'] !== $before[$id]['source_note']) $changed[] = $id;
+    }
+    sort($changed);
+    assert_same(['ebonyi-centenary-city', 'kebbi-fha-pilot-500', 'pv-palmgrove-bayelsa'], $changed, 'rows changed');
+    foreach (['ebonyi-centenary-city', 'kebbi-fha-pilot-500', 'pv-palmgrove-bayelsa'] as $id) {
+        assert_same(REWORDED_0009[$id][1], $after[$id]['source_note'], $id);
+    }
+    assert_same(REWORDED_0009['ed-nhp-egba-junction'][0], $after['ed-nhp-egba-junction']['source_note'], 'non-seed row untouched');
+    // Back to seed, and apply again: all four now reworded.
+    $pdo->exec("UPDATE estates SET source = 'seed' WHERE id = 'ed-nhp-egba-junction'");
+    run("$psql -d hd -f " . escapeshellarg($m0009));
+    $rows = $pdo->query('SELECT id, source_note FROM estates')->fetchAll(PDO::FETCH_KEY_PAIR);
+    foreach (REWORDED_0009 as $id => [$old, $new]) assert_same($new, $rows[$id], "$id after 0009");
+});
+
+test('rollback 0009: the 0008 text is back for the four, nothing else changes; 0009 can be re-applied', function () use ($pdo, $psql, $m0009, $rb0009, $pairs) {
+    $before = $pdo->query('SELECT id, source_note, source_note_internal FROM estates')->fetchAll(PDO::FETCH_UNIQUE);
+    run("$psql -d hd -f " . escapeshellarg($rb0009));
+    $after = $pdo->query('SELECT id, source_note, source_note_internal FROM estates')->fetchAll(PDO::FETCH_UNIQUE);
+    foreach ($after as $id => $r) {
+        assert_same($before[$id]['source_note_internal'], $r['source_note_internal'], "$id internal note");
+        if (isset(REWORDED_0009[$id])) {
+            assert_same(REWORDED_0009[$id][0], $r['source_note'], "$id back to 0008 text");
+            assert_same($pairs[$id][1], $r['source_note'], "$id matches the 0008 list");
+        } else {
+            assert_same($before[$id]['source_note'], $r['source_note'], "$id untouched");
+        }
+    }
+    run("$psql -d hd -f " . escapeshellarg($m0009));
+    $rows = $pdo->query('SELECT id, source_note FROM estates')->fetchAll(PDO::FETCH_KEY_PAIR);
+    foreach (REWORDED_0009 as $id => [$old, $new]) assert_same($new, $rows[$id], "$id after re-applying 0009");
+});
+
+// --- public output through a real web server, with 0008 and 0009 applied --
 
 $site = "$tmp/site";
 mkdir("$site/api", 0777, true);
@@ -290,11 +404,15 @@ test('api/estates.php: no source_note_internal and no internal wording for seed 
     assert_true(stripos($single['body'], 'verify') === false && stripos($single['body'], 'internal') === false, 'single-estate output');
 });
 
-test('estate pages: Source row reads cleanly (Malkohi, portal-only, no-"Source:" note)', function () use ($notes) {
-    foreach (['adamawa-malkohi-estate', 'lagos-millennium-i', 'og-prince-court-kobape', 'ed-golf-mews'] as $id) {
+test('estate pages: Source row reads cleanly, no "Source: Source:" (incl. the four 0009 notes)', function () use ($notes) {
+    $ids = array_merge(['adamawa-malkohi-estate', 'lagos-millennium-i', 'pv-newtown-wudil', 'og-prince-court-kobape', 'ed-golf-mews'], array_keys(REWORDED_0009));
+    assert_same('public property listings.', expected_source_row($notes['lagos-millennium-i']));
+    assert_same('not stated.', expected_source_row($notes['pv-newtown-wudil']));
+    foreach ($ids as $id) {
         $r = get("/estate/$id");
         assert_same(200, $r['status'], $id);
-        assert_same($notes[$id], source_row($r['body']), "$id Source row");
+        assert_same(expected_source_row($notes[$id]), source_row($r['body']), "$id Source row");
+        assert_true(!preg_match('#>Source</span><span>Source:#i', $r['body']), "$id doubled label");
         assert_true(!preg_match(INTERNAL_WORDING, $r['body'], $m), "$id page has internal wording: " . ($m[0] ?? ''));
         assert_true(stripos($r['body'], 'source_note_internal') === false, $id);
     }
