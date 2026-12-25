@@ -632,6 +632,25 @@ test('R2 routes: /estates/ 301s to /estates, /index.html 301s to /, /?signin=1 3
     assert_contains('id="modal-login"', $r['body']);
 });
 
+test('R5 route: /?login=error 302s to /estates?login=error (no-store), which serves the map with its sign-in dialog', function () {
+    $r = get('/?login=error');
+    assert_same(302, $r['status']);
+    assert_same('/estates?login=error', $r['headers']['location'] ?? null);
+    assert_same('no-store', $r['headers']['cache-control'] ?? null);
+    $r = get('/?signin=1');
+    assert_same('/estates?signin=1', $r['headers']['location'] ?? null, '/?signin=1 unchanged');
+    assert_same('no-store', $r['headers']['cache-control'] ?? null);
+    $r = get('/?login=other');
+    assert_same(200, $r['status'], 'only login=error redirects');
+    assert_contains('<h1>Homes, land and auctions across Nigeria</h1>', $r['body']);
+    $r = get('/estates?login=error');
+    assert_same(200, $r['status']);
+    assert_contains('<body class="hd-map">', $r['body']);
+    assert_contains('id="modal-login"', $r['body']);
+    assert_contains('id="login-status"', $r['body']);
+    assert_not_contains('<header class="site-header">', $r['body']);
+});
+
 test('R2 homepage at /: the new design with real estate counts, not the map', function () {
     $r = get('/');
     assert_same(200, $r['status']);

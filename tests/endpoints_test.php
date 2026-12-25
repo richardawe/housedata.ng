@@ -254,6 +254,24 @@ test('signin: completing the link creates the account and signs in', function ()
     http('POST', '/api/auth.php?action=logout');
 });
 
+test('signin (R5): a used, unknown or missing link token redirects to /estates?login=error, not the homepage', function () {
+    global $webPort;
+    $location = function (string $path) use ($webPort): array {
+        $ch = curl_init("http://127.0.0.1:$webPort$path");
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HEADER => true, CURLOPT_FOLLOWLOCATION => false,
+                                CURLOPT_HTTPHEADER => ['X-Test-IP: 198.51.100.1'], CURLOPT_TIMEOUT => 20]);
+        $raw = (string) curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        return [$status, preg_match('/^Location:\s*(\S+)/mi', $raw, $m) ? $m[1] : null];
+    };
+    preg_match('/token=([0-9a-f]{64})/', mails()[0]['body'] ?? '', $m);
+    assert_true(isset($m[1]), 'the link completed above');
+    assert_same([302, '/estates?login=error'], $location('/api/auth.php?action=verify&token=' . $m[1]), 'already used');
+    assert_same([302, '/estates?login=error'], $location('/api/auth.php?action=verify&token=' . str_repeat('0', 64)), 'unknown');
+    assert_same([302, '/estates?login=error'], $location('/api/auth.php?action=verify'), 'missing');
+});
+
 test('signin: second POST for the same address (new IP, any case) sends nothing', function () {
     assert_same(NEUTRAL, signin('new.person@EXAMPLE.com', 'good', '203.0.113.77')['body']);
     assert_same(1, count(mails()), 'still only the first email');

@@ -1,14 +1,14 @@
 /*
- * Housedata.ng redesign, jobs R1 to R3: design tokens plus the shared top
+ * Housedata.ng redesign, jobs R1 to R5: design tokens plus the shared top
  * navigation bar (.hd-header) and footer (.hd-footer), taken from the
- * SiteHeader / SiteFooter / Main mockups, and (R3) the auction list and
- * lot pages from the Auctions / Lot / PhoneLot mockups.
+ * SiteHeader / SiteFooter / Main mockups, (R3) the auction list and lot
+ * pages from the Auctions / Lot / PhoneLot mockups, (R4) the estate pages
+ * and (R5) the estate map at /estates.
  *
  * Loaded after styles.css. Everything here is scoped to .hd-header,
  * .hd-footer, .hd-screen, .hd-home (the new homepage, which loads no
- * styles.css) and .hd-auc (the auction pages) so nothing inside the
- * other pages changes;
- * later jobs (R2 to R5) restyle the pages themselves using the tokens.
+ * styles.css), .hd-auc (the auction pages), .hd-est (the estate pages)
+ * and .hd-map (the estate map) so nothing inside the other pages changes.
  * Self-contained on purpose: 404.html loads this file without styles.css.
  */
 
@@ -844,4 +844,699 @@
   .hd-est-fact .k { flex-basis: 100%; }
   .hd-est-aside { padding: 20px; }
   .hd-est-aside .hd-est-fact .k { flex-basis: 100%; }
+}
+
+/* ---------------------------- estate map (R5, /estates, from the Search / PhoneSearch / Estates mockups) ---------------------------- */
+
+/* Scoped to body.hd-map (estates.html). styles.css still loads first and
+   still lays the page out (full-height column, sheets, list/map switch), so
+   only the look changes here. The real Leaflet map, its markers and every
+   control stay; the mockups' drawn maps and sample listings are not used. */
+.hd-map {
+  font-family: var(--hd-font);
+  color: var(--hd-ink);
+  background: var(--hd-white);
+}
+
+.hd-map :focus-visible { outline: 3px solid var(--hd-yellow); outline-offset: 2px; }
+.hd-map .search-input:focus,
+.hd-map .calc-field input:focus,
+.hd-map .calc-field select:focus { outline: none; }
+.hd-map .search-input:focus-visible,
+.hd-map .calc-field input:focus-visible,
+.hd-map .calc-field select:focus-visible { outline: 3px solid var(--hd-yellow); outline-offset: 2px; }
+
+.hd-map button,
+.hd-map input,
+.hd-map select { font-family: var(--hd-font); }
+
+/* Title strip and search row: one white block under the shared header. On
+   a wide screen the title sits left of the search box; on a phone they stack. */
+.hd-map .hd-map-top {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 36px;
+  padding: 14px max(20px, calc(50% - 600px));
+  background: var(--hd-white);
+  border-bottom: 1px solid var(--hd-line);
+}
+
+.hd-map .hd-map-title { flex: 0 1 auto; min-width: 0; max-width: 600px; }
+
+.hd-map .hd-map-title h1 {
+  margin: 0;
+  font-family: var(--hd-font);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--hd-ink);
+}
+
+.hd-map .hd-map-strap { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: #53615a; }
+
+.hd-map .search-bar {
+  flex: 1 1 520px;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hd-map .search-bar .search-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 2px solid var(--hd-green);
+  border-radius: 10px;
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-size: 17px;
+}
+
+.hd-map .search-input::placeholder { color: #6b7a72; }
+
+.hd-map .account-control { margin-left: 0; flex: 0 1 auto; min-width: 0; }
+.hd-map .account-signed-in { flex-wrap: wrap; gap: 8px; }
+
+/* Sign in, Saved, Log out: outlined like the mockup's "Email me new matches". */
+.hd-map .account-btn,
+.hd-map .saved-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hd-green);
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-green);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hd-map .account-btn[hidden] { display: none; }
+
+.hd-map .account-btn:hover,
+.hd-map .saved-btn:hover { background: #e6f0e9; }
+
+.hd-map .saved-btn.is-active { background: var(--hd-green); border-color: var(--hd-green); color: var(--hd-white); }
+
+.hd-map .saved-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--hd-green);
+  color: var(--hd-white);
+  font-family: var(--hd-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hd-map .saved-btn.is-active .saved-count { background: var(--hd-white); color: var(--hd-green); }
+
+.hd-map .account-email { font-family: var(--hd-font); font-size: 14px; color: #53615a; max-width: 160px; }
+
+.hd-map .stale-data-banner { flex: none; background: #fff4d1; color: #5e410c; font-size: 14px; border-bottom-color: var(--hd-line); }
+
+/* Desktop filter row (the filter sheet on a phone or tablet). */
+.hd-map .toolbar { flex: none; background: var(--hd-white); border-bottom: 1px solid var(--hd-line); }
+
+.hd-map .toolbar-inner {
+  max-width: none;
+  min-height: 0;
+  padding: 10px max(20px, calc(50% - 600px));
+  gap: 10px 22px;
+}
+
+.hd-map .filter-group { gap: 6px; }
+
+.hd-map .filter-label {
+  margin-right: 4px;
+  font-family: var(--hd-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #53615a;
+}
+
+/* Type and Status chips: the mockup's toggle buttons; the chosen one is filled green. */
+.hd-map .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #b9c5bd;
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hd-map .chip:hover { background: #f1f5f2; border-color: #b9c5bd; color: var(--hd-ink); }
+
+.hd-map .chip.is-active,
+.hd-map .chip.is-active:hover { background: var(--hd-green); border-color: var(--hd-green); color: var(--hd-white); }
+
+.hd-map .chip-count { font-family: var(--hd-font); font-size: 13px; font-weight: 600; opacity: 0.85; }
+
+.hd-map .lga-select {
+  min-height: 44px;
+  max-width: 200px;
+  padding: 0 10px;
+  border: 1px solid #b9c5bd;
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-size: 15px;
+}
+
+/* Submit an estate, Financing and the phone bar buttons: outlined. */
+.hd-map .compact-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #b9c5bd;
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hd-map .compact-btn:hover { background: #f1f5f2; }
+.hd-map .toolbar .compact-btn { border-color: var(--hd-green); color: var(--hd-green); }
+.hd-map .toolbar .compact-btn:hover { background: #e6f0e9; }
+
+.hd-map .filter-badge {
+  min-width: 20px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 6px;
+  background: var(--hd-green);
+  font-family: var(--hd-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Map and list: the full window width. */
+.hd-map .layout { max-width: none; }
+
+/* Sidebar list: rows between thin lines, as in the Estates mockup's list. */
+.hd-map .sidebar { width: 360px; border-right-color: var(--hd-line); background: var(--hd-white); }
+
+.hd-map .sidebar-header { align-items: baseline; padding: 14px 20px 12px; border-bottom-color: var(--hd-line); }
+.hd-map .sidebar-title { font-family: var(--hd-font); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--hd-ink); }
+.hd-map .sidebar-count { font-family: var(--hd-font); font-size: 14px; color: #53615a; }
+
+.hd-map .estate-list { padding: 0; }
+.hd-map .estate-list-item { border-bottom: 1px solid var(--hd-line); }
+
+.hd-map .estate-card {
+  margin: 0;
+  padding: 14px 52px 14px 20px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--hd-font);
+}
+
+.hd-map .estate-card:hover { background: #f6f8f6; }
+.hd-map .estate-card.is-selected { background: #e6f0e9; box-shadow: inset 4px 0 0 var(--hd-green); }
+
+.hd-map .estate-card-top { align-items: baseline; gap: 10px; margin-bottom: 2px; }
+.hd-map .estate-card-top .shape { position: relative; top: -1px; }
+.hd-map .estate-card-name { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--hd-ink); }
+.hd-map .estate-card-area { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #53615a; }
+
+/* The row's shape takes its status colour (circle = government, diamond = private). */
+.hd-map .shape.dot-completed { background: #1e7a4c; }
+.hd-map .shape.dot-announced { background: #b8862e; }
+.hd-map .shape.dot-progress { background: #2f5d8a; }
+.hd-map .legend .shape { background: #6b7a72; }
+
+/* Status labels in rows, popups and the phone detail dialog. */
+.hd-map .estate-card-status,
+.hd-map .popup-status,
+.hd-map .popup-type {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--hd-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hd-map .status-completed { background: #cfe5d6; color: #0f4a2c; }
+.hd-map .status-announced { background: #ffe9ad; color: #5e410c; }
+.hd-map .status-progress { background: #dbe7f3; color: #1f4568; }
+.hd-map .popup-type-gov { background: #e6f0e9; color: var(--hd-green); }
+.hd-map .popup-type-priv { background: #f4ead3; color: #6e4f14; }
+
+.hd-map .estate-empty { font-size: 15px; color: #53615a; }
+
+.hd-map .bookmark-star {
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--hd-radius-sm);
+  color: #6b7a72;
+  font-size: 20px;
+}
+
+.hd-map .bookmark-star:hover { background: #f1f5f2; color: #8a6414; }
+.hd-map .bookmark-star.is-bookmarked { color: #a97a26; }
+
+/* Leaflet's zoom buttons and attribution sit at z-index 800 to 1000, above
+   the sheets (900) and level with the dialogs (1000) in styles.css. Lift
+   the backdrop, sheets and dialogs over them; popups (700) still open
+   above the legend and infrastructure panel (450). */
+.hd-map .sheet-backdrop { z-index: 1050; }
+.hd-map #sheet-financing { z-index: 1100; }
+.hd-map .modal-overlay { z-index: 1200; }
+
+@media (max-width: 1024px) {
+  .hd-map #sheet-filters,
+  .hd-map #sheet-infra { z-index: 1100; }
+}
+
+/* Leaflet zoom buttons. */
+.hd-map .leaflet-bar { border: 1px solid #b9c5bd; border-radius: var(--hd-radius-sm); box-shadow: 0 2px 8px rgba(18, 32, 26, 0.12); }
+.hd-map .leaflet-bar a { color: var(--hd-ink); }
+.hd-map .leaflet-bar a:first-child { border-top-left-radius: 7px; border-top-right-radius: 7px; }
+.hd-map .leaflet-bar a:last-child { border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; }
+
+/* Legend: white panel, kept clear of the Leaflet attribution. */
+.hd-map .legend {
+  right: 12px;
+  bottom: 28px;
+  gap: 6px 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--hd-line);
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-family: var(--hd-font);
+  font-size: 13px;
+  box-shadow: 0 4px 14px rgba(18, 32, 26, 0.12);
+}
+
+.hd-map .legend-item { white-space: nowrap; }
+.hd-map .legend-divider { background: #b9c5bd; }
+
+/* Infrastructure control. */
+.hd-map .infra-control {
+  right: 12px;
+  top: 12px;
+  max-width: 240px;
+  padding: 10px 14px;
+  border: 1px solid var(--hd-line);
+  border-radius: var(--hd-radius-md);
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-family: var(--hd-font);
+  font-size: 14px;
+  box-shadow: 0 4px 14px rgba(18, 32, 26, 0.12);
+}
+
+.hd-map .infra-master,
+.hd-map .infra-check { min-height: 32px; gap: 8px; }
+.hd-map .infra-master { font-weight: 700; color: var(--hd-ink); }
+.hd-map .infra-control input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--hd-green); }
+.hd-map .infra-sub { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--hd-line); gap: 2px; }
+.hd-map .infra-line-legend { margin-top: 6px; gap: 6px; font-size: 13px; color: #53615a; }
+
+/* Map popups: white card, small rounded labels, green links. The content
+   is capped in height (it scrolls inside), so a long popup still fits in
+   the map and Leaflet can pan it fully into view. */
+.hd-map .leaflet-popup-content-wrapper { border-radius: var(--hd-radius-md); box-shadow: 0 10px 30px rgba(18, 32, 26, 0.22); }
+
+.hd-map .leaflet-popup-content {
+  margin: 14px 16px;
+  max-height: min(420px, calc(100vh - 380px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--hd-font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.hd-map .leaflet-container a.leaflet-popup-close-button {
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--hd-radius-sm);
+  font: 24px/30px var(--hd-font);
+  color: #53615a;
+}
+
+.hd-map .leaflet-container a.leaflet-popup-close-button:hover { background: #f1f5f2; color: var(--hd-ink); }
+
+.hd-map .popup { font-family: var(--hd-font); color: var(--hd-ink); }
+
+.hd-map .popup-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 8px; padding-right: 22px; }
+
+/* The "Estate" record label: the /estate/<id> page's green pill. */
+.hd-map .record-label {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--hd-green);
+  color: var(--hd-white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Slightly smaller in the popup so the three labels share one row on a phone. */
+.hd-map .popup-labels > span { padding: 2px 8px; font-size: 11.5px; letter-spacing: 0.03em; }
+
+/* Infrastructure popups keep their two badges with no labels row. */
+.hd-map .popup > .popup-status { margin: 0 6px 8px 0; }
+.hd-map .popup > .popup-type { margin: 0 0 8px; }
+
+.hd-map .popup-name {
+  margin: 0 0 2px;
+  font-family: var(--hd-font);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--hd-ink);
+}
+
+.hd-map .popup-area { margin: 0 0 8px; font-size: 14px; color: #53615a; }
+.hd-map .popup-row { margin: 0 0 3px; font-size: 14px; color: var(--hd-ink); gap: 8px; }
+.hd-map .popup-row .k { width: 76px; color: #53615a; }
+
+.hd-map .popup-links { gap: 2px; margin-top: 4px; }
+.hd-map .popup-links a { color: var(--hd-green); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.hd-map .popup-links a:hover { color: var(--hd-green-hover); }
+
+.hd-map .popup-enquire,
+.hd-map .popup-finance { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hd-line); }
+
+.hd-map .popup-enquire-label {
+  margin-bottom: 4px;
+  font-family: var(--hd-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #53615a;
+}
+
+.hd-map .popup-enquire-agency { font-size: 14px; font-weight: 700; }
+.hd-map .popup-no-contact { font-size: 13px; font-style: normal; color: #6b5a1e; }
+
+.hd-map .popup-finance-btn { padding: 2px 0; color: var(--hd-green); font-family: var(--hd-font); font-size: 14px; font-weight: 600; text-align: left; }
+.hd-map .popup-finance-btn:hover { color: var(--hd-green-hover); }
+
+.hd-map .popup-note { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: #53615a; }
+.hd-map .popup-verified { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--hd-green); }
+.hd-map .popup-verified-photos img { border-color: var(--hd-line); border-radius: 6px; }
+
+.hd-map .popup-bookmark-btn {
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--hd-green);
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-green);
+  font-family: var(--hd-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hd-map .popup-bookmark-btn:hover { background: #e6f0e9; border-color: var(--hd-green); color: var(--hd-green); }
+.hd-map .popup-bookmark-btn.is-bookmarked { background: var(--hd-green); border-color: var(--hd-green); color: var(--hd-white); }
+
+/* Bottom sheets (filters and infrastructure on a phone or tablet; financing everywhere). */
+.hd-map .sheet-head { padding: 10px 12px 10px 20px; border-bottom-color: var(--hd-line); background: var(--hd-white); }
+.hd-map .sheet-head-title { font-family: var(--hd-font); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--hd-ink); }
+
+.hd-map .sheet-close,
+.hd-map .modal-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f1f5f2;
+  color: var(--hd-ink);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.hd-map .sheet-close:hover,
+.hd-map .modal-close:hover { background: var(--hd-line); color: var(--hd-ink); }
+
+.hd-map .sheet-backdrop { background: rgba(18, 32, 26, 0.5); }
+
+/* Financing sheet: a white card, centred and no wider than a dialog on desktop. */
+.hd-map #sheet-financing {
+  max-width: 640px;
+  margin: 0 auto;
+  border-bottom: 0;
+  border-radius: var(--hd-radius-lg) var(--hd-radius-lg) 0 0;
+  background: var(--hd-white);
+  box-shadow: 0 -10px 34px rgba(18, 32, 26, 0.25);
+}
+
+.hd-map #sheet-financing .finance-banner-inner { padding: 18px 20px 8px; gap: 18px; }
+
+.hd-map .finance-banner-label {
+  margin-bottom: 6px;
+  font-family: var(--hd-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hd-green);
+}
+
+.hd-map .finance-banner-headline { font-size: 17px; line-height: 1.5; color: var(--hd-ink); }
+.hd-map #sheet-financing .finance-banner-actions { gap: 10px; }
+.hd-map #sheet-financing .finance-banner-disclaimer { padding: 8px 20px 22px; font-size: 13px; line-height: 1.5; color: #53615a; }
+
+/* Buttons in the financing sheet and dialogs: primary filled green, secondary outlined. */
+.hd-map .finance-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--hd-green);
+  border-radius: var(--hd-radius-sm);
+  font-family: var(--hd-font);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: normal;
+  text-align: center;
+}
+
+.hd-map .finance-btn-primary { background: var(--hd-green); color: var(--hd-white); }
+.hd-map .finance-btn-primary:hover { background: var(--hd-green-hover); border-color: var(--hd-green-hover); }
+.hd-map .finance-btn-primary:disabled { opacity: 0.6; cursor: default; }
+.hd-map .finance-btn-ghost { background: var(--hd-white); color: var(--hd-green); }
+.hd-map .finance-btn-ghost:hover { background: #e6f0e9; }
+.hd-map .login-submit-btn { display: flex; width: 100%; margin-top: 14px; border: 1px solid var(--hd-green); }
+
+/* Dialogs: sign-in, calculator, lender enquiry, About MREIF / FMBN, estate detail. */
+.hd-map .modal-overlay { background: rgba(18, 32, 26, 0.55); }
+
+.hd-map .modal-card {
+  padding: 28px;
+  border-top: 0;
+  border-radius: var(--hd-radius-lg);
+  font-family: var(--hd-font);
+  color: var(--hd-ink);
+  box-shadow: 0 24px 60px rgba(18, 32, 26, 0.35);
+}
+
+.hd-map .modal-close { top: 12px; right: 12px; }
+
+.hd-map .modal-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--hd-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hd-green);
+}
+
+.hd-map .modal-title {
+  margin: 0 0 10px;
+  padding-right: 48px;
+  font-family: var(--hd-font);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--hd-ink);
+}
+
+.hd-map .modal-lede { font-size: 15px; line-height: 1.55; color: #53615a; }
+.hd-map .modal-body-text { font-size: 15px; line-height: 1.55; color: var(--hd-ink); }
+
+.hd-map .modal-context {
+  margin: -4px 0 16px;
+  padding: 8px 12px;
+  border-radius: var(--hd-radius-sm);
+  background: #e6f0e9;
+  color: #0a4a2f;
+  font-family: var(--hd-font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* The sign-in status line sits under the button. */
+.hd-map #login-status { margin: 14px 0 0; }
+
+.hd-map .modal-external-link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  color: var(--hd-green);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hd-map .modal-external-link:hover { color: var(--hd-green-hover); }
+
+.hd-map .modal-disclaimer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hd-line);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #53615a;
+}
+
+.hd-map .calc-grid { gap: 14px; }
+.hd-map .calc-field { gap: 6px; font-size: 14px; font-weight: 600; color: #53615a; }
+
+.hd-map .calc-field input,
+.hd-map .calc-field select {
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid #b9c5bd;
+  border-radius: var(--hd-radius-sm);
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-family: var(--hd-font);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.hd-map .calc-results { margin-bottom: 14px; padding: 14px 16px; border: 1px solid var(--hd-line); border-radius: var(--hd-radius-md); background: #f1f5f2; }
+.hd-map .calc-result-label { font-size: 14px; color: #53615a; }
+.hd-map .calc-result-value { font-family: var(--hd-font); font-size: 15px; font-weight: 600; color: var(--hd-ink); }
+.hd-map .calc-result-primary .calc-result-label { color: var(--hd-green); font-weight: 700; }
+.hd-map .calc-result-primary .calc-result-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--hd-green); }
+
+.hd-map .about-terms { gap: 10px; }
+.hd-map .about-term { padding: 12px 8px; border-radius: var(--hd-radius-md); background: #e6f0e9; }
+.hd-map .about-term-value { font-family: var(--hd-font); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--hd-green); }
+.hd-map .about-term-label { font-size: 13px; color: #53615a; }
+
+/* The phone detail dialog reuses the popup markup: keep its labels clear of the close button. */
+.hd-map .modal-card .popup-labels { padding-right: 48px; }
+
+/* The Map / List switch: the mockup's joined button group, chosen view filled dark. */
+.hd-map .view-toggle { flex: none; border: 1px solid #b9c5bd; border-radius: var(--hd-radius-sm); }
+
+.hd-map .view-btn {
+  min-height: 42px;
+  padding: 0 16px;
+  background: var(--hd-white);
+  color: var(--hd-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hd-map .view-btn + .view-btn { border-left: 1px solid #b9c5bd; }
+.hd-map .view-btn:hover { background: #f1f5f2; }
+.hd-map .view-btn.is-active { background: var(--hd-ink); color: var(--hd-white); }
+
+/* Phone and tablet: the compact bar (Map / List, count, Filters, Financing, Infrastructure) and sheets. */
+@media (max-width: 1024px) {
+  .hd-map .hd-map-strap { display: none; }
+  .hd-map .hd-map-title h1 { font-size: 22px; }
+
+  .hd-map .compact-bar { flex: none; gap: 10px; padding: 8px 16px; background: var(--hd-white); border-bottom-color: var(--hd-line); }
+  .hd-map .compact-count { font-family: var(--hd-font); font-size: 14px; color: #53615a; }
+  .hd-map .compact-actions { scrollbar-width: none; }
+  .hd-map .compact-actions::-webkit-scrollbar { display: none; }
+  .hd-map .toolbar-financing-btn { display: none; }
+
+  .hd-map #sheet-filters,
+  .hd-map #sheet-infra { border-radius: var(--hd-radius-lg) var(--hd-radius-lg) 0 0; background: var(--hd-white); }
+  .hd-map .toolbar-inner { padding: 16px 20px 24px; gap: 18px; }
+  .hd-map .toolbar .filter-group { gap: 8px; }
+  .hd-map .toolbar .filter-label { flex-basis: 100%; }
+  .hd-map .toolbar .lga-select { max-width: none; width: 100%; }
+  .hd-map .toolbar .compact-btn { align-self: flex-start; }
+  .hd-map #sheet-infra .infra-master,
+  .hd-map #sheet-infra .infra-sub { padding-left: 20px; padding-right: 20px; }
+  .hd-map #sheet-infra .infra-master { min-height: 48px; margin-top: 6px; }
+  .hd-map #sheet-infra .infra-check { min-height: 44px; }
+}
+
+@media (max-width: 860px) {
+  .hd-map .hd-map-top { padding: 8px 16px 10px; gap: 6px; }
+  .hd-map .compact-bar { padding: 6px 16px; }
+  .hd-map .hd-map-title { flex-basis: 100%; max-width: none; }
+  .hd-map .search-bar { flex-basis: 100%; padding: 0; }
+  .hd-map .search-bar .search-input { min-height: 48px; }
+  .hd-map .sidebar { width: 100%; border-top: 0; }
+  .hd-map .modal-card { padding: 22px; }
+
+  /* Legend: spans the map with small side margins and wraps, above the attribution. */
+  .hd-map .legend {
+    left: 8px;
+    right: 8px;
+    bottom: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 12px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  .hd-map .legend-divider { display: none; }
+}
+
+@media (max-width: 639px) {
+  .hd-map .hd-map-title h1 { font-size: 19px; letter-spacing: -0.025em; line-height: 1.15; }
+  .hd-map .account-email { max-width: 110px; }
+  .hd-map .modal-overlay { padding: 12px; }
+  .hd-map .modal-card { max-height: calc(100vh - 24px); }
+  .hd-map .modal-title { font-size: 23px; }
+
+  /* Phone bar: Map / List and the count on the first line, Filters, Financing and
+     Infrastructure share the full second line, so nothing is clipped or needs sideways scrolling. */
+  .hd-map .compact-bar { flex-wrap: wrap; row-gap: 8px; }
+  .hd-map .compact-bar .view-toggle { margin-left: 0; }
+  .hd-map .compact-actions { flex: 1 1 100%; overflow-x: visible; }
+  .hd-map .compact-actions .compact-btn { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
 }
