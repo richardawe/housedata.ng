@@ -149,13 +149,13 @@ function render_confirm_page(string $rawToken): void {
       .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
       .then(function (result) {
         if (!result.ok) {
-          window.location.href = "/?login=error";
+          window.location.href = "/estates?login=error";
           return;
         }
         window.location.href = result.data.redirectTo || "/";
       })
       .catch(function () {
-        window.location.href = "/?login=error";
+        window.location.href = "/estates?login=error";
       });
   });
 })();
@@ -171,7 +171,7 @@ if ($action === 'verify') {
 
     $rawToken = $_GET['token'] ?? '';
     if (!$rawToken || !lookup_usable_token(db(), $rawToken)) {
-        header('Location: /?login=error');
+        header('Location: /estates?login=error');
         exit;
     }
 

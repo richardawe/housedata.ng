@@ -233,13 +233,14 @@ test('every page loads Onest and redesign.css (versioned); pages with styles.css
         assert_not_contains('redesign.css?v=20261224r1', $html, $name);
         assert_not_contains('redesign.css?v=20261224r2', $html, $name);
         assert_not_contains('redesign.css?v=20261224r3', $html, $name);
+        assert_not_contains('redesign.css?v=20261224r4', $html, $name);
         $styles = strpos($html, 'styles.css?v=20260716');
         if ($name !== '404.html' && $name !== '/ (homepage)') { // 404.html has its own inline styles; the homepage needs only redesign.css
             assert_true($styles !== false, "$name: styles.css?v=20260716 still loaded");
             assert_true($styles < strpos($html, '/redesign.css?v='), "$name: redesign.css loads after styles.css");
         }
     }
-    assert_same('20261224r4', REDESIGN_CSS_VERSION);
+    assert_same('20261224r5', REDESIGN_CSS_VERSION);
 });
 
 test('/estates (estates.html): the whole map page moved unchanged, header inside .hd-screen, scripts versioned', function () use ($repo) {
@@ -247,11 +248,14 @@ test('/estates (estates.html): the whole map page moved unchanged, header inside
     $screen = strpos($html, '<div class="hd-screen">');
     assert_true($screen !== false, 'has .hd-screen');
     assert_true($screen < strpos($html, '<header class="hd-header">'), 'header inside .hd-screen');
-    assert_true(strpos($html, '<header class="hd-header">') < strpos($html, '<header class="site-header">'), 'above the banner');
+    // R5: the title strip (in place of the old green banner) sits under the shared header, above the search row
+    assert_true(strpos($html, '<header class="hd-header">') < strpos($html, '<div class="hd-map-top">'), 'title strip under the shared header');
+    assert_true(strpos($html, '<div class="hd-map-top">') < strpos($html, 'id="search-input"'), 'title strip above the search row');
     assert_true(strpos($html, '</main>') < strpos($html, '<footer class="hd-footer">'), 'footer after the map');
     assert_contains('<link rel="canonical" href="https://housedata.ng/estates">', $html);
     assert_contains('<script src="/site-header.js?v=' . REDESIGN_CSS_VERSION . '"></script>', $html);
-    assert_contains('<script src="/app.js?v=20261224r2"></script>', $html);
+    assert_contains('<script src="/app.js?v=20261224r5"></script>', $html);
+    assert_not_contains('app.js?v=20261224r2', $html);
     // every feature of the old homepage is still on the page
     foreach (['id="map"', 'id="search-input"', 'id="state-select"', 'data-filter-type="Government"', 'data-filter-status="Completed"',
               'id="lga-select"', 'data-view="list"', 'id="estate-list"', 'id="infra-toggle"', 'id="sheet-financing"',
@@ -275,7 +279,9 @@ test('the old index.html is only a fallback that sends visitors to / (or #estate
 
 test('site-header.js opens the map page\'s sign-in dialog for ?signin=1 and no longer needs a header link', function () use ($repo) {
     $js = file_get_contents("$repo/site-header.js");
-    assert_contains('params.get("signin") !== "1"', $js);
+    assert_contains('var wantsSignin = params.get("signin") === "1";', $js);
+    assert_contains('if (!wantsSignin && !loginError) return;', $js);
+    assert_contains('if (wantsSignin) params.delete("signin");', $js);
     assert_contains('signinBtn.click()', $js);
     assert_not_contains('hd-signin', $js);
 });
@@ -410,7 +416,10 @@ test('estate pages (R4): new design scoped to body.hd-est; long values wrap; lot
     $css = file_get_contents("$repo/redesign.css");
     $at = strpos($css, 'estate pages (R4');
     assert_true($at !== false, 'R4 section present');
-    $r4 = preg_replace('#/\*.*?\*/#s', '', substr($css, strpos($css, '*/', $at) + 2));
+    $r4 = substr($css, strpos($css, '*/', $at) + 2);
+    $r5At = strpos($r4, '/* ---------------------------- estate map (R5');
+    if ($r5At !== false) $r4 = substr($r4, 0, $r5At); // R5 rules follow, checked by their own test
+    $r4 = preg_replace('#/\*.*?\*/#s', '', $r4);
     assert_true(preg_match('#\.hd-est-fact \.v \{[^}]*overflow-wrap: anywhere#', $r4) === 1, 'long website, email and source values wrap');
     preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r4, $m);
     $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
@@ -420,6 +429,107 @@ test('estate pages (R4): new design scoped to body.hd-est; long values wrap; lot
             assert_true(preg_match('#^\s*\.hd-est#', $one) === 1, 'unscoped R4 rule: ' . trim($one));
         }
     }
+});
+
+test('estate map (R5): body.hd-map, no old green banner, the compact title strip keeps the one h1', function () use ($repo) {
+    $html = file_get_contents("$repo/estates.html");
+    assert_contains('<body class="hd-map">', $html);
+    assert_same(1, substr_count($html, '<body'), 'one body');
+    assert_not_contains('<header class="site-header">', $html);
+    assert_not_contains('class="eyebrow"', $html);
+    assert_not_contains('class="header-inner"', $html);
+    assert_same(1, preg_match_all('#<h1[\s>]#', $html), 'exactly one h1');
+    assert_contains('<div class="hd-map-title">
+  <h1>Nigeria Government &amp; Private Housing Estates</h1>
+  <p class="hd-map-strap">A single view of government and private housing across all 36 states and the FCT, compiled from public sources and state/federal housing agencies.</p>', $html);
+    // head and SEO unchanged
+    foreach (['<title>Housedata.ng — Nigeria Government &amp; Private Housing Estates</title>', '<meta name="robots" content="index, follow">',
+              '<meta name="theme-color" content="#073d27">', '<meta property="og:url" content="https://housedata.ng/estates">',
+              '<meta name="twitter:card" content="summary_large_image">', '"@type": "WebSite"'] as $s) assert_contains($s, $html);
+});
+
+test('estate map (R5): every id, data attribute and class the scripts use is still on the page', function () use ($repo) {
+    $html = file_get_contents("$repo/estates.html");
+    $ids = ['map', 'search-input', 'stale-data-banner', 'account-signin-btn', 'account-signed-in', 'bookmarked-filter-btn', 'saved-count',
+            'account-email', 'account-signout-btn', 'compact-count', 'filter-badge', 'sheet-backdrop', 'sheet-filters', 'state-select',
+            'count-all', 'lga-select', 'sheet-financing', 'sidebar', 'sidebar-count', 'estate-list', 'sheet-infra', 'infra-toggle', 'infra-sub',
+            'infra-toggle-rail', 'infra-toggle-road', 'modal-estate-detail', 'estate-detail-content', 'modal-login', 'login-form', 'login-email',
+            'login-turnstile', 'login-submit', 'login-status', 'modal-calculator', 'calc-context', 'calc-program', 'calc-price', 'calc-equity',
+            'calc-rate', 'calc-term', 'calc-loan-amount', 'calc-monthly', 'calc-interest', 'calc-total', 'calc-lead-btn', 'calc-apply-link',
+            'calc-program-disclaimer', 'modal-lead', 'lead-context', 'lead-form', 'lead-financier', 'lead-name', 'lead-email', 'lead-phone',
+            'lead-company', 'lead-turnstile', 'lead-error', 'lead-submit', 'lead-success', 'modal-about-mreif', 'modal-about-fmbn'];
+    foreach ($ids as $id) assert_same(1, substr_count($html, 'id="' . $id . '"'), "id=\"$id\" once");
+    foreach (['data-view="map"', 'data-view="list"', 'data-open-sheet="sheet-filters"', 'data-open-sheet="sheet-financing"', 'data-open-sheet="sheet-infra"',
+              'data-close-sheet', 'data-open-modal="modal-login"', 'data-open-modal="modal-calculator"', 'data-open-modal="modal-about-mreif"',
+              'data-open-modal="modal-about-fmbn"', 'data-close-modal', 'data-filter-type="all"', 'data-filter-type="Government"', 'data-filter-type="Private"',
+              'data-filter-status="all"', 'data-filter-status="Completed"', 'data-filter-status="Announced"', 'data-filter-status="In Progress"',
+              'class="view-btn is-active"', 'class="compact-bar"', 'class="toolbar"', 'class="legend"', 'class="infra-control"', 'class="layout"',
+              'class="map-pane"', 'class="search-bar"', 'class="hd-screen"', 'href="/submit.html"', 'href="/access-bank.html"',
+              '>Completed</span>', '>Announced / Planned</span>', '>In progress</span>', '>Government</span>', '>Private</span>',
+              'placeholder="Search estate, area, or state…"', 'aria-label="Search estates"'] as $s) {
+        assert_contains($s, $html);
+    }
+    // app.js still finds what it renders into, and the popup carries the green "Estate" label beside the badges
+    $js = file_get_contents("$repo/app.js");
+    assert_contains('<div class="popup-labels"><span class="record-label">Estate</span>', $js);
+    foreach (['popup-status status-', 'popup-type popup-type-', 'Full estate page &rarr;', '/estate/', 'data-bookmark-id', 'popup-finance-btn',
+              '&#10003; Verified &mdash; confirmed', 'estate.verified', 'new URLSearchParams(window.location.search).get("q")', '#estate='] as $s) {
+        assert_contains($s, $js);
+    }
+});
+
+test('estate map (R5): new CSS is all scoped to .hd-map, with the phone legend fix', function () use ($repo) {
+    $css = file_get_contents("$repo/redesign.css");
+    $at = strpos($css, '/* ---------------------------- estate map (R5');
+    assert_true($at !== false, 'R5 section present');
+    $r5 = preg_replace('#/\*.*?\*/#s', '', substr($css, strpos($css, '*/', $at) + 2));
+    preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r5, $m);
+    $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
+    assert_true(count($selectors) > 100, 'found the R5 rules');
+    foreach ($selectors as $sel) {
+        foreach (explode(',', $sel) as $one) {
+            assert_true(preg_match('#^\s*(body)?\.hd-map[\s.:\[\#>]#', $one) === 1 || trim($one) === '.hd-map', 'unscoped R5 rule: ' . trim($one));
+        }
+    }
+    // design colours and Onest headings
+    foreach (['#b9c5bd', 'var(--hd-green)', 'var(--hd-ink)', 'var(--hd-line)', '#53615a', 'outline: 3px solid var(--hd-yellow)'] as $s) assert_contains($s, $r5);
+    assert_true(preg_match('#\.hd-map \.modal-card \{[^}]*border-top: 0#', $r5) === 1, 'no gold top border on dialogs');
+    // phone legend: spans the map with side margins, wraps, sits above the attribution
+    assert_true(preg_match('#@media \(max-width: 860px\) \{.*?\.hd-map \.legend \{[^}]*left: 8px;[^}]*right: 8px;[^}]*bottom: 24px;[^}]*flex-wrap: wrap#s', $r5) === 1, 'phone legend fits the screen');
+    assert_true(preg_match('#\.hd-map \.leaflet-popup-content \{[^}]*max-height:[^}]*overflow-y: auto#', $r5) === 1, 'popup capped to fit the map');
+    assert_true(preg_match('#\.hd-map \.account-btn\[hidden\] \{ display: none; \}#', $r5) === 1, 'Sign in hides when signed in');
+    // styles.css is not edited for the map
+    assert_not_contains('hd-map', file_get_contents("$repo/styles.css"));
+});
+
+test('estate map (R5): nothing on /estates links to /for-sale, /sell or /account', function () use ($repo) {
+    $html = file_get_contents("$repo/estates.html");
+    foreach (hrefs($html) as $href) {
+        assert_true(preg_match('#^(https?://[^/]+)?/?(for-sale|sell|account)(/|\?|$|\.|\#)#', $href) !== 1, "estates.html links to $href");
+    }
+    $js = file_get_contents("$repo/app.js") . file_get_contents("$repo/site-header.js");
+    foreach (['/for-sale', '/sell', '"/account', "'/account"] as $s) assert_not_contains($s, $js);
+});
+
+test('failed or expired sign-in links (R5) end on /estates?login=error, which opens the sign-in dialog with a note', function () use ($repo) {
+    $auth = file_get_contents("$repo/api/auth.php");
+    assert_not_contains('/?login=error', $auth);
+    assert_same(3, substr_count($auth, '/estates?login=error'), 'all three targets moved');
+    assert_contains("header('Location: /estates?login=error');", $auth);
+    assert_same(2, substr_count($auth, 'window.location.href = "/estates?login=error";'));
+    $index = file_get_contents("$repo/index.php");
+    assert_contains("if ((\$_GET['login'] ?? '') === 'error') {
+    http_response_code(302);
+    header('Location: /estates?login=error');
+    header('Cache-Control: no-store');", $index);
+    assert_contains("header('Location: /estates?signin=1');", $index);
+    $js = file_get_contents("$repo/site-header.js");
+    assert_contains('params.get("login") === "error"', $js);
+    assert_contains('"That sign-in link has expired or was already used. Enter your email to get a new one."', $js);
+    assert_contains('document.getElementById("login-status")', $js);
+    assert_contains('params.delete("login")', $js);
+    assert_contains('window.history.replaceState', $js);
+    assert_contains('if (!isSignedIn()) {', $js);
 });
 
 test('routes: /estates in .htaccess and the dev router; the map links point at /estates', function () use ($repo) {

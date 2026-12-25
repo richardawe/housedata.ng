@@ -205,8 +205,10 @@
       : "";
     return (
       '<div class="popup">' +
+      // R5: the green "Estate" record label, as on the /estate/<id> page.
+      '<div class="popup-labels"><span class="record-label">Estate</span>' +
       '<span class="popup-status status-' + cls + '">' + esc(estate.status) + "</span>" +
-      '<span class="popup-type popup-type-' + (estate.type === "Private" ? "priv" : "gov") + '">' + esc(estate.type) + "</span>" +
+      '<span class="popup-type popup-type-' + (estate.type === "Private" ? "priv" : "gov") + '">' + esc(estate.type) + "</span></div>" +
       '<p class="popup-name">' + esc(estate.name) + "</p>" +
       '<p class="popup-area">' + esc(estate.area) + " &middot; " + esc(estate.lga) + " &middot; " + esc(estate.state) + "</p>" +
       '<div class="popup-row"><span class="k">Unit types</span><span>' + esc(estate.unitTypes) + "</span></div>" +

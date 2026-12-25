@@ -12,6 +12,9 @@
  *                   handled here too in case a router misses it.
  *   /?signin=1      302 to /estates?signin=1, where the map page opens its
  *                   existing sign-in dialog.
+ *   /?login=error   302 to /estates?login=error (R5): a failed or expired
+ *                   sign-in link (old links and cached confirm pages still
+ *                   send visitors here) opens that dialog with a note.
  *
  * Estate counts and upcoming auction lots come from the database. If it is
  * unreachable the page still renders, saying those parts could not be
@@ -35,6 +38,13 @@ if (array_key_exists('estate', $_GET)) {
 if (($_GET['signin'] ?? '') === '1') {
     http_response_code(302);
     header('Location: /estates?signin=1');
+    header('Cache-Control: no-store');
+    exit;
+}
+
+if (($_GET['login'] ?? '') === 'error') {
+    http_response_code(302);
+    header('Location: /estates?login=error');
     header('Cache-Control: no-store');
     exit;
 }

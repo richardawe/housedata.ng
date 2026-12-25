@@ -39,7 +39,7 @@
 
 <link rel="stylesheet" href="/styles.css?v=20260716">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/redesign.css?v=20261224r4">
+<link rel="stylesheet" href="/redesign.css?v=20261224r5">
 
 <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
 }
 </script>
 </head>
-<body>
+<body class="hd-map">
 
 <div class="hd-screen">
 
@@ -68,17 +68,11 @@
   </div>
 </header>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-text">
-      <p class="eyebrow">Housedata.ng</p>
-      <h1>Nigeria Government &amp; Private Housing Estates</h1>
-      <p class="strap">A single view of government and private housing across all 36 states and the FCT, compiled from public sources and state/federal housing agencies.</p>
-    </div>
-  </div>
-</header>
-
-<p class="stale-data-banner" id="stale-data-banner" hidden>Showing previously loaded data — could not reach the server for the latest listings.</p>
+<div class="hd-map-top">
+<div class="hd-map-title">
+  <h1>Nigeria Government &amp; Private Housing Estates</h1>
+  <p class="hd-map-strap">A single view of government and private housing across all 36 states and the FCT, compiled from public sources and state/federal housing agencies.</p>
+</div>
 
 <div class="search-bar">
   <input type="search" id="search-input" class="search-input" placeholder="Search estate, area, or state…" autocomplete="off" aria-label="Search estates">
@@ -91,6 +85,9 @@
     </div>
   </div>
 </div>
+</div>
+
+<p class="stale-data-banner" id="stale-data-banner" hidden>Showing previously loaded data — could not reach the server for the latest listings.</p>
 
 <div class="compact-bar">
   <div class="view-toggle" role="group" aria-label="Switch view">
@@ -398,8 +395,8 @@
 
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/infrastructure.js?v=20260716"></script>
-<script src="/app.js?v=20261224r2"></script>
+<script src="/app.js?v=20261224r5"></script>
 <script src="/analytics.js?v=20260716"></script>
-<script src="/site-header.js?v=20261224r4"></script>
+<script src="/site-header.js?v=20261224r5"></script>
 </body>
 </html>
