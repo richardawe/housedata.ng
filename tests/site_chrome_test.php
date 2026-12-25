@@ -234,13 +234,14 @@ test('every page loads Onest and redesign.css (versioned); pages with styles.css
         assert_not_contains('redesign.css?v=20261224r2', $html, $name);
         assert_not_contains('redesign.css?v=20261224r3', $html, $name);
         assert_not_contains('redesign.css?v=20261224r4', $html, $name);
+        assert_not_contains('redesign.css?v=20261224r5', $html, $name);
         $styles = strpos($html, 'styles.css?v=20260716');
         if ($name !== '404.html' && $name !== '/ (homepage)') { // 404.html has its own inline styles; the homepage needs only redesign.css
             assert_true($styles !== false, "$name: styles.css?v=20260716 still loaded");
             assert_true($styles < strpos($html, '/redesign.css?v='), "$name: redesign.css loads after styles.css");
         }
     }
-    assert_same('20261224r5', REDESIGN_CSS_VERSION);
+    assert_same('20261225r6', REDESIGN_CSS_VERSION);
 });
 
 test('/estates (estates.html): the whole map page moved unchanged, header inside .hd-screen, scripts versioned', function () use ($repo) {
@@ -482,7 +483,10 @@ test('estate map (R5): new CSS is all scoped to .hd-map, with the phone legend f
     $css = file_get_contents("$repo/redesign.css");
     $at = strpos($css, '/* ---------------------------- estate map (R5');
     assert_true($at !== false, 'R5 section present');
-    $r5 = preg_replace('#/\*.*?\*/#s', '', substr($css, strpos($css, '*/', $at) + 2));
+    $r5 = substr($css, strpos($css, '*/', $at) + 2);
+    $r6At = strpos($r5, '/* ---------------------------- secondary pages (R6');
+    if ($r6At !== false) $r5 = substr($r5, 0, $r6At); // R6 rules follow, checked by their own test
+    $r5 = preg_replace('#/\*.*?\*/#s', '', $r5);
     preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r5, $m);
     $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
     assert_true(count($selectors) > 100, 'found the R5 rules');
@@ -547,6 +551,164 @@ test('routes: /estates in .htaccess and the dev router; the map links point at /
     assert_contains('<a class="home-link" href="/estates">Back to the map</a>', file_get_contents("$repo/404.html"));
     foreach (['submit.html', 'verify-estate.html', 'access-bank.html', 'estates.html', '404.html'] as $f) {
         assert_true(preg_match('#href="(\.\./)?index\.html#', file_get_contents("$repo/$f")) !== 1, "$f: no links to index.html");
+    }
+});
+
+// ---------------------------- R6: 404, submit, verify, Access Bank ----------------------------
+
+$r6Pages = [
+    '404.html' => ['<body class="hd-page hd-404">', "This page doesn't exist"],
+    'submit.html' => ['<body class="ab-body hd-page hd-submit">', 'Submit your estate'],
+    'verify-estate.html' => ['<body class="ab-body hd-page hd-verify">', 'Confirm your listing'],
+    'access-bank.html' => ['<body class="ab-body hd-page hd-access">', 'Financing with Access Bank'],
+];
+
+test('R6: body classes, one body and exactly one h1 with the same text as before', function () use ($repo, $r6Pages) {
+    foreach ($r6Pages as $f => [$body, $h1]) {
+        $html = file_get_contents("$repo/$f");
+        assert_contains($body, $html, $f);
+        assert_same(1, substr_count($html, '<body'), "$f: one body");
+        assert_same(1, preg_match_all('#<h1[\s>]#', $html), "$f: exactly one h1");
+        preg_match('#<h1>(.*?)</h1>#s', $html, $m);
+        assert_same($h1, $m[1] ?? null, "$f: h1 text");
+    }
+});
+
+test('R6: no old green banner on submit, verify and Access Bank; the title block sits under the shared header', function () use ($repo) {
+    foreach (['submit.html', 'verify-estate.html', 'access-bank.html'] as $f) {
+        $html = file_get_contents("$repo/$f");
+        assert_not_contains('<header class="site-header">', $html, $f);
+        assert_not_contains('class="eyebrow"', $html, $f);
+        assert_not_contains('class="header-inner"', $html, $f);
+        assert_not_contains('class="strap"', $html, $f);
+        $top = strpos($html, '<div class="hd-page-top">');
+        assert_true($top !== false, "$f: title block");
+        assert_true(strpos($html, '</header>') < $top && $top < strpos($html, '<main class="ab-main">'), "$f: title block between the shared header and the content");
+        assert_true(strpos($html, 'styles.css?v=20260716') < strpos($html, '/redesign.css?v='), "$f: styles.css still loads first");
+    }
+});
+
+test('R6: straps and disclaimers unchanged word for word', function () use ($repo) {
+    $submit = file_get_contents("$repo/submit.html");
+    $verify = file_get_contents("$repo/verify-estate.html");
+    $ab = file_get_contents("$repo/access-bank.html");
+    assert_contains('<p class="hd-page-strap">Developer or agency with an estate that isn\'t listed yet? Add it here. Every submission is reviewed before it goes live — nothing publishes automatically.</p>', $submit);
+    assert_contains('<p class="hd-page-strap">A quick way to confirm your estate\'s details directly with us and get it marked Verified.</p>', $verify);
+    assert_contains('<p class="hd-page-strap">How Access Bank\'s mortgage products could finance a home found on Housedata.ng — this is not an official partnership, just a useful summary compiled from Access Bank\'s public site.</p>', $ab);
+    assert_contains('<p class="modal-disclaimer">Figures are illustrative only, not a loan offer. Access Bank\'s real rate depends on income, credit, and market conditions at time of application.</p>', $ab);
+    assert_contains('<p class="modal-disclaimer ab-disclaimer" id="ab-disclaimer"></p>', $ab);
+    assert_contains('disclaimer: "housedata.ng is not affiliated with Access Bank. Figures below are compiled from Access Bank\'s public site (accessbankplc.com) as of July 2026 — verify current rates and terms directly with the bank before applying.",', file_get_contents("$repo/access-bank-data.js"));
+    assert_contains('Rate not publicly disclosed — contact Access Bank', file_get_contents("$repo/access-bank.js"));
+    assert_contains('<p class="modal-disclaimer">Find coordinates by right-clicking the location on Google Maps and copying the numbers shown.</p>', $submit);
+    assert_contains('<p class="ab-lede">A team member will review this shortly. If approved, it goes live immediately with no further action from you — you\'ll get an email either way.</p>', $submit);
+    assert_contains('<p class="ab-lede">A team member will review your details and photos shortly. Once approved, the listing will show a Verified badge.</p>', $verify);
+    assert_contains('Upload 3 photos of the estate (JPEG or PNG, up to 5MB each).', $verify);
+    foreach (['<h2 class="ab-h2">The estate</h2>', '<h2 class="ab-h2 hd-page-h2-gap">Your details</h2>', '<h2 class="ab-h2 hd-page-h2-gap">Public enquiry contact (optional)</h2>'] as $s) assert_contains($s, $submit);
+});
+
+test('R6: every form id, state and script hook is still present exactly once', function () use ($repo) {
+    $ids = [
+        'submit.html' => ['submit-form-section', 'submit-form', 'sub-name', 'sub-state', 'sub-lga', 'sub-area', 'sub-type', 'sub-status', 'sub-lat', 'sub-lng',
+            'sub-unit-types', 'sub-units-text', 'sub-price-range', 'sub-developer-org', 'sub-submitter-name', 'sub-submitter-email', 'sub-submitter-phone',
+            'sub-contact-name', 'sub-contact-phone', 'sub-contact-email', 'sub-contact-website', 'sub-source-note', 'sub-company', 'submit-error', 'submit-btn', 'submit-done'],
+        'verify-estate.html' => ['verify-loading', 'verify-invalid', 'verify-invalid-reason', 'verify-done', 'verify-form-section', 'verify-estate-name',
+            'verify-estate-location', 'verify-form', 'verify-contact-person', 'verify-contact-phone', 'verify-notes', 'verify-image1', 'verify-image2', 'verify-image3',
+            'verify-error', 'verify-submit'],
+        'access-bank.html' => ['ab-product-grid', 'ab-calc-price', 'ab-calc-equity', 'ab-calc-rate', 'ab-calc-term', 'ab-calc-loan-amount', 'ab-calc-monthly',
+            'ab-calc-interest', 'ab-calc-total', 'ab-limit-individual', 'ab-limit-corporate', 'ab-limit-tenor', 'ab-limit-age', 'ab-other-list',
+            'ab-eligibility-list', 'ab-apply-link', 'ab-mreif-channel-link', 'ab-disclaimer'],
+    ];
+    foreach ($ids as $f => $list) {
+        $html = file_get_contents("$repo/$f");
+        foreach ($list as $id) assert_same(1, substr_count($html, 'id="' . $id . '"'), "$f: id=\"$id\" once");
+    }
+    $submit = file_get_contents("$repo/submit.html");
+    $verify = file_get_contents("$repo/verify-estate.html");
+    $ab = file_get_contents("$repo/access-bank.html");
+    // the honeypot stays hidden off-screen, exactly as before
+    assert_contains('<input type="text" id="sub-company" name="company" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">', $submit);
+    // required fields and limits
+    foreach (['id="sub-name" required maxlength="200"', 'id="sub-state" required maxlength="60"', 'id="sub-lga" required maxlength="80"', 'id="sub-area" required maxlength="200"',
+              'id="sub-lat" step="any" required', 'id="sub-lng" step="any" required', 'id="sub-developer-org" required maxlength="200"',
+              'id="sub-submitter-name" required maxlength="120"', 'id="sub-submitter-email" required maxlength="200"', 'id="sub-source-note" maxlength="500"'] as $s) assert_contains($s, $submit);
+    foreach (['<option value="Private" selected>Private</option>', '<option value="Government">Government</option>', '<option value="Announced" selected>Announced</option>',
+              '<option value="Planned">Planned</option>', '<option value="In Progress">In Progress</option>', '<option value="Completed">Completed</option>',
+              '<option value="Stalled">Stalled</option>'] as $s) assert_contains($s, $submit);
+    foreach (['<p class="modal-disclaimer" id="submit-error" hidden></p>', '<section class="ab-section" id="submit-done" hidden>',
+              '<script src="submit.js?v=20260716"></script>', '<a href="/estates">&larr; Browse housing estates on Housedata.ng</a>', '<a href="/">&larr; Back to Housedata.ng</a>'] as $s) assert_contains($s, $submit);
+    foreach (['<section class="ab-section" id="verify-loading">', '<section class="ab-section" id="verify-invalid" hidden>', '<section class="ab-section" id="verify-done" hidden>',
+              '<section class="ab-section" id="verify-form-section" hidden>', '<p class="modal-disclaimer" id="verify-error" hidden></p>', 'id="verify-contact-person" required maxlength="120"',
+              '<script src="verify-estate.js?v=20260716"></script>', '<meta name="robots" content="noindex, nofollow">'] as $s) assert_contains($s, $verify);
+    foreach ([1, 2, 3] as $n) assert_contains('<input type="file" id="verify-image' . $n . '" accept="image/jpeg,image/png" required>', $verify);
+    foreach (['<a class="finance-btn finance-btn-primary" id="ab-apply-link" href="#" target="_blank" rel="noopener">', '<a class="modal-external-link" id="ab-mreif-channel-link" href="#" target="_blank" rel="noopener">',
+              '<script src="access-bank-data.js?v=20260703"></script>', '<script src="access-bank.js?v=20260703"></script>', '<script src="analytics.js?v=20260703"></script>',
+              'id="ab-calc-price" min="1000000" step="500000" value="30000000"', 'id="ab-calc-equity" min="20" max="90" step="1" value="20"',
+              'id="ab-calc-rate" min="1" max="30" step="0.05" value="15"', 'id="ab-calc-term" min="1" max="30" step="1" value="20"'] as $s) assert_contains($s, $ab);
+    // head and SEO unchanged
+    foreach (['<title>Submit your estate — Housedata.ng</title>', '<meta name="robots" content="index, follow">', '<link rel="canonical" href="https://housedata.ng/submit.html">',
+              '<meta name="theme-color" content="#073d27">'] as $s) assert_contains($s, $submit);
+    foreach (['<title>Financing with Access Bank — Housedata.ng</title>', '<link rel="canonical" href="https://housedata.ng/access-bank.html">',
+              '<meta property="og:url" content="https://housedata.ng/access-bank.html">', '<meta property="og:image" content="https://housedata.ng/assets/og-image.png">'] as $s) assert_contains($s, $ab);
+    // none of the four pages loads site-header.js
+    foreach (['404.html', 'submit.html', 'verify-estate.html', 'access-bank.html'] as $f) assert_not_contains('site-header.js', file_get_contents("$repo/$f"), $f);
+});
+
+test('R6: 404.html has no inline styles or old fonts, the approved wording, and root-relative links', function () use ($repo) {
+    $html = file_get_contents("$repo/404.html");
+    assert_not_contains('<style', $html);
+    assert_not_contains('style="', $html);
+    foreach (['Source+Serif', 'family=Inter', 'IBM+Plex+Mono'] as $s) assert_not_contains($s, $html);
+    assert_not_contains('styles.css', $html);
+    assert_contains('<meta name="robots" content="noindex">', $html);
+    assert_contains('<p class="eyebrow">Housedata.ng &middot; 404</p>', $html);
+    assert_contains("<p class=\"nf-text\">The page you're looking for isn't here. You can browse housing estates on the map or head back to the homepage.</p>", $html);
+    assert_not_contains('single-page map', $html);
+    assert_contains('<a class="home-link" href="/estates">Back to the map</a>', $html);
+    // served at deep addresses such as /estate/<unknown>, so nothing may be relative
+    assert_true(preg_match('#(src|href)="(?!/|https?:|data:|\#|mailto:|tel:)#', $html) !== 1, 'no relative asset or page paths');
+});
+
+test('R6: new CSS is all scoped to .hd-page, .hd-404, .hd-submit, .hd-verify or .hd-access, with the design values', function () use ($repo) {
+    $css = file_get_contents("$repo/redesign.css");
+    $at = strpos($css, '/* ---------------------------- secondary pages (R6');
+    assert_true($at !== false, 'R6 section present');
+    assert_true($at > strpos($css, '/* ---------------------------- estate map (R5'), 'R6 follows R5');
+    $r6 = preg_replace('#/\*.*?\*/#s', '', substr($css, strpos($css, '*/', $at) + 2));
+    preg_match_all('#(?:^|[{}])\s*([^{}]+)\{#', $r6, $m);
+    $selectors = array_filter($m[1], fn ($sel) => !str_starts_with(trim($sel), '@'));
+    assert_true(count($selectors) > 60, 'found the R6 rules');
+    foreach ($selectors as $sel) {
+        foreach (explode(',', $sel) as $one) {
+            assert_true(preg_match('#^\s*\.hd-(page|404|submit|verify|access)([\s.:\[\#>]|$)#', $one) === 1, 'unscoped R6 rule: ' . trim($one));
+            assert_true(preg_match('#\.ab-body#', $one) !== 1, 'R6 rule on .ab-body: ' . trim($one));
+        }
+    }
+    foreach (['border: 1px solid #8b9a91', 'min-height: 52px', 'padding: 0 14px', 'font-size: 16px', '#e6f0e9', '#f7f9f7', '#53615a', 'border: 2px dashed #8b9a91',
+              'outline: 3px solid var(--hd-yellow)', 'var(--hd-green-hover)', 'font-variant-numeric: tabular-nums', 'min-height: 44px'] as $s) assert_contains($s, $r6);
+    // buttons filled green; product cards without the gold top border; pale green Apply box; verify page footer at the bottom
+    assert_true(preg_match('#\.hd-page \.finance-btn-primary \{[^}]*background: var\(--hd-green\)#', $r6) === 1, 'green primary button');
+    assert_true(preg_match('#\.hd-page \.finance-btn-primary:disabled \{[^}]*opacity#', $r6) === 1, 'dimmed disabled button');
+    assert_true(preg_match('#\.hd-access \.ab-product-card \{[^}]*border: 1px solid var\(--hd-line\)[^}]*border-radius: var\(--hd-radius-md\)#', $r6) === 1, 'product card border');
+    assert_true(preg_match('#\.hd-access \.ab-cta-section \{[^}]*background: \#e6f0e9#', $r6) === 1, 'pale green Apply box');
+    assert_true(preg_match('#\.hd-verify \{[^}]*display: flex;[^}]*flex-direction: column#', $r6) === 1 && preg_match('#\.hd-verify \.ab-main \{[^}]*flex: 1 0 auto#', $r6) === 1, 'verify footer at the bottom');
+    assert_true(preg_match('#\.hd-404 a\.home-link \{[^}]*min-height: 52px;[^}]*background: var\(--hd-green\);[^}]*border-radius: 10px#s', $r6) === 1, '404 button');
+    foreach (['var(--gold', '#a97a26', 'Source Serif', 'IBM Plex', 'font-mono', 'font-display'] as $s) assert_not_contains($s, $r6);
+});
+
+test('R6: styles.css unchanged (same blob as R5) and the JavaScript the pages use still renders the same text', function () use ($repo) {
+    // git blob id of styles.css at R5 (f185503); a styles.css edit must be a deliberate, reviewed change to this test
+    $css = file_get_contents("$repo/styles.css");
+    assert_same('a5ceebd77cc3acbbc9cd9be322fffd4bf2468088', sha1('blob ' . strlen($css) . "\0" . $css));
+    assert_not_contains('hd-page', $css);
+    // analytics.js still tracks the ab-calc- inputs
+    assert_contains('ab-calc-', file_get_contents("$repo/analytics.js"));
+});
+
+test('R6: nothing on the four pages links to /for-sale, /sell or /account', function () use ($repo) {
+    foreach (['404.html', 'submit.html', 'verify-estate.html', 'access-bank.html'] as $f) {
+        foreach (hrefs(file_get_contents("$repo/$f")) as $href) {
+            assert_true(preg_match('#^(https?://[^/]+)?/?(for-sale|sell|account)(/|\?|$|\.|\#)#', $href) !== 1, "$f links to $href");
+        }
     }
 });
 

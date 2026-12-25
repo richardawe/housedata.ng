@@ -1,14 +1,16 @@
 /*
- * Housedata.ng redesign, jobs R1 to R5: design tokens plus the shared top
+ * Housedata.ng redesign, jobs R1 to R6: design tokens plus the shared top
  * navigation bar (.hd-header) and footer (.hd-footer), taken from the
  * SiteHeader / SiteFooter / Main mockups, (R3) the auction list and lot
- * pages from the Auctions / Lot / PhoneLot mockups, (R4) the estate pages
- * and (R5) the estate map at /estates.
+ * pages from the Auctions / Lot / PhoneLot mockups, (R4) the estate pages,
+ * (R5) the estate map at /estates and (R6) the 404, submit, verify and
+ * Access Bank pages.
  *
  * Loaded after styles.css. Everything here is scoped to .hd-header,
  * .hd-footer, .hd-screen, .hd-home (the new homepage, which loads no
- * styles.css), .hd-auc (the auction pages), .hd-est (the estate pages)
- * and .hd-map (the estate map) so nothing inside the other pages changes.
+ * styles.css), .hd-auc (the auction pages), .hd-est (the estate pages),
+ * .hd-map (the estate map) and .hd-page (the R6 pages) so nothing inside
+ * the other pages changes.
  * Self-contained on purpose: 404.html loads this file without styles.css.
  */
 
@@ -1539,4 +1541,427 @@
   .hd-map .compact-bar .view-toggle { margin-left: 0; }
   .hd-map .compact-actions { flex: 1 1 100%; overflow-x: visible; }
   .hd-map .compact-actions .compact-btn { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
+}
+
+/* ---------------------------- secondary pages (R6: 404, submit, verify, Access Bank; form styling from the Sell mockup) ---------------------------- */
+
+/* Scoped to .hd-page (404.html, submit.html, verify-estate.html,
+   access-bank.html) and the per-page classes .hd-404, .hd-submit,
+   .hd-verify and .hd-access. 404.html loads no styles.css, so its rules
+   stand alone; the other three still load styles.css first, so only the
+   look changes here. Every field, id, state and script stays as it was. */
+.hd-page {
+  font-family: var(--hd-font);
+  color: var(--hd-ink);
+  background: var(--hd-white);
+}
+
+.hd-page button,
+.hd-page input,
+.hd-page select,
+.hd-page textarea { font-family: var(--hd-font); }
+
+.hd-page :focus-visible { outline: 3px solid var(--hd-yellow); outline-offset: 2px; }
+.hd-page .calc-field input:focus,
+.hd-page .calc-field select:focus { outline: none; }
+.hd-page .calc-field input:focus-visible,
+.hd-page .calc-field select:focus-visible { outline: 3px solid var(--hd-yellow); outline-offset: 2px; }
+
+/* Title block under the shared header (in place of the old green banner),
+   in the same 1240px column as the content. */
+.hd-page .hd-page-top {
+  flex: none;
+  padding: 40px max(20px, calc(50% - 600px)) 28px;
+  background: var(--hd-white);
+  border-bottom: 1px solid var(--hd-line);
+}
+
+.hd-page .hd-page-title h1 {
+  margin: 0;
+  font-family: var(--hd-font);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--hd-ink);
+}
+
+.hd-page .hd-page-strap {
+  margin: 10px 0 0;
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #53615a;
+}
+
+/* Content column. */
+.hd-page .ab-main {
+  max-width: var(--hd-width);
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.hd-page .ab-section { margin-bottom: 44px; }
+.hd-submit .ab-section,
+.hd-verify .ab-section { max-width: 760px; }
+
+.hd-page .ab-h2 {
+  margin: 0 0 10px;
+  font-family: var(--hd-font);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--hd-ink);
+}
+
+.hd-page .hd-page-h2-gap { margin-top: 44px; }
+
+.hd-page .ab-lede {
+  margin: 0 0 20px;
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #53615a;
+}
+
+.hd-page .ab-lede strong { color: var(--hd-ink); }
+
+/* Form fields: label above, white 52px field, 1px #8b9a91 border, 8px corners. */
+.hd-page .calc-grid { gap: 18px 16px; margin-bottom: 18px; }
+
+.hd-page .calc-field {
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: var(--hd-ink);
+}
+
+.hd-page .calc-grid .calc-field { margin-bottom: 0; }
+.hd-page .calc-field > span { font-weight: 600; line-height: 1.35; }
+
+.hd-page .calc-field input,
+.hd-page .calc-field select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  font-family: var(--hd-font);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hd-ink);
+  background: var(--hd-white);
+  border: 1px solid #8b9a91;
+  border-radius: var(--hd-radius-sm);
+}
+
+.hd-page .calc-field input::placeholder { color: #6b7a72; opacity: 1; }
+
+/* Photo uploads (verify form): the mockup's dashed upload rows, pale green once a photo is chosen. */
+.hd-page .calc-field input[type="file"] {
+  min-height: 64px;
+  padding: 14px;
+  font-size: 15px;
+  border: 2px dashed #8b9a91;
+  border-radius: var(--hd-radius-md);
+  cursor: pointer;
+}
+
+.hd-page .calc-field input[type="file"]:valid { background: #e6f0e9; border-color: var(--hd-green); }
+
+.hd-page .calc-field input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-family: var(--hd-font);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hd-green);
+  background: var(--hd-white);
+  border: 1px solid var(--hd-green);
+  border-radius: var(--hd-radius-sm);
+  cursor: pointer;
+}
+
+/* Help and note lines; the coordinates tip is a pale green note box. */
+.hd-page .modal-disclaimer {
+  margin: 0 0 18px;
+  padding: 0;
+  border-top: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #53615a;
+}
+
+.hd-submit #submit-form > .modal-disclaimer:not(#submit-error) {
+  padding: 12px 16px;
+  background: #e6f0e9;
+  border-radius: var(--hd-radius-md);
+  color: var(--hd-ink);
+}
+
+/* Server and network errors (shown by the scripts). */
+.hd-page #submit-error,
+.hd-page #verify-error {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #8a1c1c;
+  background: #fbe9e7;
+  border: 1px solid #f0c4bd;
+  border-radius: var(--hd-radius-sm);
+}
+
+/* Buttons: primary filled green, 10px corners. */
+.hd-page .finance-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid var(--hd-green);
+  border-radius: 10px;
+  font-family: var(--hd-font);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.hd-page .finance-btn-primary { background: var(--hd-green); color: var(--hd-white); }
+.hd-page .finance-btn-primary:hover { background: var(--hd-green-hover); border-color: var(--hd-green-hover); }
+.hd-page .finance-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+.hd-page .finance-btn-primary:disabled:hover { background: var(--hd-green); border-color: var(--hd-green); }
+.hd-page .login-submit-btn { display: flex; width: 100%; margin-top: 22px; }
+
+/* Done, invalid and loading messages: a bordered card. */
+.hd-submit #submit-done,
+.hd-verify #verify-loading,
+.hd-verify #verify-invalid,
+.hd-verify #verify-done {
+  padding: 28px;
+  background: var(--hd-white);
+  border: 1px solid var(--hd-line);
+  border-radius: var(--hd-radius-md);
+}
+
+.hd-page #submit-done .ab-back,
+.hd-page #verify-invalid .ab-back,
+.hd-page #verify-done .ab-back { margin: 0; }
+
+.hd-verify #verify-loading .ab-lede { margin: 0; }
+
+/* Back links. */
+.hd-page .ab-back { margin: 0 0 24px; font-size: 16px; }
+
+.hd-page .ab-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--hd-green);
+  text-decoration: none;
+}
+
+.hd-page .ab-back a:hover { color: var(--hd-green-hover); text-decoration: underline; }
+
+/* verify-estate.html: the footer sits at the bottom of the window when the content is short. */
+.hd-verify {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100vh;
+}
+
+.hd-verify .ab-main { flex: 1 0 auto; width: 100%; }
+
+/* Access Bank: product cards. */
+.hd-access .ab-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+.hd-access .ab-product-card {
+  padding: 20px;
+  background: var(--hd-white);
+  border: 1px solid var(--hd-line);
+  border-radius: var(--hd-radius-md);
+}
+
+.hd-access .ab-product-name {
+  margin: 0 0 10px;
+  font-family: var(--hd-font);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--hd-ink);
+}
+
+.hd-access .ab-product-rate {
+  margin-bottom: 10px;
+  font-family: var(--hd-font);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--hd-green);
+}
+
+.hd-access .ab-product-rate-unknown {
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.45;
+  color: #53615a;
+}
+
+.hd-access .ab-product-row { gap: 8px; font-size: 15px; color: var(--hd-ink); }
+.hd-access .ab-product-row .k { color: #53615a; }
+.hd-access .ab-product-mechanic { font-size: 15px; line-height: 1.55; color: #53615a; }
+
+/* Access Bank: calculator. */
+.hd-access .calc-grid,
+.hd-access .calc-results,
+.hd-access .modal-disclaimer { max-width: 860px; }
+
+.hd-access .calc-results {
+  gap: 12px;
+  padding: 18px 20px;
+  background: #f7f9f7;
+  border: 1px solid var(--hd-line);
+  border-radius: var(--hd-radius-md);
+}
+
+.hd-access .calc-result-label { font-size: 15px; color: #53615a; }
+
+.hd-access .calc-result-value {
+  font-family: var(--hd-font);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--hd-ink);
+}
+
+.hd-access .calc-result-primary .calc-result-label { font-weight: 700; color: var(--hd-green); }
+.hd-access .calc-result-primary .calc-result-value { font-size: 22px; font-weight: 800; color: var(--hd-green); }
+
+.hd-access .calc-results + .modal-disclaimer { margin-top: 14px; }
+
+/* Access Bank: lists. */
+.hd-access .ab-other-list,
+.hd-access .ab-eligibility-list {
+  max-width: 860px;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--hd-ink);
+}
+
+.hd-access .ab-other-list li,
+.hd-access .ab-eligibility-list li { margin-bottom: 8px; }
+
+/* Access Bank: Apply box, pale green. */
+.hd-access .ab-cta-section {
+  max-width: 860px;
+  padding: 28px;
+  background: #e6f0e9;
+  border-radius: var(--hd-radius-md);
+}
+
+.hd-access .ab-cta-row { margin: 4px 0 20px; }
+.hd-access .ab-cta-section .ab-lede { color: var(--hd-ink); }
+
+.hd-access .modal-external-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hd-green);
+}
+
+.hd-access .modal-external-link:hover { color: var(--hd-green-hover); }
+
+.hd-access .ab-disclaimer {
+  max-width: 860px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hd-line);
+}
+
+/* 404.html: no styles.css, so this sets its own base. The message is
+   centred between the header and the footer. */
+.hd-404 {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hd-404 *, .hd-404 *::before, .hd-404 *::after { box-sizing: border-box; }
+
+.hd-404 .nf-main {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.hd-404 .wrap { max-width: 560px; }
+
+.hd-404 .eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #53615a;
+}
+
+.hd-404 h1 {
+  margin: 0 0 14px;
+  font-family: var(--hd-font);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--hd-ink);
+}
+
+.hd-404 .nf-text { margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #53615a; }
+
+.hd-404 a.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hd-white);
+  background: var(--hd-green);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.hd-404 a.home-link:hover { background: var(--hd-green-hover); }
+
+/* Phone. */
+@media (max-width: 639px) {
+  .hd-page .hd-page-top { padding-top: 28px; padding-bottom: 22px; }
+  .hd-page .hd-page-title h1 { font-size: 30px; }
+  .hd-page .ab-main { padding-top: 28px; }
+  .hd-page .ab-h2 { font-size: 24px; }
+  .hd-submit #submit-done,
+  .hd-verify #verify-loading,
+  .hd-verify #verify-invalid,
+  .hd-verify #verify-done,
+  .hd-access .ab-cta-section { padding: 20px; }
+  .hd-404 h1 { font-size: 30px; }
+  .hd-404 .nf-main { padding: 48px 20px; }
 }
