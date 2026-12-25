@@ -496,6 +496,8 @@ test('estate map (R5): new CSS is all scoped to .hd-map, with the phone legend f
     assert_true(preg_match('#\.hd-map \.modal-card \{[^}]*border-top: 0#', $r5) === 1, 'no gold top border on dialogs');
     // phone legend: spans the map with side margins, wraps, sits above the attribution
     assert_true(preg_match('#@media \(max-width: 860px\) \{.*?\.hd-map \.legend \{[^}]*left: 8px;[^}]*right: 8px;[^}]*bottom: 24px;[^}]*flex-wrap: wrap#s', $r5) === 1, 'phone legend fits the screen');
+    // phone bar: wraps so Filters, Financing and Infrastructure share a full second line (no clipping, no sideways scroll)
+    assert_true(preg_match('#@media \(max-width: 639px\) \{.*?\.hd-map \.compact-bar \{[^}]*flex-wrap: wrap.*?\.hd-map \.compact-actions \{[^}]*flex: 1 1 100%;[^}]*overflow-x: visible#s', $r5) === 1, 'phone bar wraps and fits');
     assert_true(preg_match('#\.hd-map \.leaflet-popup-content \{[^}]*max-height:[^}]*overflow-y: auto#', $r5) === 1, 'popup capped to fit the map');
     assert_true(preg_match('#\.hd-map \.account-btn\[hidden\] \{ display: none; \}#', $r5) === 1, 'Sign in hides when signed in');
     // styles.css is not edited for the map

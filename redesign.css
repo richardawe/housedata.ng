@@ -1532,4 +1532,11 @@
   .hd-map .modal-overlay { padding: 12px; }
   .hd-map .modal-card { max-height: calc(100vh - 24px); }
   .hd-map .modal-title { font-size: 23px; }
+
+  /* Phone bar: Map / List and the count on the first line, Filters, Financing and
+     Infrastructure share the full second line, so nothing is clipped or needs sideways scrolling. */
+  .hd-map .compact-bar { flex-wrap: wrap; row-gap: 8px; }
+  .hd-map .compact-bar .view-toggle { margin-left: 0; }
+  .hd-map .compact-actions { flex: 1 1 100%; overflow-x: visible; }
+  .hd-map .compact-actions .compact-btn { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
 }
